@@ -1,0 +1,12 @@
+/home/lslusarc/tt-runs/evidence-b580/eager2_1024_seed42.png vs /home/lslusarc/tt-runs/evidence-b580/eager_1024_seed42.png: PSNR inf dB
+/home/lslusarc/tt-runs/evidence-b580/compile_1024_seed42.png vs /home/lslusarc/tt-runs/evidence-b580/eager_1024_seed42.png: PSNR 35.4 dB
+/home/lslusarc/tt-runs/evidence-b580/tt_1024_seed42.png vs /home/lslusarc/tt-runs/evidence-b580/eager_1024_seed42.png: PSNR inf dB
+/home/lslusarc/tt-runs/evidence-b580/eager2_1024_seed43.png vs /home/lslusarc/tt-runs/evidence-b580/eager_1024_seed43.png: PSNR inf dB
+/home/lslusarc/tt-runs/evidence-b580/compile_1024_seed43.png vs /home/lslusarc/tt-runs/evidence-b580/eager_1024_seed43.png: PSNR 39.5 dB
+/home/lslusarc/tt-runs/evidence-b580/tt_1024_seed43.png vs /home/lslusarc/tt-runs/evidence-b580/eager_1024_seed43.png: PSNR inf dB
+/home/lslusarc/tt-runs/evidence-b580/eager2_1024_seed44.png vs /home/lslusarc/tt-runs/evidence-b580/eager_1024_seed44.png: PSNR inf dB
+/home/lslusarc/tt-runs/evidence-b580/compile_1024_seed44.png vs /home/lslusarc/tt-runs/evidence-b580/eager_1024_seed44.png: PSNR 40.3 dB
+/home/lslusarc/tt-runs/evidence-b580/tt_1024_seed44.png vs /home/lslusarc/tt-runs/evidence-b580/eager_1024_seed44.png: PSNR inf dB
+/home/lslusarc/tt-runs/evidence-b580/eager2_1024_seed45.png vs /home/lslusarc/tt-runs/evidence-b580/eager_1024_seed45.png: PSNR inf dB
+/home/lslusarc/tt-runs/evidence-b580/compile_1024_seed45.png vs /home/lslusarc/tt-runs/evidence-b580/eager_1024_seed45.png: PSNR 38.7 dB
+/home/lslusarc/tt-runs/evidence-b580/tt_1024_seed45.png vs /home/lslusarc/tt-runs/evidence-b580/eager_1024_seed45.png: PSNR inf dB

@@ -1,0 +1,174 @@
+DEVICE Intel(R) Arc(TM) B580 Graphics
+/home/lslusarc/src/vllm-omni-tt/vllm_omni/version.py:55: RuntimeWarning: vLLM and vLLM-Omni appear to have mismatched major/minor versions:
+ --> vLLM-Omni version 0.32.0rc2.dev1283+gea2941630.d20261209.cpu
+ --> vLLM version 0.34.0
+This will likely cause compatibility issues.
+  warn_if_misaligned_vllm_version()
+W1210 17:57:21.903000 973846 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1210 17:57:21.903000 973846 torch/_library/opaque_object.py:294] register_opaque_type is deprecated, use register_custom_class instead
+W1210 17:57:21.904000 973846 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+2026-12-10 17:57:30,789 vllm_omni.entrypoints.omni_base INFO [Omni] Initializing with model /home/lslusarc/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b
+2026-12-10 17:57:30,790 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Initializing with model /home/lslusarc/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b
+2026-12-10 17:57:31,328 vllm_omni.diffusion.attention.backends.ring.ring_globals WARNING FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+2026-12-10 17:57:31,341 vllm_omni.config.config_factory INFO Resolved generic diffusion final_output_type='image' for model_class_name='StableDiffusionXLPipeline'.
+2026-12-10 17:57:31,345 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Launching Orchestrator thread with 1 stages
+2026-12-10 17:57:31,377 vllm_omni.engine.stage_init_utils INFO [stage_init] Set VLLM_WORKER_MULTIPROC_METHOD=spawn
+2026-12-10 17:57:31,377 vllm_omni.entrypoints.stage_utils INFO Stage 0 logical-to-physical device mapping: 0->0
+2026-12-10 17:57:31,672 vllm.config.scheduler INFO Chunked prefill is enabled with max_num_batched_tokens=2048.
+2026-12-10 17:57:31,673 vllm.config.kernel INFO Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-10 17:57:31,673 vllm.platforms.xpu INFO XPU platform: set server shutdown_timeout=5.
+2026-12-10 17:57:31,676 vllm_omni.diffusion.worker.diffusion_worker INFO Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-10 17:57:31,703 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialized device and distributed environment.
+2026-12-10 17:57:31,706 vllm_omni.diffusion.distributed.parallel_state INFO Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+2026-12-10 17:57:31,706 vllm_omni.diffusion.distributed.parallel_state INFO SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 175/196 [00:00<00:00, 1743.91it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 1790.20it/s]
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 87/517 [00:00<00:00, 858.69it/s]Loading weights:  36%|███▌      | 184/517 [00:00<00:00, 863.17it/s]Loading weights:  54%|█████▍    | 280/517 [00:00<00:00, 874.57it/s]Loading weights:  73%|███████▎  | 378/517 [00:00<00:00, 912.69it/s]Loading weights:  91%|█████████▏| 472/517 [00:00<00:00, 918.21it/s]Loading weights: 100%|██████████| 517/517 [00:00<00:00, 919.06it/s]
+2026-12-10 17:57:33,430 vllm_omni.diffusion.attention.selector INFO Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+2026-12-10 17:57:33,431 vllm_omni.diffusion.attention.selector INFO Resolved diffusion attention backend 'FLASH_ATTN' for role='cross' via platform default
+Multi-thread loading shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Multi-thread loading shards: 100% Completed | 1/1 [00:03<00:00,  3.18s/it]
+Multi-thread loading shards: 100% Completed | 1/1 [00:03<00:00,  3.18s/it]
+
+2026-12-10 17:57:37,081 vllm_omni.diffusion.model_loader.diffusers_loader INFO Loading weights took 3.29 seconds
+2026-12-10 17:57:37,693 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model loading took 6.5635 GiB and 5.985202 seconds
+2026-12-10 17:57:37,693 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: Model loaded successfully.
+2026-12-10 17:57:37,804 vllm_omni.diffusion.torch_tweak INFO Torch Tweak tunes ['unet'] when the engine is idle with limits at their defaults.
+2026-12-10 17:57:37,804 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: Initialization complete.
+2026-12-10 17:57:38,092 vllm_omni.worker.gpu_memory_utils WARNING NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+2026-12-10 17:57:38,101 vllm_omni.lora.manager INFO Initializing LoRAManager: device=xpu:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+2026-12-10 17:57:38,101 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialization complete.
+2026-12-10 17:57:38,101 vllm_omni.diffusion.executor.uniproc_executor INFO Diffusion worker initialized in-process (uniproc executor)
+2026-12-10 17:57:38,101 vllm_omni.diffusion.diffusion_engine INFO [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+2026-12-10 17:57:38,101 vllm_omni.diffusion.diffusion_engine INFO dummy run to warm up the model
+2026-12-10 17:57:41,346 vllm_omni.diffusion.inline_stage_diffusion_client INFO [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+2026-12-10 17:57:41,346 vllm_omni.engine.stage_runtime INFO [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+2026-12-10 17:57:41,346 vllm_omni.engine.orchestrator INFO [Orchestrator] Starting event loop
+2026-12-10 17:57:41,347 vllm_omni.engine.orchestrator INFO [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+2026-12-10 17:57:41,347 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Orchestrator ready with 1 stages
+2026-12-10 17:57:41,347 vllm_omni.entrypoints.omni_base INFO [Omni] AsyncOmniEngine initialized in 10.56 seconds
+2026-12-10 17:57:41,347 vllm_omni.entrypoints.omni_base INFO [Omni] Initialized with 1 stages for model /home/lslusarc/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b
+[e2e] init 10.6 s, free 3.79 GiB
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.99s/it]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.99s/it]
+[e2e] request 1: 2.00 s
+2026-12-10 17:57:49,200 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO ------------------------------------------------------------
+2026-12-10 17:57:49,200 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO 🚀 Tuning graph `0` for module `unet`:
+2026-12-10 17:57:49,203 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO   number of parameters: 2567463684
+2026-12-10 17:57:49,203 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO   number of layers: 1
+2026-12-10 17:57:49,203 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO   precisions: torch.bfloat16
+2026-12-10 17:57:49,203 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO   graph_spec:
+2026-12-10 17:57:49,203 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     input_spec:
+ Tensors:
+╒══════════════════════════════════════╤══════════════════════════════════════╤════════════════╤════════════════╤════════════════╤════════════════╕
+│ Locator                              │ Name                                 │ Shape          │ Min Shape      │ Max Shape      │ Dtype          │
+╞══════════════════════════════════════╪══════════════════════════════════════╪════════════════╪════════════════╪════════════════╪════════════════╡
+│ ['added_cond_kwargs']['text_embeds'] │ kwargs_added_cond_kwargs_text_embeds │ [1, 1280]      │ [1, 1280]      │ [1, 1280]      │ torch.bfloat16 │
+├──────────────────────────────────────┼──────────────────────────────────────┼────────────────┼────────────────┼────────────────┼────────────────┤
+│ ['added_cond_kwargs']['time_ids']    │ kwargs_added_cond_kwargs_time_ids    │ [1, 6]         │ [1, 6]         │ [1, 6]         │ torch.float32  │
+├──────────────────────────────────────┼──────────────────────────────────────┼────────────────┼────────────────┼────────────────┼────────────────┤
+│ ['encoder_hidden_states']            │ kwargs_encoder_hidden_states         │ [1, 77, 2048]  │ [1, 77, 2048]  │ [1, 77, 2048]  │ torch.bfloat16 │
+├──────────────────────────────────────┼──────────────────────────────────────┼────────────────┼────────────────┼────────────────┼────────────────┤
+│ ['hidden_states']                    │ kwargs_hidden_states                 │ [1, 4, 64, 64] │ [1, 4, 64, 64] │ [1, 4, 64, 64] │ torch.bfloat16 │
+├──────────────────────────────────────┼──────────────────────────────────────┼────────────────┼────────────────┼────────────────┼────────────────┤
+│ ['timestep']                         │ kwargs_timestep                      │ [1]            │ [1]            │ [1]            │ torch.bfloat16 │
+╘══════════════════════════════════════╧══════════════════════════════════════╧════════════════╧════════════════╧════════════════╧════════════════╛
+Other:
+╒═════════════════╤════════════════════╤═════════╕
+│ Locator         │ Name               │ Value   │
+╞═════════════════╪════════════════════╪═════════╡
+│ ['return_dict'] │ kwargs_return_dict │ False   │
+╘═════════════════╧════════════════════╧═════════╛
+
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     output_spec:
+ Tensors:
+╒═══════════╤═══════════╤════════════════╤════════════════╤════════════════╤════════════════╕
+│ Locator   │ Name      │ Shape          │ Min Shape      │ Max Shape      │ Dtype          │
+╞═══════════╪═══════════╪════════════════╪════════════════╪════════════════╪════════════════╡
+│ [0]       │ outputs_0 │ [1, 4, 64, 64] │ [1, 4, 64, 64] │ [1, 4, 64, 64] │ torch.bfloat16 │
+╘═══════════╧═══════════╧════════════════╧════════════════╧════════════════╧════════════════╛
+
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO   num samples: 1
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO   device: xpu:0
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO   cache_dir: /home/lslusarc/tt-runs/e2e-b580-r4/cache/unet/private-xxdpcsvp/0
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO   strategy:
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     name: Highest Throughput Strategy
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     description: evaluate all backends, return backend with highest throughput
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     min speedup over eager: 1.01
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     backends:
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO       XPUGraphBackend()
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO       TorchInductorBackend()
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO       OpenVINOBackend(offload_module=False,reuse_ir=True)
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO       TorchEagerBackend()
+2026-12-10 17:57:49,204 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     💾 device memory: 6.56 GiB allocated, 6.71 GiB reserved, 7.61 GiB peak reserved, 3.79 of 11.93 GiB free
+2026-12-10 17:57:49,462 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO ⏳ Executing strategy `HighestThroughputStrategy` on module `unet` (graph: 0)
+2026-12-10 17:57:49,463 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO 🤖 backend: XPUGraphBackend()
+2026-12-10 17:57:49,463 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     🔄 in progress...please wait
+2026-12-10 17:57:49,847 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ✅ backend built
+2026-12-10 17:57:49,885 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ✅ backend validated
+2026-12-10 17:57:50,444 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ✅ backend profiled - throughput: 26.99 samples/s, batch size: 1
+2026-12-10 17:57:50,444 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     🎯 new best throughput for XPUGraphBackend() is 26.99 samples/s, batch size: 1
+2026-12-10 17:57:50,448 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ⏱️ completed in 985.35ms
+2026-12-10 17:57:50,449 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     💾 device memory: 6.56 GiB allocated, 6.72 GiB reserved, 7.00 GiB peak reserved, 3.75 of 11.93 GiB free
+2026-12-10 17:57:50,449 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO 🤖 backend: TorchInductorBackend()
+2026-12-10 17:57:50,449 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     🔄 in progress...please wait
+2026-12-10 17:58:01,156 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ✅ backend built
+2026-12-10 17:58:01,203 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ✅ backend validated
+2026-12-10 17:58:01,854 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ✅ backend profiled - throughput: 23.23 samples/s, batch size: 1
+2026-12-10 17:58:01,854 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ⏱️ completed in 11.41s
+2026-12-10 17:58:01,854 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     💾 device memory: 6.56 GiB allocated, 6.72 GiB reserved, 6.91 GiB peak reserved, 4.46 of 11.93 GiB free
+2026-12-10 17:58:01,854 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO 🤖 backend: OpenVINOBackend(offload_module=False,reuse_ir=True)
+2026-12-10 17:58:01,854 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     🔄 in progress...please wait
+2026-12-10 17:58:08,670 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ❌ backend failed: OpConversionFailure: Check 'false' failed at src/frontends/common_translators/src/unconverted_ops_report.cpp:150: (log file: /home/lslusarc/tt-runs/e2e-b580-r4/cache/unet/private-xxdpcsvp/0/OpenVINOBackend_eada9ffc7db1ecf6f57cfe11f397ebf0aba80f6749c27a5d25c434d3a740e7b3/build.log)
+2026-12-10 17:58:08,688 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ⏱️ completed in 6.83s
+2026-12-10 17:58:08,689 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     💾 device memory: 6.57 GiB allocated, 6.72 GiB reserved, 6.85 GiB peak reserved, 4.46 of 11.93 GiB free
+2026-12-10 17:58:08,689 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO 🤖 backend: TorchEagerBackend()
+2026-12-10 17:58:08,689 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     🔄 in progress...please wait
+2026-12-10 17:58:08,759 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ✅ backend built
+2026-12-10 17:58:08,817 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ✅ backend validated
+2026-12-10 17:58:09,623 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ✅ backend profiled - throughput: 19.38 samples/s, batch size: 1
+2026-12-10 17:58:09,623 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     ⏱️ completed in 933.53ms
+2026-12-10 17:58:09,623 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO     💾 device memory: 6.57 GiB allocated, 6.72 GiB reserved, 6.85 GiB peak reserved, 4.46 of 11.93 GiB free
+2026-12-10 17:58:10,013 torch_tweak.torch.backend.xpu_graph_backend INFO XPU graphs recorded for batch sizes [1].
+2026-12-10 17:58:10,013 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO 🎯 Strategy HighestThroughputStrategy execution finished:
+2026-12-10 17:58:10,013 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO ✅ Selected XPUGraphBackend() for module unet and graph spec Name=0
+Input_spec:
+Tensors:
+╒══════════════════════════════════════╤══════════════════════════════════════╤════════════════╤════════════════╤════════════════╤════════════════╕
+│ Locator                              │ Name                                 │ Shape          │ Min Shape      │ Max Shape      │ Dtype          │
+╞══════════════════════════════════════╪══════════════════════════════════════╪════════════════╪════════════════╪════════════════╪════════════════╡
+│ ['added_cond_kwargs']['text_embeds'] │ kwargs_added_cond_kwargs_text_embeds │ [1, 1280]      │ [1, 1280]      │ [1, 1280]      │ torch.bfloat16 │
+├──────────────────────────────────────┼──────────────────────────────────────┼────────────────┼────────────────┼────────────────┼────────────────┤
+│ ['added_cond_kwargs']['time_ids']    │ kwargs_added_cond_kwargs_time_ids    │ [1, 6]         │ [1, 6]         │ [1, 6]         │ torch.float32  │
+├──────────────────────────────────────┼──────────────────────────────────────┼────────────────┼────────────────┼────────────────┼────────────────┤
+│ ['encoder_hidden_states']            │ kwargs_encoder_hidden_states         │ [1, 77, 2048]  │ [1, 77, 2048]  │ [1, 77, 2048]  │ torch.bfloat16 │
+├──────────────────────────────────────┼──────────────────────────────────────┼────────────────┼────────────────┼────────────────┼────────────────┤
+│ ['hidden_states']                    │ kwargs_hidden_states                 │ [1, 4, 64, 64] │ [1, 4, 64, 64] │ [1, 4, 64, 64] │ torch.bfloat16 │
+├──────────────────────────────────────┼──────────────────────────────────────┼────────────────┼────────────────┼────────────────┼────────────────┤
+│ ['timestep']                         │ kwargs_timestep                      │ [1]            │ [1]            │ [1]            │ torch.bfloat16 │
+╘══════════════════════════════════════╧══════════════════════════════════════╧════════════════╧════════════════╧════════════════╧════════════════╛
+Other:
+╒═════════════════╤════════════════════╤═════════╕
+│ Locator         │ Name               │ Value   │
+╞═════════════════╪════════════════════╪═════════╡
+│ ['return_dict'] │ kwargs_return_dict │ False   │
+╘═════════════════╧════════════════════╧═════════╛
+Output_spec:
+Tensors:
+╒═══════════╤═══════════╤════════════════╤════════════════╤════════════════╤════════════════╕
+│ Locator   │ Name      │ Shape          │ Min Shape      │ Max Shape      │ Dtype          │
+╞═══════════╪═══════════╪════════════════╪════════════════╪════════════════╪════════════════╡
+│ [0]       │ outputs_0 │ [1, 4, 64, 64] │ [1, 4, 64, 64] │ [1, 4, 64, 64] │ torch.bfloat16 │
+╘═══════════╧═══════════╧════════════════╧════════════════╧════════════════╧════════════════╛
+.
+2026-12-10 17:58:10,014 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO    Batch size: 1, throughput: 26.99 samples/s
+2026-12-10 17:58:10,014 torch_tweak.torch.tune_strategy.highest_throughput_strategy INFO ⏱️ Tune `HighestThroughputStrategy`: completed in 20.81s
+2026-12-10 17:58:10,018 vllm_omni.diffusion.torch_tweak INFO Torch Tweak tuned a shape of unet in 21.7 s. 0 shapes wait. Free memory 3.79 GiB before, 4.33 GiB after.
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.58s/it]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.58s/it]
+[e2e] request 2: 1.58 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.57s/it]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.57s/it]
+[e2e] request 3: 1.58 s
+[e2e] {"size": 512, "request_s": [2.0, 1.58, 1.58]}
+2026-12-10 18:00:16,501 vllm_omni.entrypoints.omni_base INFO [Omni] Shutting down
+2026-12-10 18:00:16,501 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Shutting down Orchestrator
+2026-12-10 18:00:16,502 vllm_omni.engine.orchestrator INFO [Orchestrator] Received shutdown signal
+2026-12-10 18:00:16,502 vllm_omni.engine.orchestrator INFO [Orchestrator] Shutting down all 1 client(s)
+2026-12-10 18:00:17,505 vllm_omni.engine.stage_pool INFO [StagePool] Stage 0 replica 0 shut down

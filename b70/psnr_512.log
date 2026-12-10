@@ -1,0 +1,12 @@
+/tt-runs/evidence-b70/eager2_512_seed42.png vs /tt-runs/evidence-b70/eager_512_seed42.png: PSNR 29.9 dB
+/tt-runs/evidence-b70/compile_512_seed42.png vs /tt-runs/evidence-b70/eager_512_seed42.png: PSNR 29.3 dB
+/tt-runs/evidence-b70/tt_512_seed42.png vs /tt-runs/evidence-b70/eager_512_seed42.png: PSNR 35.6 dB
+/tt-runs/evidence-b70/eager2_512_seed43.png vs /tt-runs/evidence-b70/eager_512_seed43.png: PSNR 34.0 dB
+/tt-runs/evidence-b70/compile_512_seed43.png vs /tt-runs/evidence-b70/eager_512_seed43.png: PSNR 33.7 dB
+/tt-runs/evidence-b70/tt_512_seed43.png vs /tt-runs/evidence-b70/eager_512_seed43.png: PSNR 35.7 dB
+/tt-runs/evidence-b70/eager2_512_seed44.png vs /tt-runs/evidence-b70/eager_512_seed44.png: PSNR 29.3 dB
+/tt-runs/evidence-b70/compile_512_seed44.png vs /tt-runs/evidence-b70/eager_512_seed44.png: PSNR 20.4 dB
+/tt-runs/evidence-b70/tt_512_seed44.png vs /tt-runs/evidence-b70/eager_512_seed44.png: PSNR 28.8 dB
+/tt-runs/evidence-b70/eager2_512_seed45.png vs /tt-runs/evidence-b70/eager_512_seed45.png: PSNR 25.5 dB
+/tt-runs/evidence-b70/compile_512_seed45.png vs /tt-runs/evidence-b70/eager_512_seed45.png: PSNR 26.8 dB
+/tt-runs/evidence-b70/tt_512_seed45.png vs /tt-runs/evidence-b70/eager_512_seed45.png: PSNR 26.5 dB
