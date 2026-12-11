@@ -18,8 +18,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 matplotlib.rcParams["svg.hashsalt"] = "torch-tweak-report"
-import matplotlib.pyplot as plt
-from PIL import Image, ImageDraw, ImageFont
+import matplotlib.pyplot as plt  # noqa: E402
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 GPUS = {"b70": "Arc Pro B70", "b580": "Arc B580"}
 
@@ -115,9 +115,7 @@ def rows_of(tag: str, modes: dict) -> list[tuple[str, dict]]:
         if not result:
             continue
         height, width = result["shape"][:2]
-        per_mode[mode] = result.get("warm_median_per_size_s") or {
-            f"{height}x{width}": result["warm_median_s"]
-        }
+        per_mode[mode] = result.get("warm_median_per_size_s") or {f"{height}x{width}": result["warm_median_s"]}
     if not per_mode:
         return [(tag, {})]
     sizes = list(next(iter(per_mode.values())))
@@ -128,35 +126,22 @@ def rows_of(tag: str, modes: dict) -> list[tuple[str, dict]]:
         rows.append(
             (
                 label,
-                {
-                    mode: values[size]
-                    for mode, values in per_mode.items()
-                    if size in values
-                },
+                {mode: values[size] for mode, values in per_mode.items() if size in values},
             )
         )
     return rows
 
 
 def selected_backends(record: dict | None) -> list[str]:
-    return [
-        backend_name(text.split(" for module")[0])
-        for text in (record or {}).get("selected", [])
-    ]
+    return [backend_name(text.split(" for module")[0]) for text in (record or {}).get("selected", [])]
 
 
 def tune_seconds(record: dict | None) -> list[float]:
-    return [
-        seconds for _, seconds in ((record or {}).get("result") or {}).get("tunes", [])
-    ]
+    return [seconds for _, seconds in ((record or {}).get("result") or {}).get("tunes", [])]
 
 
 def geomean(values: list[float]) -> float:
-    return (
-        math.exp(sum(math.log(v) for v in values) / len(values))
-        if values
-        else float("nan")
-    )
+    return math.exp(sum(math.log(v) for v in values) / len(values)) if values else float("nan")
 
 
 def collect(root: Path):
@@ -175,11 +160,7 @@ def collect(root: Path):
             case = cases.get(tag) or cases.get(base)
             tt = modes.get("tt")
             for label, times in rows_of(tag, modes):
-                eager = (
-                    min(t for m, t in times.items() if m in ("eager", "eager2"))
-                    if "eager" in times
-                    else None
-                )
+                eager = min(t for m, t in times.items() if m in ("eager", "eager2")) if "eager" in times else None
                 entries.append(
                     {
                         "tag": tag,
@@ -192,11 +173,7 @@ def collect(root: Path):
                         "tunes": tune_seconds(tt),
                         "modes": modes,
                         "psnr": psnr.get(tag, {}),
-                        "failed": {
-                            m: r
-                            for m, r in modes.items()
-                            if r["exit"] != 0 or not r.get("result")
-                        },
+                        "failed": {m: r for m, r in modes.items() if r["exit"] != 0 or not r.get("result")},
                     }
                 )
         data[gpu] = sorted(entries, key=lambda e: order_key(e, cases))
@@ -253,32 +230,21 @@ def summary_table(data: dict) -> str:
                 )
                 continue
             s_tt, s_compile = speedup(entry, "tt"), speedup(entry, "compile")
-            tt_cell = (
-                f"{fmt(entry['times'].get('tt'))} (**{s_tt:.2f}x**)"
-                if s_tt
-                else "failed"
-            )
-            compile_cell = (
-                f"{fmt(entry['times'].get('compile'))} ({s_compile:.2f}x)"
-                if s_compile
-                else "-"
-            )
+            tt_cell = f"{fmt(entry['times'].get('tt'))} (**{s_tt:.2f}x**)" if s_tt else "failed"
+            compile_cell = f"{fmt(entry['times'].get('compile'))} ({s_compile:.2f}x)" if s_compile else "-"
             if s_tt:
                 tt_gains.append(s_tt)
             if s_compile:
                 compile_gains.append(s_compile)
             if s_tt and s_compile:
                 tt_over_compile.append(s_tt / s_compile)
-            selected = (
-                ", ".join(sorted(set(entry["selected"]))) if s_tt else ""
-            ) or "-"
-            tunes = (
-                " + ".join(f"{t:.0f}" for t in entry["tunes"]) if s_tt else ""
-            ) or "-"
+            selected = (", ".join(sorted(set(entry["selected"]))) if s_tt else "") or "-"
+            tunes = (" + ".join(f"{t:.0f}" for t in entry["tunes"]) if s_tt else "") or "-"
             if not s_tt and "tt" in entry["failed"]:
                 tt_cell = "[failed](#where-it-fails)"
+            shape = input_of(case) if "@" not in entry["label"] else entry["label"].split("@ ")[1]
             lines.append(
-                f"| [{entry['label']}](#{entry['base']}) | {model} | {input_of(case) if '@' not in entry['label'] else entry['label'].split('@ ')[1]} "
+                f"| [{entry['label']}](#{entry['base']}) | {model} | {shape} "
                 f"| {case['steps']} | {fmt(entry['eager'])} | {compile_cell} | {tt_cell} | {selected} | {tunes} |"
             )
         lines += [
@@ -307,16 +273,14 @@ def backends_table(data: dict) -> str:
             counts.update(entry["selected"])
         total = sum(counts.values())
         lines.append(
-            f"| {name} | {counts['XPU graph']} | {counts['Inductor']} | {counts['OpenVINO']} | {counts['Eager']} | {total} |"
+            f"| {name} | {counts['XPU graph']} | {counts['Inductor']} | {counts['OpenVINO']} "
+            f"| {counts['Eager']} | {total} |"
         )
     return "\n".join(lines)
 
 
 def candidates_of(record: dict | None) -> list[tuple[str, str]]:
-    return [
-        (backend_name(name), value)
-        for name, value in (record or {}).get("candidates", [])
-    ]
+    return [(backend_name(name), value) for name, value in (record or {}).get("candidates", [])]
 
 
 FAILURE_NOTES = {
@@ -334,8 +298,7 @@ def last_error(log: Path) -> str:
     errors = [
         line.removeprefix("[rank0]: ").strip()
         for line in log.read_text(errors="replace").splitlines()
-        if re.search(r"Error|error:", line)
-        and not line.lstrip().startswith(("File ", "raise "))
+        if re.search(r"Error|error:", line) and not line.lstrip().startswith(("File ", "raise "))
     ]
     return f"`{errors[-1][:100]}`" if errors else "no error line"
 
@@ -348,17 +311,19 @@ def failures_table(data: dict, root: Path) -> str:
                 continue
             for mode in entry["failed"]:
                 log = Path("results") / gpu / "logs" / entry["tag"] / f"{mode}.log"
-                error = FAILURE_NOTES.get((gpu, entry["tag"], mode)) or last_error(
-                    root / log
+                timeout = entry["failed"][mode].get("timeout")
+                error = FAILURE_NOTES.get((gpu, entry["tag"], mode)) or (
+                    f"stopped by `run_matrix.py`: {timeout}" if timeout else last_error(root / log)
                 )
+                stack = log.with_suffix(".stack.txt")
+                if (root / stack).exists():
+                    error += f", [`{stack.name}`]({stack})"
                 lines.append(
                     f"| [{entry['base']}](#{entry['base']}) | {name} | {mode} | {error}, [`{mode}.log`]({log}) |"
                 )
     for gpu, tag, mode, error in UNRECORDED_FAILURES:
         log = Path("results") / gpu / "logs" / tag / f"{mode}.log"
-        lines.append(
-            f"| {tag} | {GPUS[gpu]} | {mode} | `{error}`, [`{mode}.log`]({log}) |"
-        )
+        lines.append(f"| {tag} | {GPUS[gpu]} | {mode} | `{error}`, [`{mode}.log`]({log}) |")
     failures = defaultdict(list)
     for gpu, name in GPUS.items():
         seen = set()
@@ -368,29 +333,17 @@ def failures_table(data: dict, root: Path) -> str:
             seen.add(entry["tag"])
             for backend, value in candidates_of(entry["modes"].get("tt")):
                 if value.startswith("failed"):
-                    error = (
-                        value.removeprefix("failed: ")
-                        .split(" (log file")[0]
-                        .replace("|", "/")
-                    )
+                    error = value.removeprefix("failed: ").split(" (log file")[0].replace("|", "/")
                     error = re.sub(r"\.0\.\w+Backend\(.*", "", error)
-                    error = re.sub(
-                        r"(Output tensor|output tensor) \S+", r"\1 of the module", error
-                    )
-                    failures[(backend, error)].append(
-                        f"{entry['base']} ({name.split()[-1]})"
-                    )
+                    error = re.sub(r"(Output tensor|output tensor) \S+", r"\1 of the module", error)
+                    failures[(backend, error)].append(f"{entry['base']} ({name.split()[-1]})")
     lines += [
         "",
         "| Backend | Error at tuning, first 80 characters | Shapes | Cases |",
         "|---|---|---|---|",
     ]
-    for (backend, error), where in sorted(
-        failures.items(), key=lambda item: -len(item[1])
-    ):
-        lines.append(
-            f"| {backend} | `{error}` | {len(where)} | {', '.join(dict.fromkeys(where))} |"
-        )
+    for (backend, error), where in sorted(failures.items(), key=lambda item: -len(item[1])):
+        lines.append(f"| {backend} | `{error}` | {len(where)} | {', '.join(dict.fromkeys(where))} |")
     return "\n".join(lines)
 
 
@@ -416,9 +369,7 @@ def psnr_cell(scores: dict, mode: str) -> str:
     if not finite:
         return "identical"
     low, high = min(finite), max(finite)
-    text = (
-        f"{low:.1f}" if round(low, 1) == round(high, 1) else f"{low:.1f} to {high:.1f}"
-    )
+    text = f"{low:.1f}" if round(low, 1) == round(high, 1) else f"{low:.1f} to {high:.1f}"
     return text + (f", {identical} identical" if identical else "")
 
 
@@ -453,13 +404,8 @@ def memory_table(data: dict) -> str:
             if entry["tag"] in seen:
                 continue
             seen.add(entry["tag"])
-            peak = {
-                m: (r.get("result") or {}).get("peak_gib")
-                for m, r in entry["modes"].items()
-            }
-            after = ((entry["modes"].get("tt") or {}).get("result") or {}).get(
-                "peak_after_tune_gib"
-            )
+            peak = {m: (r.get("result") or {}).get("peak_gib") for m, r in entry["modes"].items()}
+            after = ((entry["modes"].get("tt") or {}).get("result") or {}).get("peak_after_tune_gib")
             if not any(peak.values()):
                 continue
             lines.append(
@@ -498,11 +444,7 @@ def details(cases: dict, data: dict) -> str:
         out.append(
             f"{task}, {model} (`{model_revision(case['model'])}`), {input_of(case)}, {case['steps']} steps, "
             f"guidance {case.get('guidance')}, Torch Tweak modules `{case.get('modules', ['unet'])}`"
-            + (
-                f", engine options `{json.dumps(case['omni_extra'])}`"
-                if case.get("omni_extra")
-                else ""
-            )
+            + (f", engine options `{json.dumps(case['omni_extra'])}`" if case.get("omni_extra") else "")
             + "."
         )
         out.append("")
@@ -512,8 +454,7 @@ def details(cases: dict, data: dict) -> str:
                 continue
             entry = entries[0]
             out += [
-                f"**{name}**"
-                + (f" (repeat `{entry['tag']}`)" if entry["tag"] != base else ""),
+                f"**{name}**" + (f" (repeat `{entry['tag']}`)" if entry["tag"] != base else ""),
                 "",
             ]
             out += [
@@ -542,21 +483,13 @@ def details(cases: dict, data: dict) -> str:
                 ]
                 for index, (backend, value) in enumerate(candidates):
                     if value.startswith("failed"):
-                        error = (
-                            value.removeprefix("failed: ")
-                            .split(" (log file")[0]
-                            .replace("|", "/")
-                        )
+                        error = value.removeprefix("failed: ").split(" (log file")[0].replace("|", "/")
                         out.append(f"| {backend} | failed: `{error}` | |")
                         continue
                     rate = float(value)
                     following = candidates[index:]
                     eager_rate = next(
-                        (
-                            float(v)
-                            for b, v in following
-                            if b == "Eager" and not v.startswith("failed")
-                        ),
+                        (float(v) for b, v in following if b == "Eager" and not v.startswith("failed")),
                         eager_rate,
                     )
                     relative = f"{rate / eager_rate:.2f}x" if eager_rate else ""
@@ -565,11 +498,7 @@ def details(cases: dict, data: dict) -> str:
                 out += [
                     "",
                     f"Selected: {', '.join(entry['selected']) or '-'}."
-                    + (
-                        f" Tune time per shape: {', '.join(f'{t:.1f} s' for t in tunes)}."
-                        if tunes
-                        else ""
-                    ),
+                    + (f" Tune time per shape: {', '.join(f'{t:.1f} s' for t in tunes)}." if tunes else ""),
                 ]
             logs = Path("results") / gpu / "logs" / entry["tag"]
             out += ["", f"Logs: [`{logs}/`]({logs}/).", ""]
@@ -634,9 +563,7 @@ def tune_figure(data: dict, path: Path) -> None:
             if entry["tag"] in seen or not entry["tunes"]:
                 continue
             seen.add(entry["tag"])
-            warm = ((entry["modes"].get("tt") or {}).get("result") or {}).get(
-                "warm_median_s"
-            )
+            warm = ((entry["modes"].get("tt") or {}).get("result") or {}).get("warm_median_s")
             ax.scatter(
                 warm,
                 sum(entry["tunes"]),
@@ -672,7 +599,7 @@ def timeline_figure(root: Path, path: Path) -> None:
         ("b580", "sdxl-mixed-512-768-1024"),
     ]
     fig, axes = plt.subplots(1, len(picks), figsize=(12, 3.2))
-    for ax, (gpu, tag) in zip(axes, picks):
+    for ax, (gpu, tag) in zip(axes, picks, strict=True):
         runs, _ = load_results(root / "results" / gpu / "results.jsonl")
         for mode, style in (("eager", "o-"), ("compile", "^-"), ("tt", "s-")):
             result = (runs[tag].get(mode) or {}).get("result")
@@ -683,9 +610,7 @@ def timeline_figure(root: Path, path: Path) -> None:
                     style,
                     markersize=3,
                     color=COLORS.get(mode, "#2ca02c" if mode == "eager" else None),
-                    label={"tt": "Torch Tweak", "compile": "torch.compile"}.get(
-                        mode, mode
-                    ),
+                    label={"tt": "Torch Tweak", "compile": "torch.compile"}.get(mode, mode),
                 )
         ax.set_title(f"{tag.removesuffix('-r2')}\n{GPUS[gpu]}", fontsize=8)
         ax.set_xlabel("Request", fontsize=8)
@@ -761,25 +686,18 @@ def samples_figure(root: Path, gpu: str, path: Path, data: dict) -> None:
     sample_dir = root / "figures" / "samples" / gpu
     entries = {}
     for entry in data[gpu]:
-        if (
-            entry["tag"] not in entries
-            and (sample_dir / entry["tag"] / "eager.png").exists()
-        ):
+        if entry["tag"] not in entries and (sample_dir / entry["tag"] / "eager.png").exists():
             entries[entry["tag"]] = entry
     tags = list(entries)
     tile, label_width, header = 160, 210, 22
-    sheet = Image.new(
-        "RGB", (label_width + 3 * tile, header + tile * len(tags)), "white"
-    )
+    sheet = Image.new("RGB", (label_width + 3 * tile, header + tile * len(tags)), "white")
     draw = ImageDraw.Draw(sheet)
     font = ImageFont.load_default(size=13)
     for column, mode in enumerate(("eager", "torch.compile", "Torch Tweak")):
         draw.text((label_width + column * tile + 4, 4), mode, fill="black", font=font)
     for row, tag in enumerate(tags):
         top = header + row * tile
-        draw.text(
-            (4, top + tile // 2 - 6), tag.removesuffix("-r2"), fill="black", font=font
-        )
+        draw.text((4, top + tile // 2 - 6), tag.removesuffix("-r2"), fill="black", font=font)
         for column, mode in enumerate(("eager", "compile", "tt")):
             source = sample_dir / tag / f"{mode}.png"
             if source.exists():
@@ -807,9 +725,7 @@ def samples_figure(root: Path, gpu: str, path: Path, data: dict) -> None:
 def replace_blocks(report: Path, blocks: dict[str, str]) -> None:
     text = report.read_text()
     for name, body in blocks.items():
-        pattern = re.compile(
-            rf"(<!-- BEGIN {name} -->\n).*?(<!-- END {name} -->)", re.DOTALL
-        )
+        pattern = re.compile(rf"(<!-- BEGIN {name} -->\n).*?(<!-- END {name} -->)", re.DOTALL)
         if not pattern.search(text):
             raise SystemExit(f"{report} has no block {name}")
         text = pattern.sub(lambda m, body=body: m[1] + body + "\n" + m[2], text)
@@ -818,9 +734,7 @@ def replace_blocks(report: Path, blocks: dict[str, str]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--root", type=Path, default=Path(__file__).resolve().parent.parent
-    )
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--report", type=Path, default=None)
     args = parser.parse_args()
     root = args.root

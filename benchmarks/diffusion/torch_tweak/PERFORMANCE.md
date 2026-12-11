@@ -496,6 +496,9 @@ python -c "import torch; [print(i, torch.xpu.get_device_name(i)) for i in range(
 Run a case file.
 `run_matrix.py` runs each case in four processes and appends to `<out>/results.jsonl`.
 It skips cases that already have a PSNR line.
+It stops a process that runs longer than `--timeout-min` or whose log stays silent for `--stall-min`, and saves
+its stacks.
+These limits were added after this run; the hung B580 process of `sdxl-1024-unet-vae` was stopped by hand.
 
 ```bash
 cd benchmarks/diffusion/torch_tweak/harness

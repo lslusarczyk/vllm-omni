@@ -130,7 +130,8 @@ An edit in the tree must not change the cases that have not run yet.
 ```bash
 export ZE_AFFINITY_MASK=<discrete index> EnableLEO=1 PYTHONUNBUFFERED=1
 export TORCHINDUCTOR_CACHE_DIR=<persistent dir>
-setsid nohup python run_matrix.py cases/sdxl-<gpu>.json <out> <vllm-omni short sha> > <out>.out 2>&1 < /dev/null &
+setsid nohup python run_matrix.py cases/sdxl-<gpu>.json <out> <vllm-omni short sha> --stall-min 30 \
+  > <out>.out 2>&1 < /dev/null &
 ```
 
 - `EnableLEO=1` lets OpenVINO run on Battlemage GPUs. Set it before Python starts.
@@ -138,11 +139,21 @@ setsid nohup python run_matrix.py cases/sdxl-<gpu>.json <out> <vllm-omni short s
   A download during a run slows eager by up to 20%; repeat such a case.
 - `run_matrix.py` gives every case a fresh `TORCH_TWEAK_CACHE_DIR` and skips cases that already have a PSNR line.
   Rerun a case under a new tag such as `<case>-r2` and map it in `REPEATS` in `report.py`.
-- `run_matrix.py` has no per-process timeout.
-  Read every log while the run goes.
-  A process whose log does not grow for 30 minutes and spins one CPU is hung.
-  Dump its stack with `py-spy dump --pid <pid>`, save `dmesg`, then stop it with `kill <pid>`.
-  A wait inside Level Zero after an engine reset or out-of-resources error never returns.
+- `run_matrix.py` stops a hung process.
+  It starts every mode in its own process group and stops the group when the process runs longer than
+  `--timeout-min` (180 by default, `"timeout_min"` per case) or its log does not grow for `--stall-min`
+  (30 by default).
+  Before it stops the group, it writes the `py-spy` stacks of every process to `<mode>.stack.txt`.
+  The record in `results.jsonl` gets a `timeout` field, and `report.py` shows it with a link to the stacks.
+  Raise `--stall-min` when one request or one backend build can run silent for longer.
+- Install `py-spy` in the run's environment so the stacks are written.
+  With `kernel.yama.ptrace_scope` 1, `py-spy` cannot read the worker processes; the stack file then holds the
+  error.
+  Ask the user before you dump them with `sudo`.
+- A wait inside Level Zero after an engine reset or out-of-resources error never returns.
+  When a process survives SIGKILL, `run_matrix.py` exits, because the process can still hold the GPU.
+  Save `dmesg`, check that the GPU works, and only then resume; the run continues at the stopped case.
+- Still read every log while the run goes; a timeout only bounds the time a hang costs.
 - A failure of the model, a backend or the driver is a result and stays in the report.
   A failure of the harness is a bug: fix it, and run that case again.
 - On a small GPU, a model that fails in eager at startup does not fit. Record it, drop it from that GPU.
