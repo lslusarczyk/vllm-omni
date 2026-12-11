@@ -225,7 +225,8 @@ Check the first `tt` log of a run: `selected` and `candidates` in `results.jsonl
 
    `report.py` overwrites only the text between `<!-- BEGIN name -->` and `<!-- END name -->`.
 5. Look at every figure.
-   Render the SVG files to PNG (`rsvg-convert`) and open them, and open the sample sheets.
+   Render the SVG files to PNG and open them, and open the sample sheets:
+   `uv run --no-project --with cairosvg python -c "import cairosvg; cairosvg.svg2png(url='figures/x.svg', write_to='x.png', background_color='white')"`.
    An all-white or garbled preview means a wrong value range or axis order in `make_samples.py`.
 6. Write the prose outside the blocks, in the order of the existing report:
    abstract, Summary, Which backend wins, Torch Tweak against torch.compile, Cost of tuning, Output quality,
@@ -259,9 +260,15 @@ Check the first `tt` log of a run: `selected` and `candidates` in `results.jsonl
   value lives instead.
   Write the reason inside the image (`SAMPLE_NOTES` in `report.py`) and in the caption.
 - Number every figure and table, and give each a caption that says what is measured and what 1.0 or 60 dB means.
-- The speedup figure shows eager as the line at 1.0, `torch.compile` and Torch Tweak as bars, and the selected
-  backend in the label.
-  Say in the caption that eager and `torch.compile` both run inside vLLM-Omni.
+- **Put the strongest baseline in the summary.**
+  The speedup figures and Table 1 at the top show eager as the line at 1.0, and as bars the default
+  `torch.compile`, the fastest other vLLM-Omni option, and Torch Tweak, with the selected backend in the label.
+  In this run the fastest other option was `compile_full`.
+  If another option is faster on the next revision, show that one instead.
+  Say in the caption that eager and every `torch.compile` mode run inside vLLM-Omni, and name the option.
+- **Update the whole report when you add a mode.**
+  A new mode changes the summary, the abstract and the conclusions, not only its own section.
+  Regenerate every figure and table and reread the report from the top.
 - Leave out of the Torch Tweak quality statistics the first request of each size; it runs in eager before tuning.
 - Eager is not deterministic on these GPUs. Compare Torch Tweak to the spread of a second eager process, not to zero.
 
@@ -292,3 +299,4 @@ Link the issue from "Where it fails" and from the figures that show the failure.
   `git push git@github.com:<user>/vllm-omni.git <branch>:<branch>`.
 - Link the report from the root `README.md` of the evidence branch.
 - Open the pushed `PERFORMANCE.md` on GitHub and check that every figure renders and every link resolves.
+  GitHub caches images; reload without the cache before you conclude a figure is stale.
