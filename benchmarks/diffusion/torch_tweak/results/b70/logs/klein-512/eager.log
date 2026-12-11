@@ -1,0 +1,76 @@
+/src/vllm-omni/vllm_omni/version.py:55: RuntimeWarning: vLLM and vLLM-Omni appear to have mismatched major/minor versions:
+ --> vLLM-Omni version 0.32.0rc2.dev1283+gea2941630.d20261209.cpu
+ --> vLLM version 0.34.0
+This will likely cause compatibility issues.
+  warn_if_misaligned_vllm_version()
+W1210 20:22:24.023000 25643 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1210 20:22:24.023000 25643 torch/_library/opaque_object.py:294] register_opaque_type is deprecated, use register_custom_class instead
+W1210 20:22:24.024000 25643 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[bench] sha ae6d44263 device Intel(R) Arc(TM) Pro B70 Graphics args {'mode': 'eager', 'model': '/root/.cache/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/snapshots/e7b7dc27f91deacad38e78976d1f2b499d76a294', 'height': 512, 'width': 512, 'frames': None, 'sizes': '', 'steps': 4, 'guidance': 1.0, 'requests': 4, 'modules': '["transformer"]', 'tt_extra': '{}', 'omni_extra': '{}', 'prompt': 'A red fox running through fresh snow in a pine forest, cinematic', 'log': '/tt-runs/bench-b70/klein-512/eager.log', 'out': '/tt-runs/bench-b70/klein-512/eager', 'save_seeds': '', 'tune_timeout': 1800, 'sha': 'ae6d44263', 'tag': 'klein-512'}
+2026-12-10 20:22:29,391 vllm_omni.entrypoints.omni_base INFO [Omni] Initializing with model /root/.cache/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/snapshots/e7b7dc27f91deacad38e78976d1f2b499d76a294
+2026-12-10 20:22:29,391 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Initializing with model /root/.cache/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/snapshots/e7b7dc27f91deacad38e78976d1f2b499d76a294
+2026-12-10 20:22:29,840 vllm_omni.diffusion.attention.backends.ring.ring_globals WARNING FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+2026-12-10 20:22:29,873 vllm_omni.config.config_factory INFO Resolved generic diffusion final_output_type='image' for model_class_name='Flux2KleinPipeline'.
+2026-12-10 20:22:29,876 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Launching Orchestrator thread with 1 stages
+2026-12-10 20:22:29,910 vllm_omni.entrypoints.stage_utils INFO Stage 0 logical-to-physical device mapping: 0->0
+2026-12-10 20:22:29,938 vllm.config.scheduler INFO Chunked prefill is enabled with max_num_batched_tokens=2048.
+2026-12-10 20:22:29,939 vllm.config.kernel INFO Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-10 20:22:29,939 vllm.platforms.xpu INFO XPU platform: set server shutdown_timeout=5.
+2026-12-10 20:22:29,939 vllm_omni.diffusion.worker.diffusion_worker INFO Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-10 20:22:29,957 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialized device and distributed environment.
+2026-12-10 20:22:29,958 vllm_omni.diffusion.distributed.parallel_state INFO Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+2026-12-10 20:22:29,958 vllm_omni.diffusion.distributed.parallel_state INFO SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<02:40,  2.48it/s]Loading weights:   5%|▌         | 20/398 [00:00<00:07, 51.07it/s]Loading weights:   9%|▉         | 36/398 [00:00<00:04, 78.26it/s]Loading weights:  12%|█▏        | 49/398 [00:00<00:03, 88.74it/s]Loading weights:  16%|█▌        | 63/398 [00:00<00:03, 102.40it/s]Loading weights:  19%|█▉        | 76/398 [00:00<00:03, 95.67it/s] Loading weights:  22%|██▏       | 88/398 [00:01<00:03, 97.09it/s]Loading weights:  26%|██▌       | 102/398 [00:01<00:02, 106.73it/s]Loading weights:  29%|██▊       | 114/398 [00:01<00:02, 103.39it/s]Loading weights:  31%|███▏      | 125/398 [00:01<00:02, 102.79it/s]Loading weights:  34%|███▍      | 137/398 [00:01<00:02, 103.17it/s]Loading weights:  39%|███▊      | 154/398 [00:01<00:02, 120.22it/s]Loading weights:  42%|████▏     | 167/398 [00:01<00:01, 118.62it/s]Loading weights:  45%|████▌     | 180/398 [00:01<00:01, 113.84it/s]Loading weights:  48%|████▊     | 192/398 [00:02<00:01, 113.51it/s]Loading weights:  52%|█████▏    | 207/398 [00:02<00:01, 119.82it/s]Loading weights:  55%|█████▌    | 220/398 [00:02<00:01, 121.24it/s]Loading weights:  59%|█████▉    | 234/398 [00:02<00:01, 120.28it/s]Loading weights:  62%|██████▏   | 247/398 [00:02<00:01, 80.24it/s] Loading weights:  65%|██████▍   | 257/398 [00:02<00:01, 79.05it/s]Loading weights:  68%|██████▊   | 269/398 [00:02<00:01, 86.95it/s]Loading weights:  72%|███████▏  | 286/398 [00:02<00:01, 103.98it/s]Loading weights:  75%|███████▌  | 299/398 [00:03<00:00, 108.25it/s]Loading weights:  79%|███████▊  | 313/398 [00:03<00:00, 108.85it/s]Loading weights:  84%|████████▎ | 333/398 [00:03<00:00, 127.13it/s]Loading weights:  87%|████████▋ | 347/398 [00:03<00:00, 120.14it/s]Loading weights:  91%|█████████▏| 364/398 [00:03<00:00, 132.42it/s]Loading weights:  95%|█████████▍| 378/398 [00:03<00:00, 120.39it/s]Loading weights:  98%|█████████▊| 391/398 [00:03<00:00, 101.95it/s]Loading weights: 100%|██████████| 398/398 [00:03<00:00, 101.77it/s]
+The config attributes {'force_upcast': True} were passed to AutoencoderKLFlux2, but are not expected and will be ignored. Please verify your config.json configuration file.
+2026-12-10 20:22:34,945 vllm_omni.diffusion.attention.selector INFO Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+Multi-thread loading shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Multi-thread loading shards: 100% Completed | 1/1 [00:03<00:00,  3.84s/it]
+Multi-thread loading shards: 100% Completed | 1/1 [00:03<00:00,  3.84s/it]
+
+2026-12-10 20:22:38,942 vllm_omni.diffusion.model_loader.diffusers_loader INFO Loading weights took 3.87 seconds
+2026-12-10 20:22:39,374 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model loading took 14.8754 GiB and 9.415178 seconds
+2026-12-10 20:22:39,374 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: Model loaded successfully.
+2026-12-10 20:22:39,374 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: Initialization complete.
+2026-12-10 20:22:39,550 vllm_omni.worker.gpu_memory_utils WARNING NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+2026-12-10 20:22:39,553 vllm_omni.lora.manager INFO Initializing LoRAManager: device=xpu:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+2026-12-10 20:22:39,553 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialization complete.
+2026-12-10 20:22:39,553 vllm_omni.diffusion.executor.uniproc_executor INFO Diffusion worker initialized in-process (uniproc executor)
+2026-12-10 20:22:39,553 vllm_omni.diffusion.diffusion_engine INFO [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+2026-12-10 20:22:39,554 vllm_omni.diffusion.diffusion_engine INFO dummy run to warm up the model
+onednn_verbose,v1,info,oneDNN v3.13.3 (commit b38f97eb6f2173513112f15a0481750b8a66e901)
+onednn_verbose,v1,info,gpu,runtime:SYCL
+onednn_verbose,v1,info,gpu,engine,sycl gpu device count:1 
+onednn_verbose,v1,info,gpu,engine,0,backend:Level Zero,name:Intel(R) Arc(TM) Pro B70 Graphics,driver_version:1.17.39395,binary_kernels:enabled
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+2026-12-10 20:22:42,987 vllm_omni.diffusion.inline_stage_diffusion_client INFO [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+2026-12-10 20:22:42,987 vllm_omni.engine.stage_runtime INFO [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+2026-12-10 20:22:42,987 vllm_omni.engine.orchestrator INFO [Orchestrator] Starting event loop
+2026-12-10 20:22:42,987 vllm_omni.engine.orchestrator INFO [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+2026-12-10 20:22:42,988 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Orchestrator ready with 1 stages
+2026-12-10 20:22:42,988 vllm_omni.entrypoints.omni_base INFO [Omni] AsyncOmniEngine initialized in 13.60 seconds
+2026-12-10 20:22:42,988 vllm_omni.entrypoints.omni_base INFO [Omni] Initialized with 1 stages for model /root/.cache/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/snapshots/e7b7dc27f91deacad38e78976d1f2b499d76a294
+[bench] init 13.6 s, free 15.34 GiB
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  1.74it/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  1.74it/s]
+[bench] request 1 seed 42 size 512x512: 0.575 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  1.73it/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  1.73it/s]
+[bench] request 2 seed 43 size 512x512: 0.580 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  1.73it/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  1.73it/s]
+[bench] request 3 seed 44 size 512x512: 0.580 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  1.73it/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  1.73it/s]
+[bench] request 4 seed 45 size 512x512: 0.578 s
+[bench] RESULT {"tag": "klein-512", "mode": "eager", "model": "/root/.cache/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/snapshots/e7b7dc27f91deacad38e78976d1f2b499d76a294", "shape": [512, 512, null], "steps": 4, "sha": "ae6d44263", "device": "Intel(R) Arc(TM) Pro B70 Graphics", "init_s": 13.6, "request_s": [0.575, 0.58, 0.58, 0.578], "warm_median_s": 0.58, "warm_median_per_size_s": {"512x512": 0.58}, "peak_gib": 16.68, "peak_after_tune_gib": null, "tunes": []}
+2026-12-10 20:22:45,308 vllm_omni.entrypoints.omni_base INFO [Omni] Shutting down
+2026-12-10 20:22:45,309 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Shutting down Orchestrator
+2026-12-10 20:22:45,309 vllm_omni.engine.orchestrator INFO [Orchestrator] Received shutdown signal
+2026-12-10 20:22:45,309 vllm_omni.engine.orchestrator INFO [Orchestrator] Shutting down all 1 client(s)
+2026-12-10 20:22:45,730 vllm_omni.engine.stage_pool INFO [StagePool] Stage 0 replica 0 shut down

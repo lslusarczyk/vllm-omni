@@ -1,5 +1,10 @@
 # Evidence for vllm-project/vllm-omni#9837
 
+[`benchmarks/diffusion/torch_tweak/PERFORMANCE.md`](benchmarks/diffusion/torch_tweak/PERFORMANCE.md) is the
+performance report at `ae6d44263`: 35 cases on the Arc Pro B70 and the Arc B580, with logs, harness and
+figures.
+The sections below hold the earlier SDXL evidence.
+
 SDXL base 1.0, 20 steps, guidance 5.0, prompt "A red fox in fresh snow, cinematic", seeds 42 to 45.
 
 - `b70/`, `b580/`: matched run on b9f071689 with `harness/run_evidence.sh <dir> <sha> 512 1024`.

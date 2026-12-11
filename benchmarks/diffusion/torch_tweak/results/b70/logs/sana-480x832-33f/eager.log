@@ -1,0 +1,582 @@
+/src/vllm-omni/vllm_omni/version.py:55: RuntimeWarning: vLLM and vLLM-Omni appear to have mismatched major/minor versions:
+ --> vLLM-Omni version 0.32.0rc2.dev1283+gea2941630.d20261209.cpu
+ --> vLLM version 0.34.0
+This will likely cause compatibility issues.
+  warn_if_misaligned_vllm_version()
+W1210 20:37:00.886000 29381 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1210 20:37:00.887000 29381 torch/_library/opaque_object.py:294] register_opaque_type is deprecated, use register_custom_class instead
+W1210 20:37:00.887000 29381 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[bench] sha ae6d44263 device Intel(R) Arc(TM) Pro B70 Graphics args {'mode': 'eager', 'model': '/root/.cache/huggingface/hub/models--Efficient-Large-Model--SANA-Video_2B_480p_diffusers/snapshots/db5f398b13ca086d09a50ce156c20527773841b1', 'height': 480, 'width': 832, 'frames': 33, 'sizes': '', 'steps': 20, 'guidance': 6.0, 'requests': 3, 'modules': '["transformer"]', 'tt_extra': '{}', 'omni_extra': '{}', 'prompt': 'A red fox running through fresh snow in a pine forest, cinematic', 'log': '/tt-runs/bench-b70/sana-480x832-33f/eager.log', 'out': '/tt-runs/bench-b70/sana-480x832-33f/eager', 'save_seeds': '', 'tune_timeout': 1800, 'sha': 'ae6d44263', 'tag': 'sana-480x832-33f'}
+2026-12-10 20:37:08,417 vllm_omni.entrypoints.omni_base INFO [Omni] Initializing with model /root/.cache/huggingface/hub/models--Efficient-Large-Model--SANA-Video_2B_480p_diffusers/snapshots/db5f398b13ca086d09a50ce156c20527773841b1
+2026-12-10 20:37:08,417 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Initializing with model /root/.cache/huggingface/hub/models--Efficient-Large-Model--SANA-Video_2B_480p_diffusers/snapshots/db5f398b13ca086d09a50ce156c20527773841b1
+2026-12-10 20:37:08,882 vllm_omni.config.config_factory INFO Resolved generic diffusion final_output_type='video' for model_class_name='SanaVideoPipeline'.
+2026-12-10 20:37:08,886 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Launching Orchestrator thread with 1 stages
+2026-12-10 20:37:08,919 vllm_omni.entrypoints.stage_utils INFO Stage 0 logical-to-physical device mapping: 0->0
+2026-12-10 20:37:08,975 vllm_omni.diffusion.attention.backends.ring.ring_globals WARNING FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+2026-12-10 20:37:09,070 vllm.config.scheduler INFO Chunked prefill is enabled with max_num_batched_tokens=2048.
+2026-12-10 20:37:09,071 vllm.config.kernel INFO Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-10 20:37:09,071 vllm.platforms.xpu INFO XPU platform: set server shutdown_timeout=5.
+2026-12-10 20:37:09,071 vllm_omni.diffusion.worker.diffusion_worker INFO Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-10 20:37:09,100 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialized device and distributed environment.
+2026-12-10 20:37:09,100 vllm_omni.diffusion.distributed.parallel_state INFO Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+2026-12-10 20:37:09,101 vllm_omni.diffusion.distributed.parallel_state INFO SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<02:46,  1.72it/s]Loading weights:   9%|▉         | 26/288 [00:00<00:05, 49.26it/s]Loading weights:  14%|█▎        | 39/288 [00:00<00:04, 61.58it/s]Loading weights:  19%|█▉        | 55/288 [00:00<00:02, 81.59it/s]Loading weights:  24%|██▍       | 69/288 [00:01<00:02, 92.46it/s]Loading weights:  28%|██▊       | 82/288 [00:01<00:02, 101.21it/s]Loading weights:  36%|███▌      | 103/288 [00:01<00:01, 125.53it/s]Loading weights:  41%|████      | 118/288 [00:01<00:01, 129.77it/s]Loading weights:  47%|████▋     | 135/288 [00:01<00:01, 139.13it/s]Loading weights:  52%|█████▏    | 151/288 [00:01<00:00, 137.29it/s]Loading weights:  58%|█████▊    | 166/288 [00:01<00:00, 134.08it/s]Loading weights:  62%|██████▎   | 180/288 [00:01<00:00, 120.32it/s]Loading weights:  67%|██████▋   | 193/288 [00:01<00:00, 121.37it/s]Loading weights:  74%|███████▍  | 213/288 [00:02<00:00, 137.63it/s]Loading weights:  80%|████████  | 231/288 [00:02<00:00, 148.98it/s]Loading weights:  86%|████████▌ | 247/288 [00:02<00:00, 147.83it/s]Loading weights:  93%|█████████▎| 267/288 [00:02<00:00, 158.07it/s]Loading weights:  99%|█████████▊| 284/288 [00:02<00:00, 157.18it/s]Loading weights: 100%|██████████| 288/288 [00:02<00:00, 114.07it/s]
+2026-12-10 20:37:13,421 vllm_omni.diffusion.attention.selector INFO Resolved diffusion attention backend 'FLASH_ATTN' for role='cross' via platform default
+2026-12-10 20:37:14,453 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.install INFO Wan VAE fast path (lossless) installed on wan: patched={'WanDecoder3d': 1, 'WanCausalConv3d': 34, 'WanRMS_norm': 30, 'WanResidualBlock': 14, 'WanResample': 3, 'WanUpsample': 3} fused_silu=('bfloat16',) channels_last=False
+2026-12-10 20:37:14,454 vllm_omni.diffusion.vae_fast_path INFO VAE decoder fast path wan_family (lossless) active on vae
+2026-12-10 20:37:14,455 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.install INFO Wan VAE encoder fast path (lossless) not installed: requires a residual patch_size=2 Wan encoder with temporal/spatial compression 4/16
+Multi-thread loading shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+2026-12-10 20:37:14,529 vllm.model_executor.models.utils WARNING Attempted to load weight caption_norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,532 vllm.model_executor.models.utils WARNING Attempted to load weight caption_projection.linear_1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,533 vllm.model_executor.models.utils WARNING Attempted to load weight caption_projection.linear_1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,547 vllm.model_executor.models.utils WARNING Attempted to load weight caption_projection.linear_2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,548 vllm.model_executor.models.utils WARNING Attempted to load weight caption_projection.linear_2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,555 vllm.model_executor.models.utils WARNING Attempted to load weight patch_embedding.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,555 vllm.model_executor.models.utils WARNING Attempted to load weight patch_embedding.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,557 vllm.model_executor.models.utils WARNING Attempted to load weight scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,557 vllm.model_executor.models.utils WARNING Attempted to load weight time_embed.emb.timestep_embedder.linear_1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,558 vllm.model_executor.models.utils WARNING Attempted to load weight time_embed.emb.timestep_embedder.linear_1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,561 vllm.model_executor.models.utils WARNING Attempted to load weight time_embed.emb.timestep_embedder.linear_2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,562 vllm.model_executor.models.utils WARNING Attempted to load weight time_embed.emb.timestep_embedder.linear_2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,574 vllm.model_executor.models.utils WARNING Attempted to load weight time_embed.linear.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,575 vllm.model_executor.models.utils WARNING Attempted to load weight time_embed.linear.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,627 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,628 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,628 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,635 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,635 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,645 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,651 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,657 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,657 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,657 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,657 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,663 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,663 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,668 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,668 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,673 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,674 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,679 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,680 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,680 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,680 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,727 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,745 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,766 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.0.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,767 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,767 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,767 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,774 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,774 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,781 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,787 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,792 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,793 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,793 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,793 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,798 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,798 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,803 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,804 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,809 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,809 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,814 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,814 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,815 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,815 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,856 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,873 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,889 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.1.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,889 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,889 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,889 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,894 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,894 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,899 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,904 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,909 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,909 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,909 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,909 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,913 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,914 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,918 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,918 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,923 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,923 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,928 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,929 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,929 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,929 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,969 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:14,986 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,005 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.10.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,005 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,005 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,006 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,013 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,013 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,023 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,030 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,036 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,036 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,036 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,036 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,041 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,042 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,046 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,047 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,052 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,052 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,060 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,060 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,063 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,063 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,104 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,119 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,119 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,119 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,119 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,124 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,125 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,130 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,135 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,140 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,140 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,141 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,141 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,146 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,146 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,151 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,152 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,157 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,157 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,162 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,162 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,163 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,163 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,205 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,221 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,241 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.2.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,241 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,241 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,241 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,247 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,247 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,253 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,259 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,264 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,265 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,265 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,265 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,270 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,271 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,276 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,276 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,285 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,285 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,292 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,292 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,293 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,293 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,335 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,351 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,366 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.3.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,366 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,366 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,366 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,371 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,371 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,376 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,380 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,385 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,385 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,385 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,385 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,390 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,390 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,395 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,395 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,404 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,404 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,409 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,409 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,409 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,409 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,455 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,470 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,489 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.4.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,490 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,490 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,490 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,496 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,496 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,503 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,508 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,514 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,514 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,514 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,514 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,519 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,520 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,525 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,525 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,530 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,530 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,536 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,536 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,536 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,536 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,578 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,594 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,615 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.5.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,615 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,615 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,616 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,622 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,622 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,629 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,635 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,642 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,643 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,643 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,643 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,649 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,649 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,655 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,655 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,661 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,661 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,667 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,667 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,668 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,668 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,718 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,733 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,754 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.6.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,754 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,754 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,754 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,763 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,763 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,771 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,777 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,783 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,783 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,783 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,783 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,788 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,788 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,794 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,795 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,800 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,800 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,806 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,806 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,806 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,807 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,853 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,870 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,889 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.7.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,890 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,890 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,890 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,895 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,895 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,900 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,906 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,911 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,911 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,911 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,911 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,916 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,916 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,921 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,921 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,926 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,926 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,931 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,931 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,932 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,932 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,973 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:15,989 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,005 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.8.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,005 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,005 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,005 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,011 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,011 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,017 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,023 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,029 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,029 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,029 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,030 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,034 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,035 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,039 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,039 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,044 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,044 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,049 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,049 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,049 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,049 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,095 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,118 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,139 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.9.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+Multi-thread loading shards:  50% Completed | 1/2 [00:01<00:01,  1.67s/it]
+2026-12-10 20:37:16,176 vllm.model_executor.models.utils WARNING Attempted to load weight proj_out.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,177 vllm.model_executor.models.utils WARNING Attempted to load weight proj_out.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,177 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.11.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,192 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,192 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,192 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,197 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,197 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,202 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,208 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,213 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,213 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,213 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,213 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,218 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,219 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,224 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,224 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,229 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,230 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,235 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,235 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,236 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,236 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,282 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,298 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,313 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.12.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,313 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,313 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,313 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,319 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,319 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,324 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,331 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,336 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,337 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,337 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,337 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,343 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,343 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,348 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,349 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,354 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,354 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,359 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,360 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,360 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,360 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,407 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,422 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,451 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.13.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,451 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,451 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,451 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,457 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,457 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,462 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,467 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,472 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,472 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,472 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,473 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,477 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,477 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,483 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,483 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,488 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,489 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,494 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,494 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,495 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,496 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,543 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,562 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,579 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.14.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,579 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,579 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,579 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,586 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,587 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,593 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,600 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,606 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,607 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,607 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,607 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,613 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,613 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,619 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,619 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,625 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,625 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,630 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,630 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,631 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,631 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,668 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,683 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,698 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.15.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,699 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,699 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,699 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,704 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,704 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,708 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,713 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,718 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,718 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,718 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,718 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,723 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,723 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,727 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,727 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,732 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,732 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,737 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,737 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,737 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,737 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,779 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,794 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,811 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.16.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,811 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,811 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,811 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,817 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,817 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,825 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,830 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,835 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,835 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,835 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,835 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,840 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,840 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,845 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,845 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,850 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,850 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,855 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,855 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,855 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,856 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,894 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,908 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,928 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.17.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,929 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,929 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,929 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,936 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,936 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,942 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,949 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,954 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,954 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,954 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,954 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,959 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,959 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,964 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,964 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,969 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,969 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,974 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,975 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,975 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:16,975 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,029 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,045 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,063 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.18.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,063 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn1.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,063 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn1.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,063 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn1.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,069 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn1.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,069 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn1.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,076 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn1.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,081 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn1.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,087 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn2.norm_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,087 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn2.norm_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,088 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn2.to_k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,088 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn2.to_k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,093 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn2.to_out.0.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,093 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn2.to_out.0.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,098 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn2.to_q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,099 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn2.to_q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,103 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn2.to_v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,104 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.attn2.to_v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,109 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.ff.conv_depth.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,109 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.ff.conv_depth.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,109 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.ff.conv_inverted.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,109 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.ff.conv_inverted.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,152 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.ff.conv_point.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,167 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.ff.conv_temp.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+2026-12-10 20:37:17,183 vllm.model_executor.models.utils WARNING Attempted to load weight transformer_blocks.19.scale_shift_table with dtype torch.float32 into parameter with dtype torch.bfloat16
+Multi-thread loading shards: 100% Completed | 2/2 [00:02<00:00,  1.30s/it]
+Multi-thread loading shards: 100% Completed | 2/2 [00:02<00:00,  1.36s/it]
+
+2026-12-10 20:37:17,207 vllm_omni.diffusion.model_loader.diffusers_loader INFO Loading weights took 2.74 seconds
+2026-12-10 20:37:17,576 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model loading took 9.2756 GiB and 8.474809 seconds
+2026-12-10 20:37:17,576 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: Model loaded successfully.
+2026-12-10 20:37:17,577 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: Initialization complete.
+2026-12-10 20:37:17,758 vllm_omni.worker.gpu_memory_utils WARNING NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+2026-12-10 20:37:17,762 vllm_omni.lora.manager INFO Initializing LoRAManager: device=xpu:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+2026-12-10 20:37:17,762 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialization complete.
+2026-12-10 20:37:17,762 vllm_omni.diffusion.executor.uniproc_executor INFO Diffusion worker initialized in-process (uniproc executor)
+2026-12-10 20:37:17,762 vllm_omni.diffusion.diffusion_engine INFO [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+2026-12-10 20:37:17,762 vllm_omni.diffusion.diffusion_engine INFO dummy run to warm up the model
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:01<00:01,  1.80s/it]100%|██████████| 2/2 [00:01<00:00,  1.09it/s]
+2026-12-10 20:37:59,727 vllm_omni.diffusion.inline_stage_diffusion_client INFO [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+2026-12-10 20:37:59,727 vllm_omni.engine.stage_runtime INFO [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+2026-12-10 20:37:59,727 vllm_omni.engine.orchestrator INFO [Orchestrator] Starting event loop
+2026-12-10 20:37:59,727 vllm_omni.engine.orchestrator INFO [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+2026-12-10 20:37:59,727 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Orchestrator ready with 1 stages
+2026-12-10 20:37:59,727 vllm_omni.entrypoints.omni_base INFO [Omni] AsyncOmniEngine initialized in 51.31 seconds
+2026-12-10 20:37:59,727 vllm_omni.entrypoints.omni_base INFO [Omni] Initialized with 1 stages for model /root/.cache/huggingface/hub/models--Efficient-Large-Model--SANA-Video_2B_480p_diffusers/snapshots/db5f398b13ca086d09a50ce156c20527773841b1
+[bench] init 51.3 s, free 9.27 GiB
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]
+  0%|          | 0/20 [00:00<?, ?it/s][A
+  5%|▌         | 1/20 [00:01<00:36,  1.94s/it][A
+ 25%|██▌       | 5/20 [00:02<00:04,  3.16it/s][A
+ 40%|████      | 8/20 [00:02<00:02,  5.48it/s][A
+ 60%|██████    | 12/20 [00:02<00:00,  8.97it/s][A
+ 75%|███████▌  | 15/20 [00:02<00:00, 11.70it/s][A
+ 90%|█████████ | 18/20 [00:02<00:00, 14.43it/s][A100%|██████████| 20/20 [00:02<00:00,  7.69it/s]
+Processed prompts: 100%|██████████| 1/1 [01:23<00:00, 83.42s/it]Processed prompts: 100%|██████████| 1/1 [01:23<00:00, 83.42s/it]
+[bench] request 1 seed 42 size 480x832: 83.425 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]
+  0%|          | 0/20 [00:00<?, ?it/s][A
+  5%|▌         | 1/20 [00:01<00:35,  1.85s/it][A
+ 25%|██▌       | 5/20 [00:01<00:04,  3.31it/s][A
+ 45%|████▌     | 9/20 [00:02<00:01,  6.53it/s][A
+ 65%|██████▌   | 13/20 [00:02<00:00, 10.06it/s][A
+ 85%|████████▌ | 17/20 [00:02<00:00, 13.68it/s][A100%|██████████| 20/20 [00:02<00:00,  8.20it/s]
+Processed prompts: 100%|██████████| 1/1 [00:45<00:00, 45.80s/it]Processed prompts: 100%|██████████| 1/1 [00:45<00:00, 45.80s/it]
+[bench] request 2 seed 43 size 480x832: 45.800 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]
+  0%|          | 0/20 [00:00<?, ?it/s][A
+  5%|▌         | 1/20 [00:01<00:35,  1.85s/it][A
+ 25%|██▌       | 5/20 [00:01<00:04,  3.31it/s][A
+ 45%|████▌     | 9/20 [00:02<00:01,  6.27it/s][A
+ 65%|██████▌   | 13/20 [00:02<00:00,  9.67it/s][A
+ 85%|████████▌ | 17/20 [00:02<00:00, 13.23it/s][A100%|██████████| 20/20 [00:02<00:00,  8.03it/s]
+Processed prompts: 100%|██████████| 1/1 [00:45<00:00, 45.81s/it]Processed prompts: 100%|██████████| 1/1 [00:45<00:00, 45.81s/it]
+[bench] request 3 seed 44 size 480x832: 45.810 s
+[bench] RESULT {"tag": "sana-480x832-33f", "mode": "eager", "model": "/root/.cache/huggingface/hub/models--Efficient-Large-Model--SANA-Video_2B_480p_diffusers/snapshots/db5f398b13ca086d09a50ce156c20527773841b1", "shape": [480, 832, 33], "steps": 20, "sha": "ae6d44263", "device": "Intel(R) Arc(TM) Pro B70 Graphics", "init_s": 51.3, "request_s": [83.425, 45.8, 45.81], "warm_median_s": 45.81, "warm_median_per_size_s": {"480x832": 45.81}, "peak_gib": 26.33, "peak_after_tune_gib": null, "tunes": []}
+2026-12-10 20:40:56,298 vllm_omni.entrypoints.omni_base INFO [Omni] Shutting down
+2026-12-10 20:40:56,298 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Shutting down Orchestrator
+2026-12-10 20:40:56,298 vllm_omni.engine.orchestrator INFO [Orchestrator] Received shutdown signal
+2026-12-10 20:40:56,298 vllm_omni.engine.orchestrator INFO [Orchestrator] Shutting down all 1 client(s)
+2026-12-10 20:40:56,777 vllm_omni.engine.stage_pool INFO [StagePool] Stage 0 replica 0 shut down

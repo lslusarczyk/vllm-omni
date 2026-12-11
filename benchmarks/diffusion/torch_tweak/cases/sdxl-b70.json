@@ -1,0 +1,58 @@
+[
+ {
+  "model": "/root/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b",
+  "steps": 20,
+  "guidance": 5.0,
+  "tag": "sdxl-512",
+  "height": 512,
+  "width": 512
+ },
+ {
+  "model": "/root/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b",
+  "steps": 20,
+  "guidance": 5.0,
+  "tag": "sdxl-768",
+  "height": 768,
+  "width": 768
+ },
+ {
+  "model": "/root/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b",
+  "steps": 20,
+  "guidance": 5.0,
+  "tag": "sdxl-1024",
+  "height": 1024,
+  "width": 1024
+ },
+ {
+  "model": "/root/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b",
+  "steps": 20,
+  "guidance": 5.0,
+  "tag": "sdxl-1344x768",
+  "height": 768,
+  "width": 1344
+ },
+ {
+  "model": "/root/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b",
+  "steps": 4,
+  "guidance": 5.0,
+  "tag": "sdxl-512-4steps",
+  "height": 512,
+  "width": 512
+ },
+ {
+  "model": "/root/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b",
+  "steps": 20,
+  "guidance": 5.0,
+  "tag": "sdxl-1024-unet-vae",
+  "height": 1024,
+  "width": 1024,
+  "modules": [
+   "unet",
+   "vae.decode"
+  ],
+  "modes": [
+   "eager",
+   "tt"
+  ]
+ }
+]

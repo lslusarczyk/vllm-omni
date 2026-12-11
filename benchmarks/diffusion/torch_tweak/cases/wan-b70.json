@@ -1,0 +1,55 @@
+[
+ {
+  "model": "/root/.cache/huggingface/hub/models--Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/0fad780a534b6463e45facd96134c9f345acfa5b",
+  "steps": 20,
+  "guidance": 5.0,
+  "modules": [
+   "transformer"
+  ],
+  "omni_extra": {
+   "flow_shift": 3.0
+  },
+  "requests": 3,
+  "tag": "wan-480x832-33f",
+  "height": 480,
+  "width": 832,
+  "frames": 33
+ },
+ {
+  "model": "/root/.cache/huggingface/hub/models--Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/0fad780a534b6463e45facd96134c9f345acfa5b",
+  "steps": 20,
+  "guidance": 5.0,
+  "modules": [
+   "transformer"
+  ],
+  "omni_extra": {
+   "flow_shift": 3.0
+  },
+  "requests": 3,
+  "tag": "wan-256x448-17f",
+  "height": 256,
+  "width": 448,
+  "frames": 17
+ },
+ {
+  "model": "/root/.cache/huggingface/hub/models--Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/0fad780a534b6463e45facd96134c9f345acfa5b",
+  "steps": 20,
+  "guidance": 5.0,
+  "modules": [
+   "transformer"
+  ],
+  "omni_extra": {
+   "flow_shift": 3.0
+  },
+  "requests": 2,
+  "tag": "wan-480x832-81f",
+  "height": 480,
+  "width": 832,
+  "frames": 81,
+  "modes": [
+   "eager",
+   "compile",
+   "tt"
+  ]
+ }
+]

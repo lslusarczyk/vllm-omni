@@ -1,0 +1,512 @@
+/home/lslusarc/src/vllm-omni-tt/vllm_omni/version.py:55: RuntimeWarning: vLLM and vLLM-Omni appear to have mismatched major/minor versions:
+ --> vLLM-Omni version 0.32.0rc2.dev1283+gea2941630.d20261209.cpu
+ --> vLLM version 0.34.0
+This will likely cause compatibility issues.
+  warn_if_misaligned_vllm_version()
+W1210 21:09:45.075000 1033339 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1210 21:09:45.076000 1033339 torch/_library/opaque_object.py:294] register_opaque_type is deprecated, use register_custom_class instead
+W1210 21:09:45.076000 1033339 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[bench] sha ae6d44263 device Intel(R) Arc(TM) B580 Graphics args {'mode': 'eager', 'model': '/home/lslusarc/.cache/huggingface/hub/models--Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/0fad780a534b6463e45facd96134c9f345acfa5b', 'height': 256, 'width': 448, 'frames': 17, 'sizes': '', 'steps': 20, 'guidance': 5.0, 'requests': 3, 'modules': '["transformer"]', 'tt_extra': '{}', 'omni_extra': '{"flow_shift": 3.0}', 'prompt': 'A red fox running through fresh snow in a pine forest, cinematic', 'log': '/home/lslusarc/tt-runs/bench-b580/wan-256x448-17f/eager.log', 'out': '/home/lslusarc/tt-runs/bench-b580/wan-256x448-17f/eager', 'save_seeds': '', 'tune_timeout': 1800, 'sha': 'ae6d44263', 'tag': 'wan-256x448-17f'}
+2026-12-10 21:09:52,015 vllm_omni.entrypoints.omni_base INFO [Omni] Initializing with model /home/lslusarc/.cache/huggingface/hub/models--Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/0fad780a534b6463e45facd96134c9f345acfa5b
+2026-12-10 21:09:52,015 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Initializing with model /home/lslusarc/.cache/huggingface/hub/models--Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/0fad780a534b6463e45facd96134c9f345acfa5b
+2026-12-10 21:09:52,020 vllm_omni.config.config_factory INFO Detected pipeline 'wan2_2_ti2v' from model_index.json (_class_name='WanPipeline')
+2026-12-10 21:09:52,457 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Launching Orchestrator thread with 1 stages
+2026-12-10 21:09:52,487 vllm_omni.engine.stage_init_utils INFO [stage_init] Set VLLM_WORKER_MULTIPROC_METHOD=spawn
+2026-12-10 21:09:52,735 vllm_omni.diffusion.attention.backends.ring.ring_globals WARNING FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+2026-12-10 21:09:52,890 vllm.config.scheduler INFO Chunked prefill is enabled with max_num_batched_tokens=2048.
+2026-12-10 21:09:52,891 vllm.config.kernel INFO Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-10 21:09:52,891 vllm.platforms.xpu INFO XPU platform: set server shutdown_timeout=5.
+2026-12-10 21:09:52,891 vllm_omni.diffusion.worker.diffusion_worker INFO Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-10 21:09:52,914 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialized device and distributed environment.
+2026-12-10 21:09:52,916 vllm_omni.diffusion.distributed.parallel_state INFO Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+2026-12-10 21:09:52,916 vllm_omni.diffusion.distributed.parallel_state INFO SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]Loading weights:   3%|▎         | 7/242 [00:00<00:04, 55.92it/s]Loading weights:   7%|▋         | 17/242 [00:00<00:03, 67.98it/s]Loading weights:  11%|█         | 27/242 [00:00<00:02, 71.91it/s]Loading weights:  15%|█▌        | 37/242 [00:00<00:02, 72.23it/s]Loading weights:  20%|█▉        | 48/242 [00:00<00:02, 82.28it/s]Loading weights:  29%|██▊       | 69/242 [00:00<00:01, 118.48it/s]Loading weights:  36%|███▌      | 87/242 [00:00<00:01, 134.53it/s]Loading weights:  43%|████▎     | 105/242 [00:00<00:01, 133.02it/s]Loading weights:  49%|████▉     | 119/242 [00:01<00:01, 104.07it/s]Loading weights:  54%|█████▍    | 131/242 [00:01<00:01, 100.99it/s]Loading weights:  59%|█████▊    | 142/242 [00:01<00:01, 90.71it/s] Loading weights:  63%|██████▎   | 152/242 [00:01<00:01, 89.71it/s]Loading weights:  67%|██████▋   | 162/242 [00:01<00:00, 88.05it/s]Loading weights:  71%|███████   | 172/242 [00:01<00:00, 86.48it/s]Loading weights:  75%|███████▍  | 181/242 [00:01<00:00, 81.23it/s]Loading weights:  82%|████████▏ | 199/242 [00:02<00:00, 103.36it/s]Loading weights:  87%|████████▋ | 210/242 [00:02<00:00, 98.51it/s] Loading weights:  91%|█████████▏| 221/242 [00:02<00:00, 93.49it/s]Loading weights:  95%|█████████▌| 231/242 [00:02<00:00, 88.29it/s]Loading weights:  99%|█████████▉| 240/242 [00:02<00:00, 88.21it/s]Loading weights: 100%|██████████| 242/242 [00:03<00:00, 74.14it/s]
+2026-12-10 21:09:58,475 vllm_omni.diffusion.attention.selector INFO Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+2026-12-10 21:09:58,476 vllm_omni.diffusion.attention.selector INFO Resolved diffusion attention backend 'FLASH_ATTN' for role='cross' via platform default
+2026-12-10 21:09:59,455 vllm_omni.engine.stage_runtime ERROR [StageRuntime] Stage initialization failed; shutting down 0 initialized client(s)
+Traceback (most recent call last):
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 345, in initialize
+    initialized_clients = self._initialize_stage_replicas(stage_plans, self._stage_init_timeout)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1185, in _initialize_stage_replicas
+    raise primary_exc
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1139, in _init_group
+    client = self._initialize_replica(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1375, in _initialize_replica
+    return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1496, in _initialize_local_diffusion_replica
+    client, resources = launch_diffusion_stage_replica(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_engine_startup.py", line 1725, in launch_diffusion_stage_replica
+    client = initialize_diffusion_stage(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_init_utils.py", line 2219, in initialize_diffusion_stage
+    return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/stage_diffusion_client.py", line 59, in create_diffusion_client
+    return InlineStageDiffusionClient(model, od_config, metadata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 71, in __init__
+    self._engine = DiffusionEngine.make_engine(self.od_config)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/diffusion_engine.py", line 1648, in make_engine
+    engine = engine_class(config, scheduler=scheduler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/diffusion_engine.py", line 325, in __init__
+    self._init_executor(od_config)
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/diffusion_engine.py", line 441, in _init_executor
+    self.executor = executor_class(od_config)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/executor/abstract.py", line 84, in __init__
+    self._init_executor()
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/executor/uniproc_executor.py", line 67, in _init_executor
+    self.driver_worker = WorkerWrapperBase(
+                         ^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_worker.py", line 2603, in __init__
+    worker = worker_class(**worker_init_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_worker.py", line 531, in __init__
+    self.load_model(load_format=self.od_config.diffusion_load_format)
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_worker.py", line 856, in load_model
+    self.model_runner.load_model(
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_model_runner.py", line 482, in load_model
+    self.pipeline = model_loader.load_model(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/model_loader/diffusers_loader.py", line 818, in load_model
+    model = self._init_from_load_format(load_format, target_device, custom_pipeline_name, is_hsdp=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/model_loader/diffusers_loader.py", line 1488, in _init_from_load_format
+    model = initialize_model(self.od_config, model_init_kwargs=model_init_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/registry.py", line 660, in initialize_model
+    model = model_class(od_config=od_config, **(model_init_kwargs or {}))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/distributed/pipeline_parallel.py", line 129, in wrapped_init
+    init(self, *args, **kwargs)
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/pipeline_wan2_2.py", line 626, in __init__
+    self.transformer = self._create_transformer(transformer_config, component="transformer")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/pipeline_wan2_2.py", line 693, in _create_transformer
+    return create_transformer_from_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/pipeline_wan2_2.py", line 328, in create_transformer_from_config
+    return WanTransformer3DModel(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/wan2_2_transformer.py", line 1031, in __init__
+    self.start_layer, self.end_layer, self.blocks = make_layers(
+                                                    ^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 977, in make_layers
+    + get_offloader().wrap_modules(
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/vllm/model_executor/offloader/base.py", line 120, in wrap_modules
+    return list(modules_generator)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 978, in <genexpr>
+    layer_fn(prefix=f"{prefix}.{idx}") for idx in range(start_layer, end_layer)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/wan2_2_transformer.py", line 1006, in _make_block
+    return WanTransformerBlock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/wan2_2_transformer.py", line 739, in __init__
+    self.norm2 = LayerNorm(dim, eps, elementwise_affine=True) if cross_attn_norm else nn.Identity()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/layers/norm.py", line 33, in __init__
+    super().__init__(  # type: ignore[call-arg]
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/modules/normalization.py", line 219, in __init__
+    self.reset_parameters()
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/modules/normalization.py", line 223, in reset_parameters
+    init.ones_(self.weight)
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/init.py", line 365, in ones_
+    return _no_grad_fill_(tensor, 1.0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/init.py", line 165, in _no_grad_fill_
+    return tensor.fill_(val)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 122, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: level_zero backend failed with error: 40 (UR_RESULT_ERROR_OUT_OF_RESOURCES)
+2026-12-10 21:09:59,462 vllm_omni.engine.omni_engine_base ERROR [OmniEngine] Orchestrator thread crashed
+Traceback (most recent call last):
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+    loop.run_until_complete(_run_orchestrator())
+  File "/home/lslusarc/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+    self._initialize_stages(stage_init_timeout)
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+    self._runtime.initialize()
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 364, in initialize
+    raise exc
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 345, in initialize
+    initialized_clients = self._initialize_stage_replicas(stage_plans, self._stage_init_timeout)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1185, in _initialize_stage_replicas
+    raise primary_exc
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1139, in _init_group
+    client = self._initialize_replica(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1375, in _initialize_replica
+    return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1496, in _initialize_local_diffusion_replica
+    client, resources = launch_diffusion_stage_replica(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_engine_startup.py", line 1725, in launch_diffusion_stage_replica
+    client = initialize_diffusion_stage(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_init_utils.py", line 2219, in initialize_diffusion_stage
+    return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/stage_diffusion_client.py", line 59, in create_diffusion_client
+    return InlineStageDiffusionClient(model, od_config, metadata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 71, in __init__
+    self._engine = DiffusionEngine.make_engine(self.od_config)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/diffusion_engine.py", line 1648, in make_engine
+    engine = engine_class(config, scheduler=scheduler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/diffusion_engine.py", line 325, in __init__
+    self._init_executor(od_config)
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/diffusion_engine.py", line 441, in _init_executor
+    self.executor = executor_class(od_config)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/executor/abstract.py", line 84, in __init__
+    self._init_executor()
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/executor/uniproc_executor.py", line 67, in _init_executor
+    self.driver_worker = WorkerWrapperBase(
+                         ^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_worker.py", line 2603, in __init__
+    worker = worker_class(**worker_init_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_worker.py", line 531, in __init__
+    self.load_model(load_format=self.od_config.diffusion_load_format)
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_worker.py", line 856, in load_model
+    self.model_runner.load_model(
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_model_runner.py", line 482, in load_model
+    self.pipeline = model_loader.load_model(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/model_loader/diffusers_loader.py", line 818, in load_model
+    model = self._init_from_load_format(load_format, target_device, custom_pipeline_name, is_hsdp=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/model_loader/diffusers_loader.py", line 1488, in _init_from_load_format
+    model = initialize_model(self.od_config, model_init_kwargs=model_init_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/registry.py", line 660, in initialize_model
+    model = model_class(od_config=od_config, **(model_init_kwargs or {}))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/distributed/pipeline_parallel.py", line 129, in wrapped_init
+    init(self, *args, **kwargs)
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/pipeline_wan2_2.py", line 626, in __init__
+    self.transformer = self._create_transformer(transformer_config, component="transformer")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/pipeline_wan2_2.py", line 693, in _create_transformer
+    return create_transformer_from_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/pipeline_wan2_2.py", line 328, in create_transformer_from_config
+    return WanTransformer3DModel(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/wan2_2_transformer.py", line 1031, in __init__
+    self.start_layer, self.end_layer, self.blocks = make_layers(
+                                                    ^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 977, in make_layers
+    + get_offloader().wrap_modules(
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/vllm/model_executor/offloader/base.py", line 120, in wrap_modules
+    return list(modules_generator)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 978, in <genexpr>
+    layer_fn(prefix=f"{prefix}.{idx}") for idx in range(start_layer, end_layer)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/wan2_2_transformer.py", line 1006, in _make_block
+    return WanTransformerBlock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/wan2_2_transformer.py", line 739, in __init__
+    self.norm2 = LayerNorm(dim, eps, elementwise_affine=True) if cross_attn_norm else nn.Identity()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/layers/norm.py", line 33, in __init__
+    super().__init__(  # type: ignore[call-arg]
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/modules/normalization.py", line 219, in __init__
+    self.reset_parameters()
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/modules/normalization.py", line 223, in reset_parameters
+    init.ones_(self.weight)
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/init.py", line 365, in ones_
+    return _no_grad_fill_(tensor, 1.0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/init.py", line 165, in _no_grad_fill_
+    return tensor.fill_(val)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 122, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: level_zero backend failed with error: 40 (UR_RESULT_ERROR_OUT_OF_RESOURCES)
+2026-12-10 21:09:59,463 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Shutting down Orchestrator
+Exception in thread orchestrator:
+Traceback (most recent call last):
+  File "/home/lslusarc/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/home/lslusarc/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+    loop.run_until_complete(_run_orchestrator())
+  File "/home/lslusarc/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+    self._initialize_stages(stage_init_timeout)
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+    self._runtime.initialize()
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 364, in initialize
+    raise exc
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 345, in initialize
+    initialized_clients = self._initialize_stage_replicas(stage_plans, self._stage_init_timeout)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1185, in _initialize_stage_replicas
+    raise primary_exc
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1139, in _init_group
+    client = self._initialize_replica(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1375, in _initialize_replica
+    return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1496, in _initialize_local_diffusion_replica
+    client, resources = launch_diffusion_stage_replica(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_engine_startup.py", line 1725, in launch_diffusion_stage_replica
+    client = initialize_diffusion_stage(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_init_utils.py", line 2219, in initialize_diffusion_stage
+    return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/stage_diffusion_client.py", line 59, in create_diffusion_client
+    return InlineStageDiffusionClient(model, od_config, metadata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 71, in __init__
+    self._engine = DiffusionEngine.make_engine(self.od_config)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/diffusion_engine.py", line 1648, in make_engine
+    engine = engine_class(config, scheduler=scheduler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/diffusion_engine.py", line 325, in __init__
+    self._init_executor(od_config)
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/diffusion_engine.py", line 441, in _init_executor
+    self.executor = executor_class(od_config)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/executor/abstract.py", line 84, in __init__
+    self._init_executor()
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/executor/uniproc_executor.py", line 67, in _init_executor
+    self.driver_worker = WorkerWrapperBase(
+                         ^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_worker.py", line 2603, in __init__
+    worker = worker_class(**worker_init_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_worker.py", line 531, in __init__
+    self.load_model(load_format=self.od_config.diffusion_load_format)
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_worker.py", line 856, in load_model
+    self.model_runner.load_model(
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_model_runner.py", line 482, in load_model
+    self.pipeline = model_loader.load_model(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/model_loader/diffusers_loader.py", line 818, in load_model
+    model = self._init_from_load_format(load_format, target_device, custom_pipeline_name, is_hsdp=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/model_loader/diffusers_loader.py", line 1488, in _init_from_load_format
+    model = initialize_model(self.od_config, model_init_kwargs=model_init_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/registry.py", line 660, in initialize_model
+    model = model_class(od_config=od_config, **(model_init_kwargs or {}))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/distributed/pipeline_parallel.py", line 129, in wrapped_init
+    init(self, *args, **kwargs)
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/pipeline_wan2_2.py", line 626, in __init__
+    self.transformer = self._create_transformer(transformer_config, component="transformer")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/pipeline_wan2_2.py", line 693, in _create_transformer
+    return create_transformer_from_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/pipeline_wan2_2.py", line 328, in create_transformer_from_config
+    return WanTransformer3DModel(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/wan2_2_transformer.py", line 1031, in __init__
+    self.start_layer, self.end_layer, self.blocks = make_layers(
+                                                    ^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 977, in make_layers
+    + get_offloader().wrap_modules(
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/vllm/model_executor/offloader/base.py", line 120, in wrap_modules
+    return list(modules_generator)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 978, in <genexpr>
+    layer_fn(prefix=f"{prefix}.{idx}") for idx in range(start_layer, end_layer)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/wan2_2_transformer.py", line 1006, in _make_block
+    return WanTransformerBlock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/wan2_2_transformer.py", line 739, in __init__
+    self.norm2 = LayerNorm(dim, eps, elementwise_affine=True) if cross_attn_norm else nn.Identity()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/layers/norm.py", line 33, in __init__
+    super().__init__(  # type: ignore[call-arg]
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/modules/normalization.py", line 219, in __init__
+    self.reset_parameters()
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/modules/normalization.py", line 223, in reset_parameters
+    init.ones_(self.weight)
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/init.py", line 365, in ones_
+    return _no_grad_fill_(tensor, 1.0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/init.py", line 165, in _no_grad_fill_
+    return tensor.fill_(val)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 122, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: level_zero backend failed with error: 40 (UR_RESULT_ERROR_OUT_OF_RESOURCES)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/lslusarc/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+[rank0]:     self.run()
+[rank0]:   File "/home/lslusarc/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/threading.py", line 1012, in run
+[rank0]:     self._target(*self._args, **self._kwargs)
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+[rank0]:     loop.run_until_complete(_run_orchestrator())
+[rank0]:   File "/home/lslusarc/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+[rank0]:     return future.result()
+[rank0]:            ^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+[rank0]:     self._initialize_stages(stage_init_timeout)
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+[rank0]:     self._runtime.initialize()
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 364, in initialize
+[rank0]:     raise exc
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 345, in initialize
+[rank0]:     initialized_clients = self._initialize_stage_replicas(stage_plans, self._stage_init_timeout)
+[rank0]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1185, in _initialize_stage_replicas
+[rank0]:     raise primary_exc
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1139, in _init_group
+[rank0]:     client = self._initialize_replica(
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1375, in _initialize_replica
+[rank0]:     return self._initialize_local_diffusion_replica(plan, stage_init_timeout)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_runtime.py", line 1496, in _initialize_local_diffusion_replica
+[rank0]:     client, resources = launch_diffusion_stage_replica(
+[rank0]:                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_engine_startup.py", line 1725, in launch_diffusion_stage_replica
+[rank0]:     client = initialize_diffusion_stage(
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/stage_init_utils.py", line 2219, in initialize_diffusion_stage
+[rank0]:     return create_diffusion_client(model, od_config, metadata, stage_init_timeout, use_inline)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/stage_diffusion_client.py", line 59, in create_diffusion_client
+[rank0]:     return InlineStageDiffusionClient(model, od_config, metadata)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/inline_stage_diffusion_client.py", line 71, in __init__
+[rank0]:     self._engine = DiffusionEngine.make_engine(self.od_config)
+[rank0]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/diffusion_engine.py", line 1648, in make_engine
+[rank0]:     engine = engine_class(config, scheduler=scheduler)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/diffusion_engine.py", line 325, in __init__
+[rank0]:     self._init_executor(od_config)
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/diffusion_engine.py", line 441, in _init_executor
+[rank0]:     self.executor = executor_class(od_config)
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/executor/abstract.py", line 84, in __init__
+[rank0]:     self._init_executor()
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/executor/uniproc_executor.py", line 67, in _init_executor
+[rank0]:     self.driver_worker = WorkerWrapperBase(
+[rank0]:                          ^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_worker.py", line 2603, in __init__
+[rank0]:     worker = worker_class(**worker_init_kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_worker.py", line 531, in __init__
+[rank0]:     self.load_model(load_format=self.od_config.diffusion_load_format)
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_worker.py", line 856, in load_model
+[rank0]:     self.model_runner.load_model(
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/worker/diffusion_model_runner.py", line 482, in load_model
+[rank0]:     self.pipeline = model_loader.load_model(
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/model_loader/diffusers_loader.py", line 818, in load_model
+[rank0]:     model = self._init_from_load_format(load_format, target_device, custom_pipeline_name, is_hsdp=False)
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/model_loader/diffusers_loader.py", line 1488, in _init_from_load_format
+[rank0]:     model = initialize_model(self.od_config, model_init_kwargs=model_init_kwargs)
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/registry.py", line 660, in initialize_model
+[rank0]:     model = model_class(od_config=od_config, **(model_init_kwargs or {}))
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/distributed/pipeline_parallel.py", line 129, in wrapped_init
+[rank0]:     init(self, *args, **kwargs)
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/pipeline_wan2_2.py", line 626, in __init__
+[rank0]:     self.transformer = self._create_transformer(transformer_config, component="transformer")
+[rank0]:                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/pipeline_wan2_2.py", line 693, in _create_transformer
+[rank0]:     return create_transformer_from_config(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/pipeline_wan2_2.py", line 328, in create_transformer_from_config
+[rank0]:     return WanTransformer3DModel(**kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/wan2_2_transformer.py", line 1031, in __init__
+[rank0]:     self.start_layer, self.end_layer, self.blocks = make_layers(
+[rank0]:                                                     ^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 977, in make_layers
+[rank0]:     + get_offloader().wrap_modules(
+[rank0]:       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/vllm/model_executor/offloader/base.py", line 120, in wrap_modules
+[rank0]:     return list(modules_generator)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 978, in <genexpr>
+[rank0]:     layer_fn(prefix=f"{prefix}.{idx}") for idx in range(start_layer, end_layer)
+[rank0]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/wan2_2_transformer.py", line 1006, in _make_block
+[rank0]:     return WanTransformerBlock(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/models/wan2_2/wan2_2_transformer.py", line 739, in __init__
+[rank0]:     self.norm2 = LayerNorm(dim, eps, elementwise_affine=True) if cross_attn_norm else nn.Identity()
+[rank0]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/diffusion/layers/norm.py", line 33, in __init__
+[rank0]:     super().__init__(  # type: ignore[call-arg]
+[rank0]:   File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/modules/normalization.py", line 219, in __init__
+[rank0]:     self.reset_parameters()
+[rank0]:   File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/modules/normalization.py", line 223, in reset_parameters
+[rank0]:     init.ones_(self.weight)
+[rank0]:   File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/init.py", line 365, in ones_
+[rank0]:     return _no_grad_fill_(tensor, 1.0)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/nn/init.py", line 165, in _no_grad_fill_
+[rank0]:     return tensor.fill_(val)
+[rank0]:            ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/omni034/venv/lib/python3.12/site-packages/torch/utils/_device.py", line 122, in __torch_function__
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]: RuntimeError: level_zero backend failed with error: 40 (UR_RESULT_ERROR_OUT_OF_RESOURCES)
+
+[rank0]: The above exception was the direct cause of the following exception:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/lslusarc/src/tt-omni-bench/bench_tt.py", line 168, in <module>
+[rank0]:     main()
+[rank0]:   File "/home/lslusarc/src/tt-omni-bench/bench_tt.py", line 93, in main
+[rank0]:     omni = Omni(**kwargs)
+[rank0]:            ^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/entrypoints/omni_base.py", line 228, in __init__
+[rank0]:     self.engine = self._create_engine(
+[rank0]:                   ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/entrypoints/omni.py", line 34, in _create_engine
+[rank0]:     return AsyncOmniEngine(**engine_kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/omni_engine_base.py", line 404, in __init__
+[rank0]:     self._wait_for_orchestrator_init(startup_future, startup_timeout)
+[rank0]:   File "/home/lslusarc/src/vllm-omni-tt/vllm_omni/engine/omni_engine_base.py", line 636, in _wait_for_orchestrator_init
+[rank0]:     self.orchestrator_loop = startup_future.result(timeout=min(remaining, _STARTUP_POLL_INTERVAL_S))
+[rank0]:                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+[rank0]:     return self.__get_result()
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/lslusarc/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+[rank0]:     raise self._exception
+[rank0]: RuntimeError: Orchestrator initialization failed: level_zero backend failed with error: 40 (UR_RESULT_ERROR_OUT_OF_RESOURCES)

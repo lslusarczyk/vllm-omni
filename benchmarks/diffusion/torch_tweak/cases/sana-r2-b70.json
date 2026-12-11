@@ -1,0 +1,19 @@
+[
+ {
+  "model": "/root/.cache/huggingface/hub/models--Efficient-Large-Model--SANA-Video_2B_480p_diffusers/snapshots/db5f398b13ca086d09a50ce156c20527773841b1",
+  "steps": 20,
+  "guidance": 6.0,
+  "modules": [
+   "transformer"
+  ],
+  "requests": 4,
+  "tag": "sana-480x832-81f-r2",
+  "height": 480,
+  "width": 832,
+  "frames": 81,
+  "modes": [
+   "eager",
+   "tt"
+  ]
+ }
+]

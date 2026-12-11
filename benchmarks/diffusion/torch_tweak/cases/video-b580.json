@@ -1,0 +1,65 @@
+[
+ {
+  "model": "/home/lslusarc/.cache/huggingface/hub/models--Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/0fad780a534b6463e45facd96134c9f345acfa5b",
+  "steps": 20,
+  "guidance": 5.0,
+  "modules": [
+   "transformer"
+  ],
+  "omni_extra": {
+   "flow_shift": 3.0
+  },
+  "requests": 3,
+  "tag": "wan-256x448-17f",
+  "height": 256,
+  "width": 448,
+  "frames": 17
+ },
+ {
+  "model": "/home/lslusarc/.cache/huggingface/hub/models--Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/0fad780a534b6463e45facd96134c9f345acfa5b",
+  "steps": 20,
+  "guidance": 5.0,
+  "modules": [
+   "transformer"
+  ],
+  "omni_extra": {
+   "flow_shift": 3.0
+  },
+  "requests": 3,
+  "tag": "wan-480x832-33f",
+  "height": 480,
+  "width": 832,
+  "frames": 33
+ },
+ {
+  "model": "/home/lslusarc/.cache/huggingface/hub/models--Efficient-Large-Model--SANA-Video_2B_480p_diffusers/snapshots/db5f398b13ca086d09a50ce156c20527773841b1",
+  "steps": 20,
+  "guidance": 6.0,
+  "modules": [
+   "transformer"
+  ],
+  "requests": 3,
+  "tag": "sana-480x832-33f",
+  "height": 480,
+  "width": 832,
+  "frames": 33
+ },
+ {
+  "model": "/home/lslusarc/.cache/huggingface/hub/models--Efficient-Large-Model--SANA-Video_2B_480p_diffusers/snapshots/db5f398b13ca086d09a50ce156c20527773841b1",
+  "steps": 20,
+  "guidance": 6.0,
+  "modules": [
+   "transformer"
+  ],
+  "requests": 2,
+  "tag": "sana-480x832-81f",
+  "height": 480,
+  "width": 832,
+  "frames": 81,
+  "modes": [
+   "eager",
+   "compile",
+   "tt"
+  ]
+ }
+]
