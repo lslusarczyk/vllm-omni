@@ -62,7 +62,10 @@ Performance varies by use, configuration and other factors.
 ![Speedup over eager on the Arc Pro B70](figures/speedup-b70.svg)
 
 *Figure 1. Warm request latency of eager divided by the warm latency of each mode on the Arc Pro B70.
-Eager and `torch.compile` both run inside vLLM-Omni; the line at 1.0 is eager.
+Eager and both `torch.compile` modes run inside vLLM-Omni; the line at 1.0 is eager.
+Gray is the default regional `torch.compile`; orange compiles the whole transformer for one shape
+([Other vLLM-Omni compile options](#other-vllm-omni-compile-options)).
+`sdxl-1024-unet-vae` tunes the UNet and the VAE with Torch Tweak only.
 The label names the backend Torch Tweak selected.
 Above 1.0 is faster than eager.*
 
@@ -74,59 +77,60 @@ SANA-Video and Wan do not fit in its 12 GB.*
 *Table 1. Warm median latency per request in seconds.
 The eager column is the faster of two eager processes.
 Speedups over eager are in parentheses.
+Full static is `diffusion_compile_granularity="full"` with `diffusion_compile_dynamic=False`.
 Tune is the idle time Torch Tweak spent per module and shape.*
 
 <!-- BEGIN summary -->
 **Arc Pro B70**
 
-| Case | Model | Input | Steps | Eager s | torch.compile s | Torch Tweak s | Selected | Tune s |
-|---|---|---|---|---|---|---|---|---|
-| [sdxl-512](#sdxl-512) | SDXL base 1.0 | 512x512 | 20 | 1.766 | 1.613 (1.09x) | 1.370 (**1.29x**) | XPU graph | 18 |
-| [sdxl-768](#sdxl-768) | SDXL base 1.0 | 768x768 | 20 | 2.332 | 2.580 (0.90x) | 2.302 (**1.01x**) | XPU graph | 20 |
-| [sdxl-832x1216](#sdxl-832x1216) | SDXL base 1.0 | 832x1216 | 20 | 3.695 | 3.887 (0.95x) | 3.681 (**1.00x**) | Eager | 116 |
-| [sdxl-1344x768](#sdxl-1344x768) | SDXL base 1.0 | 1344x768 | 20 | 3.735 | 3.896 (0.96x) | 3.756 (**0.99x**) | Eager | 109 |
-| [sdxl-1024](#sdxl-1024) | SDXL base 1.0 | 1024x1024 | 20 | 3.763 | 3.903 (0.96x) | 3.689 (**1.02x**) | XPU graph | 22 |
-| [sdxl-1024-cfg1](#sdxl-1024-cfg1) | SDXL base 1.0 | 1024x1024 | 20 | 1.959 | 2.051 (0.96x) | 1.942 (**1.01x**) | XPU graph | 24 |
-| [sdxl-1024-unet-vae](#sdxl-1024-unet-vae) | SDXL base 1.0 | 1024x1024 | 20 | 3.760 | - | 3.694 (**1.02x**) | Eager, XPU graph | 22 + 49 |
-| [sdxl-512-4steps](#sdxl-512-4steps) | SDXL base 1.0 | 512x512 | 4 | 0.408 | 0.376 (1.09x) | 0.334 (**1.22x**) | XPU graph | 19 |
-| [sdxl-mixed-512-768-1024 @ 512x512](#sdxl-mixed-512-768-1024) | SDXL base 1.0 | 512x512 | 20 | 1.745 | 1.594 (1.09x) | 1.371 (**1.27x**) | XPU graph | 18 + 182 + 12 |
-| [sdxl-mixed-512-768-1024 @ 768x768](#sdxl-mixed-512-768-1024) | SDXL base 1.0 | 768x768 | 20 | 2.337 | 2.595 (0.90x) | 2.290 (**1.02x**) | XPU graph | 18 + 182 + 12 |
-| [sdxl-mixed-512-768-1024 @ 1024x1024](#sdxl-mixed-512-768-1024) | SDXL base 1.0 | 1024x1024 | 20 | 3.769 | 3.926 (0.96x) | 3.697 (**1.02x**) | XPU graph | 18 + 182 + 12 |
-| [klein-512](#klein-512) | FLUX.2 klein 4B | 512x512 | 4 | 0.579 | 0.520 (1.11x) | 0.519 (**1.12x**) | Inductor | 48 |
-| [klein-1360x768](#klein-1360x768) | FLUX.2 klein 4B | 1360x768 | 4 | 1.904 | 1.678 (1.13x) | 1.678 (**1.13x**) | Inductor | 61 |
-| [klein-1024](#klein-1024) | FLUX.2 klein 4B | 1024x1024 | 4 | 1.897 | 1.667 (1.14x) | 1.665 (**1.14x**) | Inductor | 64 |
-| [schnell-fp8-1024](#schnell-fp8-1024) | FLUX.1 schnell, FP8 | 1024x1024 | 4 | 3.993 | 3.451 (1.16x) | 3.423 (**1.17x**) | Inductor | 116 |
-| [zimage-512](#zimage-512) | Z-Image Turbo | 512x512 | 9 | 1.758 | 1.244 (1.41x) | 1.754 (**1.00x**) | Eager | 60 |
-| [zimage-720x1280](#zimage-720x1280) | Z-Image Turbo | 1280x720 | 9 | 6.457 | 4.184 (1.54x) | 4.134 (**1.56x**) | Inductor | 111 |
-| [zimage-1024](#zimage-1024) | Z-Image Turbo | 1024x1024 | 9 | 7.294 | 4.740 (1.54x) | 7.307 (**1.00x**) | Eager | 92 |
-| [wan22-5b-480x832-49f](#wan22-5b-480x832-49f) | Wan2.2 TI2V 5B | 832x480, 49 frames | 20 | 36.8 | 28.5 (1.29x) | 28.0 (**1.32x**) | Inductor | 80 |
-| [wan22-5b-704x1280-33f](#wan22-5b-704x1280-33f) | Wan2.2 TI2V 5B | 1280x704, 33 frames | 20 | 59.0 | 46.7 (1.26x) | 45.7 (**1.29x**) | Inductor | 108 |
-| [wan22-5b-704x1280-121f](#wan22-5b-704x1280-121f) | Wan2.2 TI2V 5B | 1280x704, 121 frames | 20 | 279.5 | 237.9 (1.17x) | 234.2 (**1.19x**) | Inductor | 383 |
-| [wan-256x448-17f](#wan-256x448-17f) | Wan2.1 T2V 1.3B | 448x256, 17 frames | 20 | 4.835 | 3.476 (1.39x) | 3.376 (**1.43x**) | Inductor | 41 |
-| [wan-480x832-33f](#wan-480x832-33f) | Wan2.1 T2V 1.3B | 832x480, 33 frames | 20 | 42.5 | 31.3 (1.36x) | 30.5 (**1.39x**) | Inductor | 93 |
-| [wan-480x832-81f](#wan-480x832-81f) | Wan2.1 T2V 1.3B | 832x480, 81 frames | 20 | 139.9 | 115.2 (1.21x) | 112.7 (**1.24x**) | Inductor | 228 |
-| [sana-480x832-33f](#sana-480x832-33f) | SANA-Video 2B 480p | 832x480, 33 frames | 20 | 45.8 | 45.8 (1.00x) | 34.8 (**1.31x**) | Inductor | 245 |
-| [sana-480x832-81f](#sana-480x832-81f) | SANA-Video 2B 480p | 832x480, 81 frames | 20 | 107.9 | 107.8 (1.00x) | 83.3 (**1.29x**) | Inductor | 715 |
-| **Geometric mean** | | | | | **1.13x** over 25 rows | **1.16x** over 26 rows | Torch Tweak over torch.compile: **1.03x** | |
+| Case | Model | Input | Steps | Eager s | torch.compile s | Full static s | Torch Tweak s | Selected | Tune s |
+|---|---|---|---|---|---|---|---|---|---|
+| [sdxl-512](#sdxl-512) | SDXL base 1.0 | 512x512 | 20 | 1.766 | 1.613 (1.09x) | 1.562 (1.13x) | 1.370 (**1.29x**) | XPU graph | 18 |
+| [sdxl-768](#sdxl-768) | SDXL base 1.0 | 768x768 | 20 | 2.332 | 2.580 (0.90x) | 2.516 (0.93x) | 2.302 (**1.01x**) | XPU graph | 20 |
+| [sdxl-832x1216](#sdxl-832x1216) | SDXL base 1.0 | 832x1216 | 20 | 3.695 | 3.887 (0.95x) | 3.808 (0.97x) | 3.681 (**1.00x**) | Eager | 116 |
+| [sdxl-1344x768](#sdxl-1344x768) | SDXL base 1.0 | 1344x768 | 20 | 3.735 | 3.896 (0.96x) | 3.759 (0.99x) | 3.756 (**0.99x**) | Eager | 109 |
+| [sdxl-1024](#sdxl-1024) | SDXL base 1.0 | 1024x1024 | 20 | 3.763 | 3.903 (0.96x) | 3.885 (0.97x) | 3.689 (**1.02x**) | XPU graph | 22 |
+| [sdxl-1024-cfg1](#sdxl-1024-cfg1) | SDXL base 1.0 | 1024x1024 | 20 | 1.959 | 2.051 (0.96x) | 2.003 (0.98x) | 1.942 (**1.01x**) | XPU graph | 24 |
+| [sdxl-1024-unet-vae](#sdxl-1024-unet-vae) | SDXL base 1.0 | 1024x1024 | 20 | 3.760 | - | not run | 3.694 (**1.02x**) | Eager, XPU graph | 22 + 49 |
+| [sdxl-512-4steps](#sdxl-512-4steps) | SDXL base 1.0 | 512x512 | 4 | 0.408 | 0.376 (1.09x) | 0.366 (1.11x) | 0.334 (**1.22x**) | XPU graph | 19 |
+| [sdxl-mixed-512-768-1024 @ 512x512](#sdxl-mixed-512-768-1024) | SDXL base 1.0 | 512x512 | 20 | 1.745 | 1.594 (1.09x) | 1.563 (1.12x) | 1.371 (**1.27x**) | XPU graph | 18 + 182 + 12 |
+| [sdxl-mixed-512-768-1024 @ 768x768](#sdxl-mixed-512-768-1024) | SDXL base 1.0 | 768x768 | 20 | 2.337 | 2.595 (0.90x) | 2.531 (0.92x) | 2.290 (**1.02x**) | XPU graph | 18 + 182 + 12 |
+| [sdxl-mixed-512-768-1024 @ 1024x1024](#sdxl-mixed-512-768-1024) | SDXL base 1.0 | 1024x1024 | 20 | 3.769 | 3.926 (0.96x) | 3.792 (0.99x) | 3.697 (**1.02x**) | XPU graph | 18 + 182 + 12 |
+| [klein-512](#klein-512) | FLUX.2 klein 4B | 512x512 | 4 | 0.579 | 0.520 (1.11x) | 0.521 (1.11x) | 0.519 (**1.12x**) | Inductor | 48 |
+| [klein-1360x768](#klein-1360x768) | FLUX.2 klein 4B | 1360x768 | 4 | 1.904 | 1.678 (1.13x) | 1.671 (1.14x) | 1.678 (**1.13x**) | Inductor | 61 |
+| [klein-1024](#klein-1024) | FLUX.2 klein 4B | 1024x1024 | 4 | 1.897 | 1.667 (1.14x) | 1.663 (1.14x) | 1.665 (**1.14x**) | Inductor | 64 |
+| [schnell-fp8-1024](#schnell-fp8-1024) | FLUX.1 schnell, FP8 | 1024x1024 | 4 | 3.993 | 3.451 (1.16x) | 3.417 (1.17x) | 3.423 (**1.17x**) | Inductor | 116 |
+| [zimage-512](#zimage-512) | Z-Image Turbo | 512x512 | 9 | 1.758 | 1.244 (1.41x) | 1.238 (1.42x) | 1.754 (**1.00x**) | Eager | 60 |
+| [zimage-720x1280](#zimage-720x1280) | Z-Image Turbo | 1280x720 | 9 | 6.457 | 4.184 (1.54x) | 4.122 (1.57x) | 4.134 (**1.56x**) | Inductor | 111 |
+| [zimage-1024](#zimage-1024) | Z-Image Turbo | 1024x1024 | 9 | 7.294 | 4.740 (1.54x) | 4.671 (1.56x) | 7.307 (**1.00x**) | Eager | 92 |
+| [wan22-5b-480x832-49f](#wan22-5b-480x832-49f) | Wan2.2 TI2V 5B | 832x480, 49 frames | 20 | 36.8 | 28.5 (1.29x) | 28.0 (1.32x) | 28.0 (**1.32x**) | Inductor | 80 |
+| [wan22-5b-704x1280-33f](#wan22-5b-704x1280-33f) | Wan2.2 TI2V 5B | 1280x704, 33 frames | 20 | 59.0 | 46.7 (1.26x) | 45.9 (1.29x) | 45.7 (**1.29x**) | Inductor | 108 |
+| [wan22-5b-704x1280-121f](#wan22-5b-704x1280-121f) | Wan2.2 TI2V 5B | 1280x704, 121 frames | 20 | 279.5 | 237.9 (1.17x) | 234.4 (1.19x) | 234.2 (**1.19x**) | Inductor | 383 |
+| [wan-256x448-17f](#wan-256x448-17f) | Wan2.1 T2V 1.3B | 448x256, 17 frames | 20 | 4.835 | 3.476 (1.39x) | 3.372 (1.43x) | 3.376 (**1.43x**) | Inductor | 41 |
+| [wan-480x832-33f](#wan-480x832-33f) | Wan2.1 T2V 1.3B | 832x480, 33 frames | 20 | 42.5 | 31.3 (1.36x) | 30.5 (1.39x) | 30.5 (**1.39x**) | Inductor | 93 |
+| [wan-480x832-81f](#wan-480x832-81f) | Wan2.1 T2V 1.3B | 832x480, 81 frames | 20 | 139.9 | 115.2 (1.21x) | 113.2 (1.24x) | 112.7 (**1.24x**) | Inductor | 228 |
+| [sana-480x832-33f](#sana-480x832-33f) | SANA-Video 2B 480p | 832x480, 33 frames | 20 | 45.8 | 45.8 (1.00x) | 34.9 (1.31x) | 34.8 (**1.31x**) | Inductor | 245 |
+| [sana-480x832-81f](#sana-480x832-81f) | SANA-Video 2B 480p | 832x480, 81 frames | 20 | 107.9 | 107.8 (1.00x) | 82.9 (1.30x) | 83.3 (**1.29x**) | Inductor | 715 |
+| **Geometric mean** | | | | | **1.13x** over 25 rows | **1.17x** over 25 rows | **1.16x** over 26 rows | Torch Tweak over torch.compile: **1.03x** | |
 
 **Arc B580**
 
-| Case | Model | Input | Steps | Eager s | torch.compile s | Torch Tweak s | Selected | Tune s |
-|---|---|---|---|---|---|---|---|---|
-| [sdxl-512](#sdxl-512) | SDXL base 1.0 | 512x512 | 20 | 1.978 | 1.853 (1.07x) | 1.574 (**1.26x**) | XPU graph | 21 |
-| [sdxl-768](#sdxl-768) | SDXL base 1.0 | 768x768 | 20 | 3.061 | 3.240 (0.94x) | 3.019 (**1.01x**) | XPU graph | 24 |
-| [sdxl-832x1216](#sdxl-832x1216) | SDXL base 1.0 | 832x1216 | 20 | 4.957 | 5.057 (0.98x) | 4.962 (**1.00x**) | Eager | 131 |
-| [sdxl-1344x768](#sdxl-1344x768) | SDXL base 1.0 | 1344x768 | 20 | 4.904 | 4.973 (0.99x) | 4.813 (**1.02x**) | Inductor | 125 |
-| [sdxl-1024](#sdxl-1024) | SDXL base 1.0 | 1024x1024 | 20 | 4.761 | 4.945 (0.96x) | 4.759 (**1.00x**) | Eager | 121 |
-| [sdxl-1024-cfg1](#sdxl-1024-cfg1) | SDXL base 1.0 | 1024x1024 | 20 | 2.495 | 2.582 (0.97x) | 2.497 (**1.00x**) | Eager | 25 |
-| [sdxl-1024-unet-vae](#sdxl-1024-unet-vae) | SDXL base 1.0 | 1024x1024 | 20 | 4.752 | - | [failed](#where-it-fails) | - | - |
-| [sdxl-512-4steps](#sdxl-512-4steps) | SDXL base 1.0 | 512x512 | 4 | 0.458 | 0.441 (1.04x) | 0.386 (**1.19x**) | XPU graph | 21 |
-| [sdxl-mixed-512-768-1024 @ 512x512](#sdxl-mixed-512-768-1024) | SDXL base 1.0 | 512x512 | 20 | 2.060 | 1.856 (1.11x) | 1.587 (**1.30x**) | Eager, XPU graph | 22 + 220 + 14 |
-| [sdxl-mixed-512-768-1024 @ 768x768](#sdxl-mixed-512-768-1024) | SDXL base 1.0 | 768x768 | 20 | 3.080 | 3.248 (0.95x) | 3.025 (**1.02x**) | Eager, XPU graph | 22 + 220 + 14 |
-| [sdxl-mixed-512-768-1024 @ 1024x1024](#sdxl-mixed-512-768-1024) | SDXL base 1.0 | 1024x1024 | 20 | 4.768 | 4.970 (0.96x) | 4.783 (**1.00x**) | Eager, XPU graph | 22 + 220 + 14 |
-| [sana-480x832-33f](#sana-480x832-33f) | SANA-Video 2B 480p | 832x480, 33 frames | 20 | failed | failed | failed | | |
-| [sana-480x832-81f](#sana-480x832-81f) | SANA-Video 2B 480p | 832x480, 81 frames | 20 | failed | failed | failed | | |
-| **Geometric mean** | | | | | **0.99x** over 10 rows | **1.07x** over 10 rows | Torch Tweak over torch.compile: **1.08x** | |
+| Case | Model | Input | Steps | Eager s | torch.compile s | Full static s | Torch Tweak s | Selected | Tune s |
+|---|---|---|---|---|---|---|---|---|---|
+| [sdxl-512](#sdxl-512) | SDXL base 1.0 | 512x512 | 20 | 1.978 | 1.853 (1.07x) | 1.783 (1.11x) | 1.574 (**1.26x**) | XPU graph | 21 |
+| [sdxl-768](#sdxl-768) | SDXL base 1.0 | 768x768 | 20 | 3.061 | 3.240 (0.94x) | 3.094 (0.99x) | 3.019 (**1.01x**) | XPU graph | 24 |
+| [sdxl-832x1216](#sdxl-832x1216) | SDXL base 1.0 | 832x1216 | 20 | 4.957 | 5.057 (0.98x) | 4.939 (1.00x) | 4.962 (**1.00x**) | Eager | 131 |
+| [sdxl-1344x768](#sdxl-1344x768) | SDXL base 1.0 | 1344x768 | 20 | 4.904 | 4.973 (0.99x) | 4.821 (1.02x) | 4.813 (**1.02x**) | Inductor | 125 |
+| [sdxl-1024](#sdxl-1024) | SDXL base 1.0 | 1024x1024 | 20 | 4.761 | 4.945 (0.96x) | 4.806 (0.99x) | 4.759 (**1.00x**) | Eager | 121 |
+| [sdxl-1024-cfg1](#sdxl-1024-cfg1) | SDXL base 1.0 | 1024x1024 | 20 | 2.495 | 2.582 (0.97x) | 2.523 (0.99x) | 2.497 (**1.00x**) | Eager | 25 |
+| [sdxl-1024-unet-vae](#sdxl-1024-unet-vae) | SDXL base 1.0 | 1024x1024 | 20 | 4.752 | - | not run | [failed](#where-it-fails) | - | - |
+| [sdxl-512-4steps](#sdxl-512-4steps) | SDXL base 1.0 | 512x512 | 4 | 0.458 | 0.441 (1.04x) | 0.427 (1.07x) | 0.386 (**1.19x**) | XPU graph | 21 |
+| [sdxl-mixed-512-768-1024 @ 512x512](#sdxl-mixed-512-768-1024) | SDXL base 1.0 | 512x512 | 20 | 2.060 | 1.856 (1.11x) | 1.789 (1.15x) | 1.587 (**1.30x**) | Eager, XPU graph | 22 + 220 + 14 |
+| [sdxl-mixed-512-768-1024 @ 768x768](#sdxl-mixed-512-768-1024) | SDXL base 1.0 | 768x768 | 20 | 3.080 | 3.248 (0.95x) | 3.108 (0.99x) | 3.025 (**1.02x**) | Eager, XPU graph | 22 + 220 + 14 |
+| [sdxl-mixed-512-768-1024 @ 1024x1024](#sdxl-mixed-512-768-1024) | SDXL base 1.0 | 1024x1024 | 20 | 4.768 | 4.970 (0.96x) | 4.816 (0.99x) | 4.783 (**1.00x**) | Eager, XPU graph | 22 + 220 + 14 |
+| [sana-480x832-33f](#sana-480x832-33f) | SANA-Video 2B 480p | 832x480, 33 frames | 20 | failed | failed | failed | failed | | |
+| [sana-480x832-81f](#sana-480x832-81f) | SANA-Video 2B 480p | 832x480, 81 frames | 20 | failed | failed | failed | failed | | |
+| **Geometric mean** | | | | | **0.99x** over 10 rows | **1.03x** over 10 rows | **1.07x** over 10 rows | Torch Tweak over torch.compile: **1.08x** | |
 <!-- END summary -->
 
 The results fall into four groups.

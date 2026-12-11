@@ -227,22 +227,29 @@ def summary_table(data: dict) -> str:
         lines += [
             f"**{name}**",
             "",
-            "| Case | Model | Input | Steps | Eager s | torch.compile s | Torch Tweak s | Selected | Tune s |",
-            "|---|---|---|---|---|---|---|---|---|",
+            (
+                "| Case | Model | Input | Steps | Eager s | torch.compile s | Full static s | Torch Tweak s | Selected "
+                "| Tune s |"
+            ),
+            "|---|---|---|---|---|---|---|---|---|---|",
         ]
-        tt_gains, compile_gains, tt_over_compile = [], [], []
+        tt_gains, compile_gains, full_gains, tt_over_compile = [], [], [], []
         for entry in data[gpu]:
             case = entry["case"]
             model, _ = family(entry["base"])
             if entry["failed"] and not entry["times"]:
                 lines.append(
                     f"| [{entry['label']}](#{entry['base']}) | {model} | {input_of(case)} | {case['steps']} "
-                    "| failed | failed | failed | | |"
+                    "| failed | failed | failed | failed | | |"
                 )
                 continue
             s_tt, s_compile = speedup(entry, "tt"), speedup(entry, "compile")
             tt_cell = f"{fmt(entry['times'].get('tt'))} (**{s_tt:.2f}x**)" if s_tt else "failed"
             compile_cell = f"{fmt(entry['times'].get('compile'))} ({s_compile:.2f}x)" if s_compile else "-"
+            s_full = speedup(entry, "compile_full")
+            full_cell = f"{fmt(entry['times'].get('compile_full'))} ({s_full:.2f}x)" if s_full else "not run"
+            if s_full:
+                full_gains.append(s_full)
             if s_tt:
                 tt_gains.append(s_tt)
             if s_compile:
@@ -256,11 +263,12 @@ def summary_table(data: dict) -> str:
             shape = input_of(case) if "@" not in entry["label"] else entry["label"].split("@ ")[1]
             lines.append(
                 f"| [{entry['label']}](#{entry['base']}) | {model} | {shape} "
-                f"| {case['steps']} | {fmt(entry['eager'])} | {compile_cell} | {tt_cell} | {selected} | {tunes} |"
+                f"| {case['steps']} | {fmt(entry['eager'])} | {compile_cell} | {full_cell} | {tt_cell} | {selected} | {tunes} |"
             )
         lines += [
             (
                 f"| **Geometric mean** | | | | | **{geomean(compile_gains):.2f}x** over {len(compile_gains)} rows "
+                f"| **{geomean(full_gains):.2f}x** over {len(full_gains)} rows "
                 f"| **{geomean(tt_gains):.2f}x** over {len(tt_gains)} rows | Torch Tweak over torch.compile: "
                 f"**{geomean(tt_over_compile):.2f}x** | |"
             ),
@@ -632,28 +640,32 @@ def details(cases: dict, data: dict) -> str:
 def speedup_figure(data: dict, gpu: str, path: Path) -> None:
     entries = [e for e in data[gpu] if e["times"].get("tt") and e["eager"]]
     labels = [e["label"] for e in entries]
-    fig, ax = plt.subplots(figsize=(9, 0.42 * len(entries) + 1.2))
+    fig, ax = plt.subplots(figsize=(9, 0.6 * len(entries) + 1.2))
     y = range(len(entries))
     compile_values = [speedup(e, "compile") or 0 for e in entries]
+    full_values = [speedup(e, "compile_full") or 0 for e in entries]
     tt_values = [speedup(e, "tt") for e in entries]
-    ax.barh(
-        [i + 0.2 for i in y],
-        compile_values,
-        height=0.4,
-        color=COLORS["compile"],
-        label="torch.compile",
-    )
-    ax.barh(
-        [i - 0.2 for i in y],
-        tt_values,
-        height=0.4,
-        color=COLORS["tt"],
-        label="Torch Tweak",
-    )
+    for offset, values, mode, label in (
+        (-0.27, compile_values, "compile", "torch.compile"),
+        (0.0, full_values, "compile_full", OMNI_MODES["compile_full"]),
+        (0.27, tt_values, "tt", "Torch Tweak"),
+    ):
+        ax.barh([i + offset for i in y], values, height=0.27, color=COLORS[mode], label=label)
     for i, entry in enumerate(entries):
         ax.text(
+            full_values[i] + 0.01 if full_values[i] else 0.61,
+            i,
+            f"{full_values[i]:.2f}x"
+            if full_values[i]
+            else "full and static not run"
+            if compile_values[i]
+            else "torch.compile modes not run",
+            va="center",
+            fontsize=7,
+        )
+        ax.text(
             tt_values[i] + 0.01,
-            i - 0.2,
+            i + 0.27,
             f"{tt_values[i]:.2f}x {', '.join(sorted(set(entry['selected'])))}",
             va="center",
             fontsize=7,
@@ -661,7 +673,7 @@ def speedup_figure(data: dict, gpu: str, path: Path) -> None:
         if compile_values[i]:
             ax.text(
                 compile_values[i] + 0.01,
-                i + 0.2,
+                i - 0.27,
                 f"{compile_values[i]:.2f}x",
                 va="center",
                 fontsize=7,
