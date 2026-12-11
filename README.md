@@ -3,6 +3,7 @@
 [`benchmarks/diffusion/torch_tweak/PERFORMANCE.md`](benchmarks/diffusion/torch_tweak/PERFORMANCE.md) is the
 performance report at `ae6d44263`: 35 cases on the Arc Pro B70 and the Arc B580, with logs, harness and
 figures.
+[`.claude/skills/torch-tweak-perf-report/SKILL.md`](.claude/skills/torch-tweak-perf-report/SKILL.md) describes how to repeat the run with another Torch Tweak or vLLM-Omni.
 The sections below hold the earlier SDXL evidence.
 
 SDXL base 1.0, 20 steps, guidance 5.0, prompt "A red fox in fresh snow, cinematic", seeds 42 to 45.

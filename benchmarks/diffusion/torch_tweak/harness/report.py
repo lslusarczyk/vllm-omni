@@ -17,8 +17,9 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+matplotlib.rcParams["svg.hashsalt"] = "torch-tweak-report"
 import matplotlib.pyplot as plt
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 GPUS = {"b70": "Arc Pro B70", "b580": "Arc B580"}
 
@@ -621,7 +622,7 @@ def speedup_figure(data: dict, gpu: str, path: Path) -> None:
     ax.set_title(f"vLLM-Omni diffusion on the {GPUS[gpu]}")
     ax.legend(loc="lower right", fontsize=8)
     fig.tight_layout()
-    fig.savefig(path)
+    fig.savefig(path, metadata={"Date": None})
     plt.close(fig)
 
 
@@ -659,7 +660,7 @@ def tune_figure(data: dict, path: Path) -> None:
     ax.set_title("Idle tuning time against request latency")
     ax.legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(path)
+    fig.savefig(path, metadata={"Date": None})
     plt.close(fig)
 
 
@@ -692,7 +693,7 @@ def timeline_figure(root: Path, path: Path) -> None:
     axes[0].set_ylabel("Latency, s", fontsize=8)
     axes[0].legend(fontsize=7)
     fig.tight_layout()
-    fig.savefig(path)
+    fig.savefig(path, metadata={"Date": None})
     plt.close(fig)
 
 
@@ -732,35 +733,74 @@ def quality_figure(data: dict, path: Path) -> None:
     ax.set_title("Output against eager PyTorch")
     ax.legend(fontsize=7, loc="lower left")
     fig.tight_layout()
-    fig.savefig(path)
+    fig.savefig(path, metadata={"Date": None})
     plt.close(fig)
+
+
+SAMPLE_NOTES = {
+    ("b70", "sdxl-1024-unet-vae", "compile"): "not run:\nsee sdxl-1024",
+    ("b580", "sdxl-1024-unet-vae", "compile"): "not run:\nsee sdxl-1024",
+    ("b580", "sdxl-1024-unet-vae", "tt"): "failed:\nGPU hang,\nSPJT-636",
+    (
+        "b70",
+        "sana-480x832-81f-r2",
+        "compile",
+    ): "not run in\nthe repeat;\nsee Table 1\nfor the first run",
+}
+
+
+def missing_sample_note(gpu: str, entry: dict, mode: str) -> str:
+    """Text for a sample cell without an image. Every empty cell in a published sheet carries a reason."""
+    note = SAMPLE_NOTES.get((gpu, entry["tag"], mode))
+    if note:
+        return note
+    return "failed" if mode in entry["failed"] else "not run"
 
 
 def samples_figure(root: Path, gpu: str, path: Path, data: dict) -> None:
     sample_dir = root / "figures" / "samples" / gpu
-    tags = []
+    entries = {}
     for entry in data[gpu]:
         if (
-            entry["tag"] not in tags
+            entry["tag"] not in entries
             and (sample_dir / entry["tag"] / "eager.png").exists()
         ):
-            tags.append(entry["tag"])
+            entries[entry["tag"]] = entry
+    tags = list(entries)
     tile, label_width, header = 160, 210, 22
     sheet = Image.new(
         "RGB", (label_width + 3 * tile, header + tile * len(tags)), "white"
     )
     draw = ImageDraw.Draw(sheet)
+    font = ImageFont.load_default(size=13)
     for column, mode in enumerate(("eager", "torch.compile", "Torch Tweak")):
-        draw.text((label_width + column * tile + 4, 4), mode, fill="black")
+        draw.text((label_width + column * tile + 4, 4), mode, fill="black", font=font)
     for row, tag in enumerate(tags):
         top = header + row * tile
-        draw.text((4, top + tile // 2 - 6), tag.removesuffix("-r2"), fill="black")
+        draw.text(
+            (4, top + tile // 2 - 6), tag.removesuffix("-r2"), fill="black", font=font
+        )
         for column, mode in enumerate(("eager", "compile", "tt")):
             source = sample_dir / tag / f"{mode}.png"
             if source.exists():
                 image = Image.open(source).convert("RGB")
                 image.thumbnail((tile - 4, tile - 4))
                 sheet.paste(image, (label_width + column * tile + 2, top + 2))
+            else:
+                left = label_width + column * tile
+                draw.rectangle(
+                    (left + 2, top + 2, left + tile - 3, top + tile - 3),
+                    fill="#eeeeee",
+                    outline="#999999",
+                )
+                draw.multiline_text(
+                    (left + tile // 2, top + tile // 2),
+                    missing_sample_note(gpu, entries[tag], mode),
+                    fill="black",
+                    anchor="mm",
+                    align="center",
+                    font=font,
+                )
     sheet.save(path, optimize=True)
 
 

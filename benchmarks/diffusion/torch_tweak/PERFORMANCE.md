@@ -47,6 +47,7 @@ Performance varies by use, configuration and other factors.
 ![Speedup over eager on the Arc Pro B70](figures/speedup-b70.svg)
 
 *Figure 1. Warm request latency of eager divided by the warm latency of each mode on the Arc Pro B70.
+Eager and `torch.compile` both run inside vLLM-Omni; the line at 1.0 is eager.
 The label names the backend Torch Tweak selected.
 Above 1.0 is faster than eager.*
 
@@ -261,11 +262,18 @@ We did not find the cause.
 
 *Figure 6. Seed 43 for each case on the Arc Pro B70: eager, `torch.compile`, Torch Tweak.
 Videos show their middle frame.
-SDXL with 4 steps gives no usable image with any backend and serves as a latency case only.*
+SDXL with 4 steps gives no usable image with any backend and serves as a latency case only.
+A gray cell names why a mode has no image.
+`sdxl-1024-unet-vae` differs from `sdxl-1024` only in the modules Torch Tweak tunes, so it ran no `torch.compile`
+process.
+The SANA-Video 81-frame row comes from the repeat, which ran eager and Torch Tweak only.*
 
 ![Sample outputs on the Arc B580](figures/samples-b580.png)
 
-*Figure 7. The same on the Arc B580.*
+*Figure 7. The same on the Arc B580.
+Torch Tweak has no image for `sdxl-1024-unet-vae` because the GPU hung while it tuned `vae.decode`
+([SPJT-636](https://jira.devtools.intel.com/browse/SPJT-636)).
+SANA-Video has no row because no mode started on this GPU.*
 
 ## Memory
 
