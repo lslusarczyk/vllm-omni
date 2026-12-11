@@ -18,8 +18,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 matplotlib.rcParams["svg.hashsalt"] = "torch-tweak-report"
-import matplotlib.pyplot as plt  # noqa: E402
-from PIL import Image, ImageDraw, ImageFont  # noqa: E402
+import matplotlib.pyplot as plt
+from PIL import Image, ImageDraw, ImageFont
 
 GPUS = {"b70": "Arc Pro B70", "b580": "Arc B580"}
 
@@ -59,7 +59,16 @@ FAMILIES = [
     ("sana", "SANA-Video 2B 480p", "Text to video"),
 ]
 
-COLORS = {"compile": "#8c8c8c", "tt": "#1f77b4", "eager2": "#d9a441"}
+COLORS = {
+    "compile": "#8c8c8c",
+    "tt": "#1f77b4",
+    "eager2": "#d9a441",
+    "compile_full": "#ff7f0e",
+    "compile_graph": "#2ca02c",
+}
+
+# vLLM-Omni options measured next to Torch Tweak, with their labels.
+OMNI_MODES = {"compile_full": "torch.compile, full and static", "compile_graph": "torch.compile + graph"}
 
 
 def backend_name(text: str) -> str:
@@ -94,7 +103,9 @@ def load_results(path: Path) -> tuple[dict, dict]:
     for line in path.read_text().splitlines():
         record = json.loads(line)
         if "psnr" in record:
-            psnr[record["tag"]] = record["psnr"]
+            merged = psnr.setdefault(record["tag"], {})
+            for seed, scores in record["psnr"].items():
+                merged.setdefault(seed, {}).update(scores)
         else:
             runs[record["tag"]][record["mode"]] = record
     return runs, psnr
@@ -375,8 +386,11 @@ def psnr_cell(scores: dict, mode: str) -> str:
 
 def quality_table(data: dict) -> str:
     lines = [
-        "| Case | GPU | Second eager run | torch.compile | Torch Tweak | Selected |",
-        "|---|---|---|---|---|---|",
+        (
+            "| Case | GPU | Second eager run | torch.compile | Torch Tweak | Selected | torch.compile, full and static | "
+            "torch.compile + graph |"
+        ),
+        "|---|---|---|---|---|---|---|---|",
     ]
     for gpu, name in GPUS.items():
         seen = set()
@@ -388,9 +402,119 @@ def quality_table(data: dict) -> str:
             lines.append(
                 f"| [{entry['base']}](#{entry['base']}) | {name} | {psnr_cell(scores, 'eager2')} | "
                 f"{psnr_cell(scores, 'compile')} | {psnr_cell(scores, 'tt')} | "
-                f"{', '.join(sorted(set(entry['selected']))) or '-'} |"
+                f"{', '.join(sorted(set(entry['selected']))) or '-'} | {psnr_cell(scores, 'compile_full')} | "
+                f"{psnr_cell(scores, 'compile_graph')} |"
             )
     return "\n".join(lines)
+
+
+def mode_state(entry: dict, mode: str) -> str:
+    """Why a vLLM-Omni option has or has no result in one case, as a table cell or a figure note."""
+    record = entry["modes"].get(mode)
+    if record is None:
+        return "not run"
+    if mode in entry["failed"]:
+        return "failed"
+    if mode != "compile_graph":
+        return "ran"
+    state = record.get("graph") or {}
+    status = state.get("status", "no graph log")
+    if status == "captured":
+        return f"captured {state['captures']}"
+    if status in ("refused", "disabled") and state.get("reason"):
+        return f"{status}: {state['reason']}"
+    return status
+
+
+def graph_engaged(entry: dict) -> bool:
+    return mode_state(entry, "compile_graph").startswith("captured")
+
+
+def omni_options_table(data: dict) -> str:
+    out = []
+    for gpu, name in GPUS.items():
+        entries = [e for e in data[gpu] if any(m in e["modes"] for m in OMNI_MODES)]
+        if not entries:
+            continue
+        out += [
+            f"**{name}**",
+            "",
+            (
+                "| Case | Graph | Eager s | torch.compile s | torch.compile, full and static s | torch.compile + graph s | "
+                "Torch Tweak s |"
+            ),
+            "|---|---|---|---|---|---|---|",
+        ]
+        gains = defaultdict(list)
+        for entry in entries:
+            cells = []
+            for mode in ("compile", "compile_full", "compile_graph", "tt"):
+                value, gain = entry["times"].get(mode), speedup(entry, mode)
+                cells.append(f"{fmt(value)} ({gain:.2f}x)" if gain else mode_state(entry, mode))
+                if gain:
+                    gains[mode].append(gain)
+                    if graph_engaged(entry):
+                        gains[f"{mode} graphed"].append(gain)
+            out.append(
+                f"| [{entry['label']}](#{entry['base']}) | {mode_state(entry, 'compile_graph')} | "
+                f"{fmt(entry['eager'])} | {' | '.join(cells)} |"
+            )
+        means = []
+        for suffix, rows in (("", "all rows"), (" graphed", "rows where a graph was captured")):
+            parts = [
+                f"{label} {geomean(gains[mode + suffix]):.2f}x"
+                for mode, label in (
+                    ("compile", "torch.compile"),
+                    ("compile_full", "full and static"),
+                    ("compile_graph", "with graph"),
+                    ("tt", "Torch Tweak"),
+                )
+                if gains[mode + suffix]
+            ]
+            if parts:
+                n = len(gains["tt" + suffix])
+                means.append(f"Geometric mean over {rows} ({n}): " + ", ".join(parts) + ".")
+        out += [""] + [f"{line}  " for line in means] + [""]
+    return "\n".join(out).rstrip()
+
+
+def omni_options_figure(data: dict, gpu: str, path: Path) -> None:
+    entries = [e for e in data[gpu] if any(m in e["modes"] for m in OMNI_MODES) and e["eager"]]
+    if not entries:
+        return
+    modes = [
+        ("compile", "torch.compile"),
+        ("compile_full", OMNI_MODES["compile_full"]),
+        ("compile_graph", OMNI_MODES["compile_graph"]),
+        ("tt", "Torch Tweak"),
+    ]
+    height = 0.2
+    fig, ax = plt.subplots(figsize=(9, 0.8 * len(entries) + 1.2))
+    top = 1.0
+    for row, entry in enumerate(entries):
+        for k, (mode, label) in enumerate(modes):
+            y = row + (k - 1.5) * height
+            value = speedup(entry, mode)
+            note = mode_state(entry, mode)
+            usable = value and not (mode == "compile_graph" and not note.startswith("captured"))
+            ax.barh(y, value if usable else 0, height=height, color=COLORS[mode], label=label if row == 0 else None)
+            if usable:
+                ax.text(value + 0.01, y, f"{value:.2f}x", va="center", fontsize=6)
+                top = max(top, value)
+            else:
+                text = f"graph {note}, so it runs as torch.compile" if mode == "compile_graph" and value else note
+                ax.text(0.62, y, f"{label}: {text}"[:100], va="center", fontsize=6, color="#555555")
+    ax.axvline(1.0, color="black", linewidth=0.8)
+    ax.set_yticks(range(len(entries)))
+    ax.set_yticklabels([e["label"] for e in entries], fontsize=8)
+    ax.invert_yaxis()
+    ax.set_xlim(0.6, top * 1.2)
+    ax.set_xlabel("Speedup over eager (warm request latency); a missing bar names the reason")
+    ax.set_title(f"vLLM-Omni compile options and Torch Tweak on the {GPUS[gpu]}")
+    ax.legend(loc="lower right", fontsize=7)
+    fig.tight_layout()
+    fig.savefig(path, metadata={"Date": None})
+    plt.close(fig)
 
 
 def memory_table(data: dict) -> str:
@@ -461,7 +585,7 @@ def details(cases: dict, data: dict) -> str:
                 "| Mode | Requests s | Warm median s | Init s | Peak GiB |",
                 "|---|---|---|---|---|",
             ]
-            for mode in ("eager", "eager2", "compile", "tt"):
+            for mode in ("eager", "eager2", "compile", "tt", *OMNI_MODES):
                 record = entry["modes"].get(mode)
                 if not record:
                     continue
@@ -743,6 +867,7 @@ def main() -> None:
     cases, data = collect(root)
     for gpu in GPUS:
         speedup_figure(data, gpu, figures / f"speedup-{gpu}.svg")
+        omni_options_figure(data, gpu, figures / f"omni-options-{gpu}.svg")
         samples_figure(root, gpu, figures / f"samples-{gpu}.png", data)
     tune_figure(data, figures / "tune-time.svg")
     timeline_figure(root, figures / "timeline.svg")
@@ -755,6 +880,7 @@ def main() -> None:
             "quality": quality_table(data),
             "memory": memory_table(data),
             "failures": failures_table(data, root),
+            "omni_options": omni_options_table(data),
             "repeats": repeats_table(root),
             "details": details(cases, data),
         },

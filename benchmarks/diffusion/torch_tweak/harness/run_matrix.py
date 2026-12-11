@@ -6,6 +6,11 @@ Each case: {"tag", "model", "height", "width", "frames"?, "steps", "guidance"?, 
 is skipped. Modes default to eager, eager2, compile, tt. eager2 is a second eager process for the run-to-run
 noise.
 
+compile_graph adds diffusion_use_graph to compile; its record carries the graph state that the stage log
+reports. compile_full compiles the whole transformer for one shape (diffusion_compile_granularity="full",
+diffusion_compile_dynamic=False). --modes runs only the listed modes and skips the (case, mode) pairs already
+recorded; its PSNR line compares them with the saved eager outputs.
+
 A process that runs longer than --timeout-min, or the case's timeout_min, or whose log does not grow for
 --stall-min, is stopped. Its Python stacks go to <mode>.stack.txt and its record gets a "timeout" field.
 """
@@ -13,6 +18,7 @@ A process that runs longer than --timeout-min, or the case's timeout_min, or who
 import argparse
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -21,6 +27,8 @@ import time
 from pathlib import Path
 
 import numpy as np
+
+GRAPH_MODES = ("compile_graph",)
 
 PYTHON = os.environ.get("PY", sys.executable)
 
@@ -129,6 +137,28 @@ def run_with_limits(
     return proc.returncode, None, True
 
 
+def graph_state(text: str) -> dict:
+    """What diffusion_use_graph did, from the stage log of one process."""
+    captures = len(re.findall(r" graph captured for ", text))
+    unsupported = re.search(r"diffusion_use_graph=True is ignored: (\S+) does not support denoise graphs", text)
+    refused = re.search(r"diffusion_use_graph ignored because (.+)", text)
+    failed = re.search(r" graph capture failed", text)
+    disabled = re.search(r" graphs disabled: (.+)", text)
+    if unsupported:
+        status, reason = "unsupported", f"{unsupported[1]} does not support denoise graphs"
+    elif refused:
+        status, reason = "refused", refused[1].strip()
+    elif failed:
+        status, reason = "capture failed", None
+    elif disabled:
+        status, reason = "disabled", disabled[1].strip()
+    elif captures:
+        status, reason = "captured", None
+    else:
+        status, reason = "no graph log", None
+    return {"status": status, "reason": reason, "captures": captures}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("matrix", type=Path)
@@ -136,20 +166,27 @@ def main() -> None:
     parser.add_argument("sha")
     parser.add_argument("--timeout-min", type=float, default=180)
     parser.add_argument("--stall-min", type=float, default=30)
+    parser.add_argument("--modes", default="", help="Comma-separated modes to run instead of each case's modes")
     args = parser.parse_args()
     matrix, out, sha = json.loads(args.matrix.read_text()), args.out, args.sha
     out.mkdir(parents=True, exist_ok=True)
     results = out / "results.jsonl"
-    done = set()
-    if results.exists():
-        done = {json.loads(line)["tag"] for line in results.read_text().splitlines() if '"psnr"' in line}
+    lines = [json.loads(line) for line in results.read_text().splitlines()] if results.exists() else []
+    done = {line["tag"] for line in lines if "psnr" in line}
+    recorded = {(line["tag"], line["mode"]) for line in lines if "mode" in line}
+    only_modes = [mode for mode in args.modes.split(",") if mode]
     for case in matrix:
         tag = case["tag"]
-        if tag in done:
+        if only_modes:
+            modes = [mode for mode in only_modes if (tag, mode) not in recorded]
+        elif tag in done:
+            continue
+        else:
+            modes = case.get("modes", ["eager", "eager2", "compile", "tt"])
+        if not modes:
             continue
         case_dir = out / tag
         case_dir.mkdir(exist_ok=True)
-        modes = case.get("modes", ["eager", "eager2", "compile", "tt"])
         for mode in modes:
             log = case_dir / f"{mode}.log"
             cmd = [
@@ -206,6 +243,8 @@ def main() -> None:
             record = {"tag": tag, "mode": mode, "exit": code, "result": result}
             if timeout:
                 record["timeout"] = timeout
+            if mode in GRAPH_MODES:
+                record["graph"] = graph_state(log.read_text(errors="replace"))
             if mode == "tt":
                 text = log.read_text(errors="replace")
                 record["selected"] = [

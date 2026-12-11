@@ -11,6 +11,8 @@ We ran 24 cases on an Arc Pro B70 and 11 on an Arc B580.
 They cover seven models from six families, image and video, 512x512 to 1280x704 with 121 frames, and one case with three
 sizes in one process.
 Every case runs eager, eager again, `torch.compile` and Torch Tweak, each in its own process.
+Every case also runs two other vLLM-Omni options: the whole transformer compiled for one shape, and denoise step
+graphs over `torch.compile`.
 
 On the B70, the geometric mean speedup over eager is 1.16x with Torch Tweak and 1.13x with `torch.compile`
 (Table 1).
@@ -18,6 +20,18 @@ On the B580 it is 1.07x with Torch Tweak and 0.99x with `torch.compile`.
 No Torch Tweak case is slower than eager by more than 1%.
 The speedups come from the backends.
 Torch Tweak only chooses among them.
+
+vLLM-Omni already reaches the transformer speedups without Torch Tweak.
+With `diffusion_compile_granularity="full"` and `diffusion_compile_dynamic=False`, it compiles the whole
+transformer for one shape, as Torch Tweak's Inductor does.
+Its geometric mean is 1.17x on the B70, equal to Torch Tweak, and it is within 1% of Torch Tweak on every
+transformer case that Torch Tweak tunes (Table 3).
+That option compiles each new shape inside a request, which adds 10 s to 30 s to the first request of that shape.
+Torch Tweak keeps two gains the option does not have: XPU graph on SDXL at 512x512, 1.27x to 1.30x against
+1.11x to 1.15x, and eager instead of a slower compiled UNet at 768x768 and above.
+On the B580, where only SDXL fits, that gives 1.07x against 1.03x.
+
+Denoise step graphs engage only for Wan2.1, Wan2.2 and Z-Image, and change their latency by less than 1%.
 
 Torch Tweak loses to `torch.compile` in two cases, Z-Image 512 and 1024, where its correctness check rejects
 the Inductor build ([SPJT-637](https://jira.devtools.intel.com/browse/SPJT-637)).
@@ -31,6 +45,7 @@ Performance varies by use, configuration and other factors.
 - [Summary](#summary)
 - [Which backend wins](#which-backend-wins)
 - [Torch Tweak against torch.compile](#torch-tweak-against-torchcompile)
+- [Other vLLM-Omni compile options](#other-vllm-omni-compile-options)
 - [Cost of tuning](#cost-of-tuning)
 - [Output quality](#output-quality)
 - [Memory](#memory)
@@ -152,7 +167,7 @@ It wins one UNet shape, 1344x768 on the B580, by 1.1% in tuning and 2% in servin
 
 OpenVINO never wins.
 It fails to convert the SDXL UNet, the Wan and Z-Image transformers, and both FLUX transformers.
-On SANA-Video and the SDXL VAE decoder it converts but returns NaN (Table 6).
+On SANA-Video and the SDXL VAE decoder it converts but returns NaN (Table 7).
 OpenVINO support in Torch Tweak needs work before it adds value here.
 
 ## Torch Tweak against torch.compile
@@ -162,6 +177,8 @@ vLLM-Omni compiles each repeated transformer block with dynamic shapes.
 Torch Tweak compiles the whole module for one static shape.
 
 Where both use Inductor, Torch Tweak is 0% to 3% faster (Table 1).
+The next section shows that the difference is the graph that Inductor compiles: vLLM-Omni's full, static
+compilation closes it.
 Where vLLM-Omni has no repeated blocks to compile, `torch.compile` runs eager.
 SANA-Video is such a model: `torch.compile` gives 1.00x and Torch Tweak gives 1.29x to 1.31x.
 On SDXL, regional compilation is 1% to 10% slower than eager at 768x768 and above.
@@ -171,15 +188,127 @@ Torch Tweak keeps eager or XPU graph there.
 On the B580, its engine takes 37 s to 261 s to start, against 7 s to 9 s for eager and Torch Tweak
 ([Results per case](#results-per-case)).
 
+## Other vLLM-Omni compile options
+
+vLLM-Omni has two options that speed up the same models without Torch Tweak.
+We ran both on every case where eager runs.
+
+- **Full and static compilation.**
+  `diffusion_compile_granularity="full"` compiles the whole transformer or UNet instead of its repeated blocks.
+  `diffusion_compile_dynamic=False` compiles it for one shape.
+- **Denoise step graphs.**
+  `diffusion_use_graph=True` records one denoise step as an XPU graph and replays it for the later steps.
+  It needs `enforce_eager=False`, so it always runs over `torch.compile`.
+  With `enforce_eager=True` it is refused
+  ([`graph-enforce-eager.log`](results/b70/logs/zimage-720x1280/graph-enforce-eager.log)).
+
+![vLLM-Omni compile options on the Arc Pro B70](figures/omni-options-b70.svg)
+
+*Figure 3. Speedup over eager of `torch.compile`, full and static compilation, `torch.compile` with denoise
+graphs, and Torch Tweak on the Arc Pro B70.
+A missing green bar means the pipeline has no denoise graph runner; the log says why, and that run measured
+`torch.compile` again.*
+
+![vLLM-Omni compile options on the Arc B580](figures/omni-options-b580.svg)
+
+*Figure 4. The same on the Arc B580.*
+
+*Table 3. Warm median latency in seconds and speedup over eager.
+Graph is what the stage log reports for `diffusion_use_graph`: the number of captured graphs, or why it did
+not engage.*
+
+<!-- BEGIN omni_options -->
+**Arc Pro B70**
+
+| Case | Graph | Eager s | torch.compile s | torch.compile, full and static s | torch.compile + graph s | Torch Tweak s |
+|---|---|---|---|---|---|---|
+| [sdxl-512](#sdxl-512) | unsupported | 1.766 | 1.613 (1.09x) | 1.562 (1.13x) | 1.585 (1.11x) | 1.370 (1.29x) |
+| [sdxl-768](#sdxl-768) | unsupported | 2.332 | 2.580 (0.90x) | 2.516 (0.93x) | 2.578 (0.90x) | 2.302 (1.01x) |
+| [sdxl-832x1216](#sdxl-832x1216) | unsupported | 3.695 | 3.887 (0.95x) | 3.808 (0.97x) | 3.880 (0.95x) | 3.681 (1.00x) |
+| [sdxl-1344x768](#sdxl-1344x768) | unsupported | 3.735 | 3.896 (0.96x) | 3.759 (0.99x) | 3.903 (0.96x) | 3.756 (0.99x) |
+| [sdxl-1024](#sdxl-1024) | unsupported | 3.763 | 3.903 (0.96x) | 3.885 (0.97x) | 3.921 (0.96x) | 3.689 (1.02x) |
+| [sdxl-1024-cfg1](#sdxl-1024-cfg1) | unsupported | 1.959 | 2.051 (0.96x) | 2.003 (0.98x) | 2.032 (0.96x) | 1.942 (1.01x) |
+| [sdxl-512-4steps](#sdxl-512-4steps) | unsupported | 0.408 | 0.376 (1.09x) | 0.366 (1.11x) | 0.371 (1.10x) | 0.334 (1.22x) |
+| [sdxl-mixed-512-768-1024 @ 512x512](#sdxl-mixed-512-768-1024) | unsupported | 1.745 | 1.594 (1.09x) | 1.563 (1.12x) | 1.610 (1.08x) | 1.371 (1.27x) |
+| [sdxl-mixed-512-768-1024 @ 768x768](#sdxl-mixed-512-768-1024) | unsupported | 2.337 | 2.595 (0.90x) | 2.531 (0.92x) | 2.588 (0.90x) | 2.290 (1.02x) |
+| [sdxl-mixed-512-768-1024 @ 1024x1024](#sdxl-mixed-512-768-1024) | unsupported | 3.769 | 3.926 (0.96x) | 3.792 (0.99x) | 3.929 (0.96x) | 3.697 (1.02x) |
+| [klein-512](#klein-512) | unsupported | 0.579 | 0.520 (1.11x) | 0.521 (1.11x) | 0.519 (1.12x) | 0.519 (1.12x) |
+| [klein-1360x768](#klein-1360x768) | unsupported | 1.904 | 1.678 (1.13x) | 1.671 (1.14x) | 1.679 (1.13x) | 1.678 (1.13x) |
+| [klein-1024](#klein-1024) | unsupported | 1.897 | 1.667 (1.14x) | 1.663 (1.14x) | 1.678 (1.13x) | 1.665 (1.14x) |
+| [schnell-fp8-1024](#schnell-fp8-1024) | unsupported | 3.993 | 3.451 (1.16x) | 3.417 (1.17x) | 3.456 (1.16x) | 3.423 (1.17x) |
+| [zimage-512](#zimage-512) | captured 2 | 1.758 | 1.244 (1.41x) | 1.238 (1.42x) | 1.241 (1.42x) | 1.754 (1.00x) |
+| [zimage-720x1280](#zimage-720x1280) | captured 2 | 6.457 | 4.184 (1.54x) | 4.122 (1.57x) | 4.161 (1.55x) | 4.134 (1.56x) |
+| [zimage-1024](#zimage-1024) | captured 2 | 7.294 | 4.740 (1.54x) | 4.671 (1.56x) | 4.725 (1.54x) | 7.307 (1.00x) |
+| [wan22-5b-480x832-49f](#wan22-5b-480x832-49f) | captured 2 | 36.8 | 28.5 (1.29x) | 28.0 (1.32x) | 28.6 (1.29x) | 28.0 (1.32x) |
+| [wan22-5b-704x1280-33f](#wan22-5b-704x1280-33f) | captured 2 | 59.0 | 46.7 (1.26x) | 45.9 (1.29x) | 46.8 (1.26x) | 45.7 (1.29x) |
+| [wan22-5b-704x1280-121f](#wan22-5b-704x1280-121f) | captured 2 | 279.5 | 237.9 (1.17x) | 234.4 (1.19x) | 238.5 (1.17x) | 234.2 (1.19x) |
+| [wan-256x448-17f](#wan-256x448-17f) | captured 2 | 4.835 | 3.476 (1.39x) | 3.372 (1.43x) | 3.460 (1.40x) | 3.376 (1.43x) |
+| [wan-480x832-33f](#wan-480x832-33f) | captured 2 | 42.5 | 31.3 (1.36x) | 30.5 (1.39x) | 31.2 (1.36x) | 30.5 (1.39x) |
+| [wan-480x832-81f](#wan-480x832-81f) | captured 2 | 139.9 | 115.2 (1.21x) | 113.2 (1.24x) | 115.4 (1.21x) | 112.7 (1.24x) |
+| [sana-480x832-33f](#sana-480x832-33f) | unsupported | 45.8 | 45.8 (1.00x) | 34.9 (1.31x) | 45.9 (1.00x) | 34.8 (1.31x) |
+| [sana-480x832-81f](#sana-480x832-81f) | unsupported | 107.9 | 107.8 (1.00x) | 82.9 (1.30x) | 107.8 (1.00x) | 83.3 (1.29x) |
+
+Geometric mean over all rows (25): torch.compile 1.13x, full and static 1.17x, with graph 1.13x, Torch Tweak 1.17x.  
+Geometric mean over rows where a graph was captured (9): torch.compile 1.35x, full and static 1.37x, with graph 1.35x, Torch Tweak 1.26x.  
+
+**Arc B580**
+
+| Case | Graph | Eager s | torch.compile s | torch.compile, full and static s | torch.compile + graph s | Torch Tweak s |
+|---|---|---|---|---|---|---|
+| [sdxl-512](#sdxl-512) | unsupported | 1.978 | 1.853 (1.07x) | 1.783 (1.11x) | 1.848 (1.07x) | 1.574 (1.26x) |
+| [sdxl-768](#sdxl-768) | unsupported | 3.061 | 3.240 (0.94x) | 3.094 (0.99x) | 3.240 (0.94x) | 3.019 (1.01x) |
+| [sdxl-832x1216](#sdxl-832x1216) | unsupported | 4.957 | 5.057 (0.98x) | 4.939 (1.00x) | 5.051 (0.98x) | 4.962 (1.00x) |
+| [sdxl-1344x768](#sdxl-1344x768) | unsupported | 4.904 | 4.973 (0.99x) | 4.821 (1.02x) | 4.969 (0.99x) | 4.813 (1.02x) |
+| [sdxl-1024](#sdxl-1024) | unsupported | 4.761 | 4.945 (0.96x) | 4.806 (0.99x) | 4.913 (0.97x) | 4.759 (1.00x) |
+| [sdxl-1024-cfg1](#sdxl-1024-cfg1) | unsupported | 2.495 | 2.582 (0.97x) | 2.523 (0.99x) | 2.576 (0.97x) | 2.497 (1.00x) |
+| [sdxl-512-4steps](#sdxl-512-4steps) | unsupported | 0.458 | 0.441 (1.04x) | 0.427 (1.07x) | 0.440 (1.04x) | 0.386 (1.19x) |
+| [sdxl-mixed-512-768-1024 @ 512x512](#sdxl-mixed-512-768-1024) | unsupported | 2.060 | 1.856 (1.11x) | 1.789 (1.15x) | 1.860 (1.11x) | 1.587 (1.30x) |
+| [sdxl-mixed-512-768-1024 @ 768x768](#sdxl-mixed-512-768-1024) | unsupported | 3.080 | 3.248 (0.95x) | 3.108 (0.99x) | 3.246 (0.95x) | 3.025 (1.02x) |
+| [sdxl-mixed-512-768-1024 @ 1024x1024](#sdxl-mixed-512-768-1024) | unsupported | 4.768 | 4.970 (0.96x) | 4.816 (0.99x) | 4.968 (0.96x) | 4.783 (1.00x) |
+
+Geometric mean over all rows (10): torch.compile 0.99x, full and static 1.03x, with graph 1.00x, Torch Tweak 1.07x.
+<!-- END omni_options -->
+
+**Full and static compilation matches Torch Tweak on transformers.**
+On FLUX.2 klein, FLUX.1 schnell, Z-Image at 1280x720, Wan2.1, Wan2.2 and SANA-Video, it is within 1% of Torch
+Tweak, which selects Inductor on all of them.
+On SANA-Video it reaches 1.30x to 1.31x, where regional `torch.compile` gives 1.00x.
+On Z-Image at 512x512 and 1024x1024 it reaches 1.42x and 1.56x, where Torch Tweak stays on eager
+([SPJT-637](https://jira.devtools.intel.com/browse/SPJT-637)).
+The 0% to 3% that Torch Tweak gains over regional `torch.compile` therefore comes from compiling the whole
+module for one shape, not from Torch Tweak.
+
+**Torch Tweak keeps its lead on SDXL.**
+At 512x512, XPU graph runs SDXL 1.26x to 1.30x faster than eager; full and static compilation reaches 1.11x to
+1.15x.
+At 768x768 and above, every compiled UNet is up to 8% slower than eager, and Torch Tweak keeps eager.
+vLLM-Omni has no denoise graph runner for SDXL, so it cannot use a graph there.
+
+**Full and static compilation pays on the request path.**
+It compiles a shape when a request first uses it.
+That request takes 10 s to 30 s longer than in eager, for example 23.1 s against 6.5 s for Z-Image at 1280x720,
+and 33.2 s against 4.1 s for FLUX.1 schnell ([Results per case](#results-per-case)).
+The first SDXL request at 512x512 did not pay it.
+Engine startup grows to 13 s to 90 s on the B70.
+Torch Tweak serves the first request of a shape in eager and compiles it while the engine is idle.
+Many distinct shapes also mean many static compilations; we did not measure where PyTorch stops recompiling.
+
+**Denoise graphs do not pay on these steps.**
+They engage on Wan2.1, Wan2.2 and Z-Image, with two captures per process.
+There they change the latency by -1% to +1% against `torch.compile` alone.
+These steps are bound by GPU work, not by kernel launches.
+SDXL, FLUX.2 klein, FLUX.1 schnell and SANA-Video log `does not support denoise graphs` and run as
+`torch.compile`.
+
 ## Cost of tuning
 
 ![Tune time against request latency](figures/tune-time.svg)
 
-*Figure 3. Total tuning time per case against the warm request latency with Torch Tweak.*
+*Figure 5. Total tuning time per case against the warm request latency with Torch Tweak.*
 
 Tuning takes 18 s to 256 s per case for all but two cases.
 Wan2.2 at 1280x704 with 121 frames takes 383 s.
-SANA-Video with 81 frames takes 715 s, and 920 s in its first run (Table 7).
+SANA-Video with 81 frames takes 715 s, and 920 s in its first run (Table 8).
 
 Tuning starts after the engine has been idle for 5 s, the default.
 It runs on the engine thread, one module and shape at a time.
@@ -188,11 +317,11 @@ In these runs one shape took up to 715 s.
 
 ![Request latency over time](figures/timeline.svg)
 
-*Figure 4. Latency of each request in order.
+*Figure 6. Latency of each request in order.
 Torch Tweak tunes after the first request of each size.*
 
 The first request after tuning is within 5% of the warm median in every case but two.
-SANA-Video with 81 frames takes 111 s and reaches 83 s on the next request (Table 7).
+SANA-Video with 81 frames takes 111 s and reaches 83 s on the next request (Table 8).
 SDXL with 4 steps takes 19 ms more on that request.
 
 The tuning time pays off after the number of requests it would take to save it.
@@ -203,47 +332,47 @@ On Wan2.1 at 832x480 with 33 frames, the 93 s tune saves 12 s per request and pa
 
 ![PSNR against eager](figures/quality.svg)
 
-*Figure 5. PSNR of each output against the first eager run with the same seed.
+*Figure 7. PSNR of each output against the first eager run with the same seed.
 60 dB marks identical outputs.
 The first request of each size runs before tuning and is left out for Torch Tweak.*
 
-*Table 3. PSNR range against the first eager run in dB.*
+*Table 4. PSNR range against the first eager run in dB.*
 
 <!-- BEGIN quality -->
-| Case | GPU | Second eager run | torch.compile | Torch Tweak | Selected |
-|---|---|---|---|---|---|
-| [sdxl-512](#sdxl-512) | Arc Pro B70 | 12.5 to 36.7 | 10.8 to 37.6 | 13.0 to 34.8 | XPU graph |
-| [sdxl-768](#sdxl-768) | Arc Pro B70 | 40.1 to 43.6 | 35.0 to 42.8 | 39.5 to 41.1 | XPU graph |
-| [sdxl-832x1216](#sdxl-832x1216) | Arc Pro B70 | identical | 33.3 to 41.7 | identical | Eager |
-| [sdxl-1344x768](#sdxl-1344x768) | Arc Pro B70 | identical | 28.0 to 43.2 | identical | Eager |
-| [sdxl-1024](#sdxl-1024) | Arc Pro B70 | identical | 38.4 to 40.9 | identical | XPU graph |
-| [sdxl-1024-cfg1](#sdxl-1024-cfg1) | Arc Pro B70 | identical | 40.7 to 44.5 | identical | XPU graph |
-| [sdxl-1024-unet-vae](#sdxl-1024-unet-vae) | Arc Pro B70 | - | - | identical | Eager, XPU graph |
-| [sdxl-512-4steps](#sdxl-512-4steps) | Arc Pro B70 | 21.8 to 28.7 | 19.1 to 26.5 | 21.8 to 29.0 | XPU graph |
-| [sdxl-mixed-512-768-1024](#sdxl-mixed-512-768-1024) | Arc Pro B70 | - | 10.9 to 41.6 | 13.3 to 41.0, 3 identical | XPU graph |
-| [klein-512](#klein-512) | Arc Pro B70 | 31.2 to 44.6 | 32.1 to 38.0 | 31.9 to 35.7 | Inductor |
-| [klein-1360x768](#klein-1360x768) | Arc Pro B70 | 40.4 to 41.3 | 29.2 to 40.4 | 30.0 to 38.4 | Inductor |
-| [klein-1024](#klein-1024) | Arc Pro B70 | 34.1 to 47.1 | 33.8 to 42.7 | 36.4 to 39.6 | Inductor |
-| [schnell-fp8-1024](#schnell-fp8-1024) | Arc Pro B70 | 35.2 to 38.2 | 32.1 to 34.8 | 31.4 to 34.4 | Inductor |
-| [zimage-512](#zimage-512) | Arc Pro B70 | identical | 28.3 to 37.5 | 36.6 to 40.1, 1 identical | Eager |
-| [zimage-720x1280](#zimage-720x1280) | Arc Pro B70 | 28.6 to 36.1, 1 identical | 25.0 to 36.4 | 24.9 to 36.7 | Inductor |
-| [zimage-1024](#zimage-1024) | Arc Pro B70 | 26.3 to 55.1 | 28.4 to 38.6 | 36.6 to 54.9 | Eager |
-| [wan22-5b-480x832-49f](#wan22-5b-480x832-49f) | Arc Pro B70 | - | 18.3 to 26.9 | 19.2 to 24.2 | Inductor |
-| [wan22-5b-704x1280-33f](#wan22-5b-704x1280-33f) | Arc Pro B70 | identical | 22.5 to 27.4 | 26.9 to 35.2 | Inductor |
-| [wan22-5b-704x1280-121f](#wan22-5b-704x1280-121f) | Arc Pro B70 | - | 22.7 to 23.4 | 22.8 | Inductor |
-| [wan-256x448-17f](#wan-256x448-17f) | Arc Pro B70 | identical | 16.6 to 18.0 | 17.8 to 18.9 | Inductor |
-| [wan-480x832-33f](#wan-480x832-33f) | Arc Pro B70 | identical | 22.7 to 27.4 | 22.0 to 27.0 | Inductor |
-| [wan-480x832-81f](#wan-480x832-81f) | Arc Pro B70 | - | 18.2 to 22.1 | 18.2 | Inductor |
-| [sana-480x832-33f](#sana-480x832-33f) | Arc Pro B70 | identical | identical | 22.0 to 27.5 | Inductor |
-| [sana-480x832-81f](#sana-480x832-81f) | Arc Pro B70 | - | - | 24.5 to 28.3 | Inductor |
-| [sdxl-512](#sdxl-512) | Arc B580 | identical | 11.5 to 35.5 | identical | XPU graph |
-| [sdxl-768](#sdxl-768) | Arc B580 | identical | 35.6 to 42.8 | identical | XPU graph |
-| [sdxl-832x1216](#sdxl-832x1216) | Arc B580 | identical | 27.7 to 41.7 | identical | Eager |
-| [sdxl-1344x768](#sdxl-1344x768) | Arc B580 | identical | 24.7 to 44.1 | 31.3 to 39.7 | Inductor |
-| [sdxl-1024](#sdxl-1024) | Arc B580 | identical | 35.1 to 40.4 | identical | Eager |
-| [sdxl-1024-cfg1](#sdxl-1024-cfg1) | Arc B580 | identical | 41.2 to 45.2 | identical | Eager |
-| [sdxl-512-4steps](#sdxl-512-4steps) | Arc B580 | identical | 18.4 to 23.9 | identical | XPU graph |
-| [sdxl-mixed-512-768-1024](#sdxl-mixed-512-768-1024) | Arc B580 | - | 11.5 to 41.6 | identical | Eager, XPU graph |
+| Case | GPU | Second eager run | torch.compile | Torch Tweak | Selected | torch.compile, full and static | torch.compile + graph |
+|---|---|---|---|---|---|---|---|
+| [sdxl-512](#sdxl-512) | Arc Pro B70 | 12.5 to 36.7 | 10.8 to 37.6 | 13.0 to 34.8 | XPU graph | 10.5 to 34.5 | 10.9 to 36.9 |
+| [sdxl-768](#sdxl-768) | Arc Pro B70 | 40.1 to 43.6 | 35.0 to 42.8 | 39.5 to 41.1 | XPU graph | 34.2 to 38.9 | 38.6 to 42.7 |
+| [sdxl-832x1216](#sdxl-832x1216) | Arc Pro B70 | identical | 33.3 to 41.7 | identical | Eager | 30.3 to 39.8 | 33.3 to 41.7 |
+| [sdxl-1344x768](#sdxl-1344x768) | Arc Pro B70 | identical | 28.0 to 43.2 | identical | Eager | 30.9 to 40.4 | 28.0 to 43.2 |
+| [sdxl-1024](#sdxl-1024) | Arc Pro B70 | identical | 38.4 to 40.9 | identical | XPU graph | 36.0 to 39.2 | 38.4 to 40.9 |
+| [sdxl-1024-cfg1](#sdxl-1024-cfg1) | Arc Pro B70 | identical | 40.7 to 44.5 | identical | XPU graph | 38.0 to 41.3 | 40.7 to 44.5 |
+| [sdxl-1024-unet-vae](#sdxl-1024-unet-vae) | Arc Pro B70 | - | - | identical | Eager, XPU graph | - | - |
+| [sdxl-512-4steps](#sdxl-512-4steps) | Arc Pro B70 | 21.8 to 28.7 | 19.1 to 26.5 | 21.8 to 29.0 | XPU graph | 19.2 to 27.3 | 19.3 to 25.7 |
+| [sdxl-mixed-512-768-1024](#sdxl-mixed-512-768-1024) | Arc Pro B70 | - | 10.9 to 41.6 | 13.3 to 41.0, 3 identical | XPU graph | 10.3 to 39.4 | 10.8 to 40.6 |
+| [klein-512](#klein-512) | Arc Pro B70 | 31.2 to 44.6 | 32.1 to 38.0 | 31.9 to 35.7 | Inductor | 31.9 to 35.2 | 32.0 to 37.2 |
+| [klein-1360x768](#klein-1360x768) | Arc Pro B70 | 40.4 to 41.3 | 29.2 to 40.4 | 30.0 to 38.4 | Inductor | 34.1 to 37.3 | 30.3 to 41.9 |
+| [klein-1024](#klein-1024) | Arc Pro B70 | 34.1 to 47.1 | 33.8 to 42.7 | 36.4 to 39.6 | Inductor | 34.8 to 40.5 | 38.0 to 43.5 |
+| [schnell-fp8-1024](#schnell-fp8-1024) | Arc Pro B70 | 35.2 to 38.2 | 32.1 to 34.8 | 31.4 to 34.4 | Inductor | 31.3 to 34.9 | 30.6 to 34.5 |
+| [zimage-512](#zimage-512) | Arc Pro B70 | identical | 28.3 to 37.5 | 36.6 to 40.1, 1 identical | Eager | 26.4 to 37.8 | 28.3 to 38.7 |
+| [zimage-720x1280](#zimage-720x1280) | Arc Pro B70 | 28.6 to 36.1, 1 identical | 25.0 to 36.4 | 24.9 to 36.7 | Inductor | 24.9 to 36.7 | 23.6 to 36.4 |
+| [zimage-1024](#zimage-1024) | Arc Pro B70 | 26.3 to 55.1 | 28.4 to 38.6 | 36.6 to 54.9 | Eager | 29.3 to 39.1 | 26.7 to 37.9 |
+| [wan22-5b-480x832-49f](#wan22-5b-480x832-49f) | Arc Pro B70 | - | 18.3 to 26.9 | 19.2 to 24.2 | Inductor | 19.2 to 24.2 | 18.3 to 26.9 |
+| [wan22-5b-704x1280-33f](#wan22-5b-704x1280-33f) | Arc Pro B70 | identical | 22.5 to 27.4 | 26.9 to 35.2 | Inductor | 22.2 to 35.2 | 22.5 to 27.4 |
+| [wan22-5b-704x1280-121f](#wan22-5b-704x1280-121f) | Arc Pro B70 | - | 22.7 to 23.4 | 22.8 | Inductor | 22.8 to 23.3 | 22.7 to 23.4 |
+| [wan-256x448-17f](#wan-256x448-17f) | Arc Pro B70 | identical | 16.6 to 18.0 | 17.8 to 18.9 | Inductor | 16.6 to 18.9 | 16.6 to 18.0 |
+| [wan-480x832-33f](#wan-480x832-33f) | Arc Pro B70 | identical | 22.7 to 27.4 | 22.0 to 27.0 | Inductor | 22.0 to 27.0 | 22.7 to 27.4 |
+| [wan-480x832-81f](#wan-480x832-81f) | Arc Pro B70 | - | 18.2 to 22.1 | 18.2 | Inductor | 18.2 to 22.2 | 18.2 to 22.1 |
+| [sana-480x832-33f](#sana-480x832-33f) | Arc Pro B70 | identical | identical | 22.0 to 27.5 | Inductor | 22.0 to 27.5 | identical |
+| [sana-480x832-81f](#sana-480x832-81f) | Arc Pro B70 | - | - | 24.5 to 28.3 | Inductor | 20.4 to 28.3 | identical |
+| [sdxl-512](#sdxl-512) | Arc B580 | identical | 11.5 to 35.5 | identical | XPU graph | 12.1 to 37.0 | 11.5 to 35.5 |
+| [sdxl-768](#sdxl-768) | Arc B580 | identical | 35.6 to 42.8 | identical | XPU graph | 35.3 to 39.3 | 35.6 to 42.8 |
+| [sdxl-832x1216](#sdxl-832x1216) | Arc B580 | identical | 27.7 to 41.7 | identical | Eager | 27.4 to 40.8 | 27.7 to 41.7 |
+| [sdxl-1344x768](#sdxl-1344x768) | Arc B580 | identical | 24.7 to 44.1 | 31.3 to 39.7 | Inductor | 29.8 to 39.7 | 24.7 to 44.1 |
+| [sdxl-1024](#sdxl-1024) | Arc B580 | identical | 35.1 to 40.4 | identical | Eager | 37.6 to 40.2 | 35.1 to 40.4 |
+| [sdxl-1024-cfg1](#sdxl-1024-cfg1) | Arc B580 | identical | 41.2 to 45.2 | identical | Eager | 38.8 to 41.5 | 41.2 to 45.2 |
+| [sdxl-512-4steps](#sdxl-512-4steps) | Arc B580 | identical | 18.4 to 23.9 | identical | XPU graph | 18.8 to 25.8 | 18.4 to 23.9 |
+| [sdxl-mixed-512-768-1024](#sdxl-mixed-512-768-1024) | Arc B580 | - | 11.5 to 41.6 | identical | Eager, XPU graph | 12.1 to 40.6 | 11.5 to 41.6 |
 <!-- END quality -->
 
 Eager is not deterministic on these GPUs.
@@ -260,7 +389,7 @@ We did not find the cause.
 
 ![Sample outputs on the Arc Pro B70](figures/samples-b70.png)
 
-*Figure 6. Seed 43 for each case on the Arc Pro B70: eager, `torch.compile`, Torch Tweak.
+*Figure 8. Seed 43 for each case on the Arc Pro B70: eager, `torch.compile`, Torch Tweak.
 Videos show their middle frame.
 SDXL with 4 steps gives no usable image with any backend and serves as a latency case only.
 A gray cell names why a mode has no image.
@@ -270,14 +399,14 @@ The SANA-Video 81-frame row comes from the repeat, which ran eager and Torch Twe
 
 ![Sample outputs on the Arc B580](figures/samples-b580.png)
 
-*Figure 7. The same on the Arc B580.
+*Figure 9. The same on the Arc B580.
 Torch Tweak has no image for `sdxl-1024-unet-vae` because the GPU hung while it tuned `vae.decode`
 ([SPJT-636](https://jira.devtools.intel.com/browse/SPJT-636)).
 SANA-Video has no row because no mode started on this GPU.*
 
 ## Memory
 
-*Table 4. Peak device memory in GiB.
+*Table 5. Peak device memory in GiB.
 Peak with tuning covers the whole Torch Tweak process.
 After tuning covers the requests that follow.*
 
@@ -332,9 +461,9 @@ The same case does not fit on the B580, where SDXL at 1024x1024 already takes 11
 
 ## Where it fails
 
-*Table 5. Runs that did not finish.*
+*Table 6. Runs that did not finish.*
 
-*Table 6. Backend errors during tuning, grouped by error.
+*Table 7. Backend errors during tuning, grouped by error.
 Torch Tweak skips a failing backend and continues.*
 
 <!-- BEGIN failures -->
@@ -390,14 +519,17 @@ These are capacity limits of the 12 GB card, not Torch Tweak failures.
 
 ## Method
 
-Each case runs four modes in four processes, one after another, on one GPU:
+Each case runs six modes in six processes, one after another, on one GPU.
+The last two ran a day after the first four, on the same hosts and software, with `run_matrix.py --modes`:
 
 | Mode | Engine options |
 |---|---|
 | eager | `enforce_eager=True` |
 | eager2 | the same, again, to measure run-to-run noise |
-| compile | `enforce_eager=False`: vLLM-Omni regional `torch.compile` |
-| tt | `enforce_eager=True` and `additional_config={"torch_tweak": {...}}` with defaults |
+| compile | `enforce_eager=False`: vLLM-Omni regional `torch.compile` with dynamic shapes |
+| tt | `enforce_eager=False` and `additional_config={"torch_tweak": {...}}` with defaults; Torch Tweak replaces `torch.compile` |
+| compile_full | `diffusion_compile_granularity="full"`, `diffusion_compile_dynamic=False` |
+| compile_graph | `diffusion_use_graph=True` over the default `torch.compile` |
 
 Every process starts `vllm_omni.Omni` offline and sends 2 to 4 requests per size in sequence.
 Request i uses seed 42 + i and the prompt "A red fox running through fresh snow in a pine forest, cinematic".
@@ -494,7 +626,8 @@ python -c "import torch; [print(i, torch.xpu.get_device_name(i)) for i in range(
 ```
 
 Run a case file.
-`run_matrix.py` runs each case in four processes and appends to `<out>/results.jsonl`.
+`run_matrix.py` runs each case in the four default modes, each in its own process, and appends to
+`<out>/results.jsonl`.
 It skips cases that already have a PSNR line.
 It stops a process that runs longer than `--timeout-min` or whose log stays silent for `--stall-min`, and saves
 its stacks.
@@ -504,6 +637,13 @@ These limits were added after this run; the hung B580 process of `sdxl-1024-unet
 cd benchmarks/diffusion/torch_tweak/harness
 export ZE_AFFINITY_MASK=0 EnableLEO=1 PYTHONUNBUFFERED=1
 python run_matrix.py ../cases/sdxl-b70.json /tmp/bench-b70 ae6d44263
+```
+
+Add the other vLLM-Omni options to cases that already ran.
+`--modes` runs only the listed modes and skips the ones already recorded:
+
+```bash
+python run_matrix.py ../cases/graphs-b70.json /tmp/bench-b70 ae6d44263 --modes compile_graph,compile_full
 ```
 
 On a venv outside the container, put the vLLM-Omni tree on `PYTHONPATH` and point `PY` at its Python:
@@ -534,7 +674,7 @@ The text outside the blocks is written by hand.
   Each mode serves 2 to 4 requests per size.
   The warm median of long video cases rests on one or two requests.
 - **One run per case.**
-  Only three cases ran twice (Table 7).
+  Only three cases ran twice (Table 8).
   The first B580 run of SDXL 512 overlapped with a model download, and its eager runs were up to 20% slower.
   The first B70 run of SANA-Video with 81 frames had only two requests.
   The tables use the repeat.
@@ -542,6 +682,9 @@ The text outside the blocks is written by hand.
   The two eager processes differ by at most 0.6% on requests longer than 1 s.
   On the 0.4 s SDXL requests with 4 steps they differ by 3% on the B70 and 8% on the B580.
   Differences below 1% in Table 1 are not significant, and below 8% for SDXL with 4 steps.
+- **Other options measured later and once.**
+  Full and static compilation and denoise graphs ran a day after the other modes, with one process per case.
+  Their speedups use the eager run of the first day.
 - **Two GPUs, one architecture.**
   Both GPUs are Xe2 (Battlemage).
   Other Intel GPUs and other driver versions were not measured.
@@ -559,7 +702,7 @@ The text outside the blocks is written by hand.
 
 ## Repeated runs
 
-*Table 7. Request latencies in seconds for cases that ran twice.
+*Table 8. Request latencies in seconds for cases that ran twice.
 The tables above use the repeat.*
 
 <!-- BEGIN repeats -->
@@ -596,6 +739,8 @@ Text to image, SDXL base 1.0 (`stabilityai/stable-diffusion-xl-base-1.0 @ 462165
 | eager2 | 1.822, 1.768, 1.768, 1.772 | 1.768 | 7.2 | 8.26 |
 | compile | 1.630, 1.613, 1.612, 1.627 | 1.613 | 34.2 | 8.31 |
 | tt | 1.796, 1.387, 1.367, 1.370 | 1.370 | 7.1 | 8.53 |
+| compile_full | 1.541, 1.539, 1.598, 1.562 | 1.562 | 20.1 | 8.24 |
+| compile_graph | 2.455, 1.585, 1.583, 1.597 | 1.585 | 75.3 | 8.31 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -616,6 +761,8 @@ Logs: [`results/b70/logs/sdxl-512/`](results/b70/logs/sdxl-512/).
 | eager2 | 2.002, 2.005, 2.005, 2.007 | 2.005 | 7.4 | 8.14 |
 | compile | 1.857, 1.853, 1.851, 1.853 | 1.853 | 37.7 | 8.21 |
 | tt | 2.017, 1.576, 1.574, 1.574 | 1.574 | 7.5 | 8.4 |
+| compile_full | 1.790, 1.783, 1.783, 1.787 | 1.783 | 16.4 | 8.17 |
+| compile_graph | 1.855, 1.848, 1.848, 1.849 | 1.848 | 37.6 | 8.21 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -640,6 +787,8 @@ Text to image, SDXL base 1.0 (`stabilityai/stable-diffusion-xl-base-1.0 @ 462165
 | eager2 | 3.291, 2.346, 2.332, 2.325 | 2.332 | 7.5 | 9.97 |
 | compile | 3.364, 2.580, 2.581, 2.578 | 2.580 | 33.3 | 10.01 |
 | tt | 3.259, 2.292, 2.315, 2.302 | 2.302 | 7.2 | 9.97 |
+| compile_full | 19.620, 2.515, 2.516, 2.519 | 2.516 | 13.4 | 9.94 |
+| compile_graph | 3.315, 2.577, 2.578, 2.579 | 2.578 | 30.6 | 10.01 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -660,6 +809,8 @@ Logs: [`results/b70/logs/sdxl-768/`](results/b70/logs/sdxl-768/).
 | eager2 | 4.210, 3.059, 3.072, 3.077 | 3.072 | 7.3 | 9.85 |
 | compile | 4.156, 3.240, 3.244, 3.239 | 3.240 | 37.9 | 9.91 |
 | tt | 4.232, 3.019, 3.019, 3.019 | 3.019 | 7.4 | 9.85 |
+| compile_full | 12.802, 3.095, 3.094, 3.093 | 3.094 | 16.2 | 9.88 |
+| compile_graph | 4.184, 3.240, 3.240, 3.240 | 3.240 | 37.1 | 9.91 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -684,6 +835,8 @@ Text to image, SDXL base 1.0 (`stabilityai/stable-diffusion-xl-base-1.0 @ 462165
 | eager2 | 4.679, 3.684, 3.695, 3.699 | 3.695 | 6.0 | 11.18 |
 | compile | 5.619, 3.880, 3.887, 3.921 | 3.887 | 30.0 | 11.22 |
 | tt | 4.693, 3.692, 3.681, 3.680 | 3.681 | 6.0 | 11.18 |
+| compile_full | 23.172, 3.805, 3.808, 3.819 | 3.808 | 14.7 | 11.15 |
+| compile_graph | 5.650, 3.866, 3.880, 3.883 | 3.880 | 32.7 | 11.22 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -704,6 +857,8 @@ Logs: [`results/b70/logs/sdxl-832x1216/`](results/b70/logs/sdxl-832x1216/).
 | eager2 | 6.248, 4.963, 4.967, 4.971 | 4.967 | 7.2 | 11.06 |
 | compile | 7.167, 5.053, 5.057, 5.058 | 5.057 | 37.3 | 11.12 |
 | tt | 6.261, 4.947, 4.962, 4.966 | 4.962 | 7.4 | 11.06 |
+| compile_full | 26.364, 4.938, 4.939, 4.941 | 4.939 | 16.1 | 11.08 |
+| compile_graph | 7.055, 5.032, 5.051, 5.058 | 5.051 | 37.3 | 11.24 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -728,6 +883,8 @@ Text to image, SDXL base 1.0 (`stabilityai/stable-diffusion-xl-base-1.0 @ 462165
 | eager2 | 5.225, 3.735, 3.741, 3.752 | 3.741 | 7.1 | 11.24 |
 | compile | 34.100, 3.891, 3.896, 3.902 | 3.896 | 34.0 | 11.28 |
 | tt | 5.224, 3.756, 3.711, 3.765 | 3.756 | 7.4 | 11.24 |
+| compile_full | 21.155, 3.759, 3.758, 3.763 | 3.759 | 13.6 | 11.21 |
+| compile_graph | 10.511, 3.903, 3.907, 3.898 | 3.903 | 34.2 | 11.28 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -748,6 +905,8 @@ Logs: [`results/b70/logs/sdxl-1344x768/`](results/b70/logs/sdxl-1344x768/).
 | eager2 | 6.525, 4.902, 4.910, 4.916 | 4.910 | 7.3 | 11.12 |
 | compile | 40.227, 4.962, 4.973, 4.990 | 4.973 | 38.1 | 11.3 |
 | tt | 6.524, 4.791, 4.813, 4.827 | 4.813 | 7.3 | 11.12 |
+| compile_full | 25.422, 4.804, 4.821, 4.832 | 4.821 | 16.2 | 11.14 |
+| compile_graph | 12.030, 4.956, 4.969, 4.988 | 4.969 | 38.0 | 11.18 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -772,6 +931,8 @@ Text to image, SDXL base 1.0 (`stabilityai/stable-diffusion-xl-base-1.0 @ 462165
 | eager2 | 4.421, 3.777, 3.761, 3.778 | 3.777 | 7.5 | 11.28 |
 | compile | 4.347, 3.893, 3.903, 3.917 | 3.903 | 33.8 | 11.32 |
 | tt | 4.449, 3.706, 3.687, 3.689 | 3.689 | 7.3 | 11.34 |
+| compile_full | 21.460, 3.855, 3.905, 3.885 | 3.885 | 14.7 | 11.76 |
+| compile_graph | 4.450, 3.942, 3.921, 3.920 | 3.921 | 31.9 | 11.69 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -792,6 +953,8 @@ Logs: [`results/b70/logs/sdxl-1024/`](results/b70/logs/sdxl-1024/).
 | eager2 | 5.538, 4.768, 4.771, 4.772 | 4.771 | 7.1 | 11.28 |
 | compile | 5.418, 4.926, 4.945, 4.953 | 4.945 | 37.6 | 11.22 |
 | tt | 5.548, 4.741, 4.759, 4.762 | 4.759 | 7.5 | 11.28 |
+| compile_full | 25.102, 4.798, 4.806, 4.812 | 4.806 | 23.8 | 11.19 |
+| compile_graph | 6.451, 4.908, 4.913, 4.934 | 4.913 | 64.6 | 11.22 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -816,6 +979,8 @@ Text to image, SDXL base 1.0 (`stabilityai/stable-diffusion-xl-base-1.0 @ 462165
 | eager2 | 2.620, 1.968, 1.970, 1.966 | 1.968 | 6.3 | 11.28 |
 | compile | 2.539, 2.056, 2.051, 2.048 | 2.051 | 36.4 | 11.32 |
 | tt | 2.732, 1.953, 1.939, 1.942 | 1.942 | 7.9 | 11.34 |
+| compile_full | 9.851, 2.005, 2.003, 1.998 | 2.003 | 14.4 | 11.26 |
+| compile_graph | 2.475, 2.028, 2.032, 2.035 | 2.032 | 32.8 | 11.32 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -836,6 +1001,8 @@ Logs: [`results/b70/logs/sdxl-1024-cfg1/`](results/b70/logs/sdxl-1024-cfg1/).
 | eager2 | 3.269, 2.499, 2.498, 2.499 | 2.499 | 7.1 | 11.28 |
 | compile | 3.088, 2.577, 2.582, 2.582 | 2.582 | 38.3 | 11.22 |
 | tt | 3.274, 2.501, 2.497, 2.497 | 2.497 | 7.3 | 11.16 |
+| compile_full | 11.776, 2.528, 2.522, 2.523 | 2.523 | 16.1 | 11.19 |
+| compile_graph | 3.084, 2.576, 2.576, 2.578 | 2.576 | 36.6 | 11.22 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -907,6 +1074,8 @@ Text to image, SDXL base 1.0 (`stabilityai/stable-diffusion-xl-base-1.0 @ 462165
 | eager2 | 0.412, 0.408, 0.418, 0.406 | 0.408 | 7.3 | 8.26 |
 | compile | 0.383, 0.376, 0.382, 0.374 | 0.376 | 33.8 | 8.31 |
 | tt | 0.418, 0.353, 0.334, 0.328 | 0.334 | 7.2 | 8.55 |
+| compile_full | 0.368, 0.361, 0.366, 0.375 | 0.366 | 14.8 | 8.24 |
+| compile_graph | 0.375, 0.371, 0.371, 0.370 | 0.371 | 31.7 | 8.31 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -927,6 +1096,8 @@ Logs: [`results/b70/logs/sdxl-512-4steps/`](results/b70/logs/sdxl-512-4steps/).
 | eager2 | 0.501, 0.495, 0.493, 0.494 | 0.494 | 7.3 | 8.14 |
 | compile | 0.447, 0.443, 0.441, 0.441 | 0.441 | 38.1 | 8.21 |
 | tt | 0.468, 0.390, 0.386, 0.385 | 0.386 | 7.4 | 8.4 |
+| compile_full | 0.433, 0.428, 0.427, 0.426 | 0.427 | 16.1 | 8.17 |
+| compile_graph | 0.445, 0.441, 0.440, 0.439 | 0.440 | 37.3 | 8.33 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -950,6 +1121,8 @@ Text to image, SDXL base 1.0 (`stabilityai/stable-diffusion-xl-base-1.0 @ 462165
 | eager | 1.730, 3.218, 4.427, 1.745, 2.328, 3.763, 1.709, 2.368, 3.780, 1.754, 2.337, 3.769 | 2.337 | 13.7 | 11.97 |
 | compile | 1.594, 3.307, 4.304, 1.614, 2.581, 3.924, 1.594, 2.595, 3.926, 1.587, 2.634, 3.927 | 2.595 | 32.2 | 12.02 |
 | tt | 1.741, 3.207, 4.372, 1.393, 2.277, 3.679, 1.370, 2.290, 3.697, 1.371, 2.299, 3.705 | 2.290 | 7.6 | 12.83 |
+| compile_full | 1.559, 10.936, 11.956, 1.563, 2.531, 3.792, 1.563, 2.554, 3.789, 1.544, 2.531, 3.795 | 2.531 | 15.0 | 11.95 |
+| compile_graph | 1.601, 3.339, 4.328, 1.611, 2.588, 3.914, 1.610, 2.587, 3.929, 1.608, 2.597, 3.936 | 2.588 | 32.3 | 12.02 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -977,6 +1150,8 @@ Logs: [`results/b70/logs/sdxl-mixed-512-768-1024/`](results/b70/logs/sdxl-mixed-
 | eager | 1.970, 4.218, 5.499, 2.060, 3.066, 4.760, 2.069, 3.080, 4.768, 2.035, 3.085, 4.788 | 3.080 | 9.3 | 11.85 |
 | compile | 1.854, 4.162, 5.419, 1.857, 3.244, 4.961, 1.855, 3.248, 4.970, 1.856, 3.259, 4.979 | 3.248 | 38.0 | 11.92 |
 | tt | 1.981, 4.225, 5.524, 1.581, 3.016, 4.814, 1.729, 3.025, 4.781, 1.587, 3.029, 4.783 | 3.025 | 7.4 | 11.88 |
+| compile_full | 1.787, 23.831, 14.309, 1.793, 3.099, 4.805, 1.789, 3.108, 4.816, 1.789, 3.127, 4.826 | 3.108 | 16.2 | 11.88 |
+| compile_graph | 1.858, 4.157, 5.411, 1.860, 3.243, 4.948, 1.858, 3.246, 4.968, 1.863, 3.250, 4.974 | 3.246 | 35.7 | 11.92 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1009,6 +1184,8 @@ Text to image, FLUX.2 klein 4B (`black-forest-labs/FLUX.2-klein-4B @ e7b7dc2`), 
 | eager2 | 0.583, 0.577, 0.579, 0.581 | 0.579 | 14.4 | 16.68 |
 | compile | 0.515, 0.519, 0.520, 0.521 | 0.520 | 25.3 | 16.68 |
 | tt | 0.576, 0.531, 0.519, 0.519 | 0.519 | 7.6 | 17.0 |
+| compile_full | 10.927, 0.519, 0.523, 0.521 | 0.521 | 46.2 | 16.62 |
+| compile_graph | 0.517, 0.518, 0.519, 0.523 | 0.519 | 21.6 | 16.68 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1033,6 +1210,8 @@ Text to image, FLUX.2 klein 4B (`black-forest-labs/FLUX.2-klein-4B @ e7b7dc2`), 
 | eager2 | 2.231, 1.898, 1.910, 1.912 | 1.910 | 7.3 | 19.8 |
 | compile | 2.001, 1.676, 1.678, 1.681 | 1.678 | 11.5 | 19.8 |
 | tt | 2.229, 1.680, 1.673, 1.678 | 1.678 | 7.7 | 20.27 |
+| compile_full | 12.963, 1.670, 1.671, 1.672 | 1.671 | 17.4 | 19.74 |
+| compile_graph | 2.042, 1.674, 1.679, 1.681 | 1.679 | 11.0 | 19.8 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1057,6 +1236,8 @@ Text to image, FLUX.2 klein 4B (`black-forest-labs/FLUX.2-klein-4B @ e7b7dc2`), 
 | eager2 | 2.070, 1.893, 1.898, 1.901 | 1.898 | 7.3 | 19.81 |
 | compile | 1.830, 1.665, 1.667, 1.670 | 1.667 | 11.2 | 19.81 |
 | tt | 2.066, 1.665, 1.664, 1.668 | 1.665 | 7.1 | 20.28 |
+| compile_full | 11.956, 1.657, 1.664, 1.663 | 1.663 | 15.6 | 19.75 |
+| compile_graph | 1.846, 1.678, 1.680, 1.668 | 1.678 | 15.9 | 19.81 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1081,6 +1262,8 @@ Text to image, FLUX.1 schnell, FP8 (`black-forest-labs/FLUX.1-schnell @ 741f7c3`
 | eager2 | 4.058, 3.993, 3.999, 3.993 | 3.993 | 34.1 | 28.48 |
 | compile | 3.538, 3.444, 3.453, 3.451 | 3.451 | 49.6 | 28.4 |
 | tt | 4.060, 3.423, 3.422, 3.428 | 3.423 | 38.0 | 28.47 |
+| compile_full | 33.158, 3.411, 3.417, 3.430 | 3.417 | 85.4 | 28.17 |
+| compile_graph | 3.517, 3.459, 3.456, 3.455 | 3.456 | 40.8 | 28.4 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1105,6 +1288,8 @@ Text to image, Z-Image Turbo (`Tongyi-MAI/Z-Image-Turbo @ f332072`), 512x512, 9 
 | eager2 | 1.752, 1.760, 1.759, 1.758 | 1.759 | 8.9 | 21.22 |
 | compile | 1.233, 1.243, 1.244, 1.248 | 1.244 | 10.5 | 21.21 |
 | tt | 1.753, 1.772, 1.744, 1.754 | 1.754 | 9.0 | 21.47 |
+| compile_full | 18.923, 1.235, 1.238, 1.240 | 1.238 | 26.4 | 20.84 |
+| compile_graph | 1.367, 1.242, 1.238, 1.241 | 1.241 | 16.8 | 21.83 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1129,6 +1314,8 @@ Text to image, Z-Image Turbo (`Tongyi-MAI/Z-Image-Turbo @ f332072`), 1280x720, 9
 | eager2 | 6.517, 6.455, 6.457, 6.457 | 6.457 | 9.3 | 23.96 |
 | compile | 4.251, 4.184, 4.176, 4.193 | 4.184 | 18.9 | 23.95 |
 | tt | 6.536, 4.132, 4.143, 4.134 | 4.134 | 9.9 | 23.96 |
+| compile_full | 23.096, 4.122, 4.122, 4.146 | 4.122 | 80.0 | 23.5 |
+| compile_graph | 4.703, 4.157, 4.161, 4.168 | 4.161 | 24.4 | 25.01 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1153,6 +1340,8 @@ Text to image, Z-Image Turbo (`Tongyi-MAI/Z-Image-Turbo @ f332072`), 1024x1024, 
 | eager2 | 7.352, 7.294, 7.295, 7.293 | 7.294 | 9.0 | 24.55 |
 | compile | 4.804, 4.726, 4.740, 4.761 | 4.740 | 10.7 | 24.54 |
 | tt | 7.358, 7.326, 7.307, 7.304 | 7.307 | 9.0 | 24.55 |
+| compile_full | 23.585, 4.671, 4.698, 4.669 | 4.671 | 25.9 | 24.17 |
+| compile_graph | 5.304, 4.713, 4.739, 4.725 | 4.725 | 15.8 | 25.3 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1176,6 +1365,8 @@ Text to video, Wan2.2 TI2V 5B (`Wan-AI/Wan2.2-TI2V-5B-Diffusers @ b8fff73`), 832
 | eager | 46.800, 36.800, 36.845 | 36.8 | 21.0 | 23.9 |
 | compile | 35.002, 28.516, 28.540 | 28.5 | 17.1 | 23.67 |
 | tt | 43.066, 27.975, 27.929 | 28.0 | 11.9 | 23.75 |
+| compile_full | 43.643, 27.951, 27.936 | 28.0 | 33.2 | 23.52 |
+| compile_graph | 35.393, 28.551, 28.523 | 28.6 | 28.9 | 23.9 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1200,6 +1391,8 @@ Text to video, Wan2.2 TI2V 5B (`Wan-AI/Wan2.2-TI2V-5B-Diffusers @ b8fff73`), 128
 | eager2 | 64.580, 59.011, 58.980 | 59.0 | 13.0 | 24.56 |
 | compile | 52.716, 46.659, 46.655 | 46.7 | 20.2 | 24.11 |
 | tt | 64.403, 45.739, 45.707 | 45.7 | 12.0 | 24.48 |
+| compile_full | 60.738, 45.884, 45.849 | 45.9 | 52.4 | 24.11 |
+| compile_graph | 52.889, 46.823, 46.701 | 46.8 | 34.3 | 24.75 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1223,6 +1416,8 @@ Text to video, Wan2.2 TI2V 5B (`Wan-AI/Wan2.2-TI2V-5B-Diffusers @ b8fff73`), 128
 | eager | 283.694, 279.537 | 279.5 | 17.0 | 27.77 |
 | compile | 242.586, 237.934 | 237.9 | 13.5 | 26.58 |
 | tt | 284.150, 234.226 | 234.2 | 12.3 | 29.05 |
+| compile_full | 251.673, 234.354 | 234.4 | 23.6 | 26.19 |
+| compile_graph | 248.392, 238.505 | 238.5 | 14.4 | 27.77 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1247,6 +1442,8 @@ Text to video, Wan2.1 T2V 1.3B (`Wan-AI/Wan2.1-T2V-1.3B-Diffusers @ 0fad780`), 4
 | eager2 | 8.030, 4.827, 4.835 | 4.835 | 9.5 | 16.57 |
 | compile | 6.633, 3.464, 3.476 | 3.476 | 11.0 | 16.57 |
 | tt | 7.999, 3.376, 3.370 | 3.376 | 9.4 | 16.55 |
+| compile_full | 16.814, 3.360, 3.372 | 3.372 | 17.9 | 16.43 |
+| compile_graph | 6.918, 3.460, 3.460 | 3.460 | 13.6 | 17.08 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1271,6 +1468,8 @@ Text to video, Wan2.1 T2V 1.3B (`Wan-AI/Wan2.1-T2V-1.3B-Diffusers @ 0fad780`), 8
 | eager2 | 51.491, 42.525, 42.584 | 42.6 | 14.7 | 21.19 |
 | compile | 40.838, 31.213, 31.251 | 31.3 | 18.3 | 21.11 |
 | tt | 51.603, 30.487, 30.508 | 30.5 | 9.5 | 21.19 |
+| compile_full | 49.474, 30.505, 30.549 | 30.5 | 43.8 | 20.96 |
+| compile_graph | 41.176, 31.181, 31.204 | 31.2 | 20.9 | 21.27 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1294,6 +1493,8 @@ Text to video, Wan2.1 T2V 1.3B (`Wan-AI/Wan2.1-T2V-1.3B-Diffusers @ 0fad780`), 8
 | eager | 148.790, 139.908 | 139.9 | 9.6 | 21.33 |
 | compile | 124.186, 115.155 | 115.2 | 11.3 | 21.17 |
 | tt | 148.926, 112.747 | 112.7 | 9.8 | 21.18 |
+| compile_full | 131.867, 113.182 | 113.2 | 14.9 | 21.42 |
+| compile_graph | 127.619, 115.442 | 115.4 | 12.9 | 22.52 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1318,6 +1519,8 @@ Text to video, SANA-Video 2B 480p (`Efficient-Large-Model/SANA-Video_2B_480p_dif
 | eager2 | 82.202, 45.813, 45.804 | 45.8 | 42.0 | 26.33 |
 | compile | 82.219, 45.790, 45.803 | 45.8 | 41.9 | 26.33 |
 | tt | 82.208, 34.837, 34.698 | 34.8 | 42.0 | 31.82 |
+| compile_full | 89.265, 34.861, 34.739 | 34.9 | 90.4 | 26.37 |
+| compile_graph | 82.405, 45.872, 45.910 | 45.9 | 48.5 | 26.33 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|
@@ -1352,6 +1555,8 @@ Text to video, SANA-Video 2B 480p (`Efficient-Large-Model/SANA-Video_2B_480p_dif
 | eager | 144.377, 108.047, 107.932, 107.869 | 107.9 | 45.5 | 26.18 |
 | compile | 144.161, 107.817 | 107.8 | 42.0 | 26.18 |
 | tt | 144.161, 111.378, 83.317, 83.347 | 83.3 | 42.0 | 31.89 |
+| compile_full | 135.144, 82.916, 82.910, 82.922 | 82.9 | 58.2 | 27.02 |
+| compile_graph | 144.427, 107.894, 107.834, 107.836 | 107.8 | 44.6 | 26.18 |
 
 | Backend | Profiled throughput, samples/s | Relative to eager |
 |---|---|---|

@@ -1,0 +1,83 @@
+/home/lslusarc/src/vllm-omni-tt/vllm_omni/version.py:55: RuntimeWarning: vLLM and vLLM-Omni appear to have mismatched major/minor versions:
+ --> vLLM-Omni version 0.32.0rc2.dev1283+gea2941630.d20261209.cpu
+ --> vLLM version 0.34.0
+This will likely cause compatibility issues.
+  warn_if_misaligned_vllm_version()
+W1211 08:56:59.513000 1202450 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1211 08:56:59.513000 1202450 torch/_library/opaque_object.py:294] register_opaque_type is deprecated, use register_custom_class instead
+W1211 08:56:59.513000 1202450 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[bench] sha ae6d44263 device Intel(R) Arc(TM) B580 Graphics args {'mode': 'compile_graph', 'model': '/home/lslusarc/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b', 'height': 512, 'width': 512, 'frames': None, 'sizes': '512x512,768x768,1024x1024', 'steps': 20, 'guidance': 5.0, 'requests': 4, 'modules': None, 'tt_extra': '{}', 'omni_extra': '{}', 'prompt': 'A red fox running through fresh snow in a pine forest, cinematic', 'log': '/home/lslusarc/tt-runs/bench-b580/sdxl-mixed-512-768-1024/compile_graph.log', 'out': '/home/lslusarc/tt-runs/bench-b580/sdxl-mixed-512-768-1024/compile_graph', 'save_seeds': '', 'tune_timeout': 1800, 'sha': 'ae6d44263', 'tag': 'sdxl-mixed-512-768-1024'}
+2026-12-11 08:57:06,608 vllm_omni.entrypoints.omni_base INFO [Omni] Initializing with model /home/lslusarc/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b
+2026-12-11 08:57:06,608 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Initializing with model /home/lslusarc/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b
+2026-12-11 08:57:07,076 vllm_omni.diffusion.attention.backends.ring.ring_globals WARNING FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+2026-12-11 08:57:07,088 vllm_omni.config.config_factory INFO Resolved generic diffusion final_output_type='image' for model_class_name='StableDiffusionXLPipeline'.
+2026-12-11 08:57:07,092 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Launching Orchestrator thread with 1 stages
+2026-12-11 08:57:07,121 vllm_omni.engine.stage_init_utils INFO [stage_init] Set VLLM_WORKER_MULTIPROC_METHOD=spawn
+2026-12-11 08:57:07,121 vllm_omni.entrypoints.stage_utils INFO Stage 0 logical-to-physical device mapping: 0->0
+2026-12-11 08:57:07,190 vllm.config.scheduler INFO Chunked prefill is enabled with max_num_batched_tokens=2048.
+2026-12-11 08:57:07,190 vllm.config.kernel INFO Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-11 08:57:07,190 vllm.platforms.xpu INFO XPU platform: set server shutdown_timeout=5.
+2026-12-11 08:57:07,191 vllm_omni.diffusion.worker.diffusion_worker INFO Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-11 08:57:07,214 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialized device and distributed environment.
+2026-12-11 08:57:07,216 vllm_omni.diffusion.distributed.parallel_state INFO Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+2026-12-11 08:57:07,217 vllm_omni.diffusion.distributed.parallel_state INFO SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 5469.73it/s]
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 298/517 [00:00<00:00, 2960.35it/s]Loading weights: 100%|██████████| 517/517 [00:00<00:00, 3023.37it/s]
+2026-12-11 08:57:08,389 vllm_omni.diffusion.attention.selector INFO Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+2026-12-11 08:57:08,390 vllm_omni.diffusion.attention.selector INFO Resolved diffusion attention backend 'FLASH_ATTN' for role='cross' via platform default
+Multi-thread loading shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Multi-thread loading shards: 100% Completed | 1/1 [00:00<00:00,  1.16it/s]
+Multi-thread loading shards: 100% Completed | 1/1 [00:00<00:00,  1.16it/s]
+
+2026-12-11 08:57:09,693 vllm_omni.diffusion.model_loader.diffusers_loader INFO Loading weights took 1.05 seconds
+2026-12-11 08:57:10,297 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model loading took 6.5635 GiB and 3.078845 seconds
+2026-12-11 08:57:10,298 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: Model loaded successfully.
+2026-12-11 08:57:10,298 vllm_omni.diffusion.graph WARNING diffusion_use_graph=True is ignored: StableDiffusionXLPipeline does not support denoise graphs; running eager.
+2026-12-11 08:57:10,298 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: unet combines denoise graphs with torch.compile.
+2026-12-11 08:57:10,344 vllm_omni.diffusion.compile INFO Regional compilation applied to 93 module(s) for repeated blocks ['SDXLBasicTransformerBlock', 'SDXLResnetBlock2D'].
+2026-12-11 08:57:10,344 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: unet configured for lazy regional torch.compile with dynamic=True; compilation errors may surface on the first request.
+2026-12-11 08:57:10,344 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: Initialization complete.
+2026-12-11 08:57:10,607 vllm_omni.worker.gpu_memory_utils WARNING NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+2026-12-11 08:57:10,616 vllm_omni.lora.manager INFO Initializing LoRAManager: device=xpu:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+2026-12-11 08:57:10,616 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialization complete.
+2026-12-11 08:57:10,616 vllm_omni.diffusion.executor.uniproc_executor INFO Diffusion worker initialized in-process (uniproc executor)
+2026-12-11 08:57:10,616 vllm_omni.diffusion.diffusion_engine INFO [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+2026-12-11 08:57:10,616 vllm_omni.diffusion.diffusion_engine INFO dummy run to warm up the model
+2026-12-11 08:57:42,301 vllm_omni.diffusion.inline_stage_diffusion_client INFO [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+2026-12-11 08:57:42,301 vllm_omni.engine.stage_runtime INFO [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+2026-12-11 08:57:42,302 vllm_omni.engine.orchestrator INFO [Orchestrator] Starting event loop
+2026-12-11 08:57:42,302 vllm_omni.engine.orchestrator INFO [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+2026-12-11 08:57:42,302 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Orchestrator ready with 1 stages
+2026-12-11 08:57:42,302 vllm_omni.entrypoints.omni_base INFO [Omni] AsyncOmniEngine initialized in 35.69 seconds
+2026-12-11 08:57:42,302 vllm_omni.entrypoints.omni_base INFO [Omni] Initialized with 1 stages for model /home/lslusarc/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b
+[bench] init 35.7 s, free 3.60 GiB
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.85s/it]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.85s/it]
+[bench] request 1 seed 42 size 512x512: 1.858 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.16s/it]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.16s/it]
+[bench] request 2 seed 43 size 768x768: 4.157 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:05<00:00,  5.41s/it]Processed prompts: 100%|██████████| 1/1 [00:05<00:00,  5.41s/it]
+[bench] request 3 seed 44 size 1024x1024: 5.411 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.86s/it]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.86s/it]
+[bench] request 4 seed 45 size 512x512: 1.860 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:03<00:00,  3.24s/it]Processed prompts: 100%|██████████| 1/1 [00:03<00:00,  3.24s/it]
+[bench] request 5 seed 46 size 768x768: 3.243 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.95s/it]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.95s/it]
+[bench] request 6 seed 47 size 1024x1024: 4.948 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.86s/it]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.86s/it]
+[bench] request 7 seed 48 size 512x512: 1.858 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:03<00:00,  3.24s/it]Processed prompts: 100%|██████████| 1/1 [00:03<00:00,  3.24s/it]
+[bench] request 8 seed 49 size 768x768: 3.246 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.97s/it]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.97s/it]
+[bench] request 9 seed 50 size 1024x1024: 4.968 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.86s/it]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.86s/it]
+[bench] request 10 seed 51 size 512x512: 1.863 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:03<00:00,  3.25s/it]Processed prompts: 100%|██████████| 1/1 [00:03<00:00,  3.25s/it]
+[bench] request 11 seed 52 size 768x768: 3.250 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.97s/it]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.97s/it]
+[bench] request 12 seed 53 size 1024x1024: 4.974 s
+[bench] RESULT {"tag": "sdxl-mixed-512-768-1024", "mode": "compile_graph", "model": "/home/lslusarc/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b", "shape": [512, 512, null], "steps": 20, "sha": "ae6d44263", "device": "Intel(R) Arc(TM) B580 Graphics", "init_s": 35.7, "request_s": [1.858, 4.157, 5.411, 1.86, 3.243, 4.948, 1.858, 3.246, 4.968, 1.863, 3.25, 4.974], "warm_median_s": 3.246, "warm_median_per_size_s": {"512x512": 1.86, "768x768": 3.246, "1024x1024": 4.968}, "peak_gib": 11.92, "peak_after_tune_gib": null, "tunes": []}
+2026-12-11 08:58:24,005 vllm_omni.entrypoints.omni_base INFO [Omni] Shutting down
+2026-12-11 08:58:24,005 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Shutting down Orchestrator
+2026-12-11 08:58:24,005 vllm_omni.engine.orchestrator INFO [Orchestrator] Received shutdown signal
+2026-12-11 08:58:24,005 vllm_omni.engine.orchestrator INFO [Orchestrator] Shutting down all 1 client(s)
+2026-12-11 08:58:25,060 vllm_omni.engine.stage_pool INFO [StagePool] Stage 0 replica 0 shut down

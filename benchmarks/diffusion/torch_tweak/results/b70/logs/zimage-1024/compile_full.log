@@ -1,0 +1,88 @@
+/src/vllm-omni/vllm_omni/version.py:55: RuntimeWarning: vLLM and vLLM-Omni appear to have mismatched major/minor versions:
+ --> vLLM-Omni version 0.32.0rc2.dev1283+gea2941630.d20261209.cpu
+ --> vLLM version 0.34.0
+This will likely cause compatibility issues.
+  warn_if_misaligned_vllm_version()
+W1211 07:47:55.444000 47509 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1211 07:47:55.445000 47509 torch/_library/opaque_object.py:294] register_opaque_type is deprecated, use register_custom_class instead
+W1211 07:47:55.445000 47509 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[bench] sha ae6d44263 device Intel(R) Arc(TM) Pro B70 Graphics args {'mode': 'compile_full', 'model': '/root/.cache/huggingface/hub/models--Tongyi-MAI--Z-Image-Turbo/snapshots/f332072aa78be7aecdf3ee76d5c247082da564a6', 'height': 1024, 'width': 1024, 'frames': None, 'sizes': '', 'steps': 9, 'guidance': 0.0, 'requests': 4, 'modules': '["transformer"]', 'tt_extra': '{}', 'omni_extra': '{}', 'prompt': 'A red fox running through fresh snow in a pine forest, cinematic', 'log': '/tt-runs/bench-b70/zimage-1024/compile_full.log', 'out': '/tt-runs/bench-b70/zimage-1024/compile_full', 'save_seeds': '', 'tune_timeout': 1800, 'sha': 'ae6d44263', 'tag': 'zimage-1024'}
+2026-12-11 07:48:02,345 vllm_omni.entrypoints.omni_base INFO [Omni] Initializing with model /root/.cache/huggingface/hub/models--Tongyi-MAI--Z-Image-Turbo/snapshots/f332072aa78be7aecdf3ee76d5c247082da564a6
+2026-12-11 07:48:02,346 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Initializing with model /root/.cache/huggingface/hub/models--Tongyi-MAI--Z-Image-Turbo/snapshots/f332072aa78be7aecdf3ee76d5c247082da564a6
+2026-12-11 07:48:02,945 vllm_omni.diffusion.attention.backends.ring.ring_globals WARNING FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+2026-12-11 07:48:02,987 vllm_omni.config.config_factory INFO Resolved generic diffusion final_output_type='image' for model_class_name='ZImagePipeline'.
+2026-12-11 07:48:02,993 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Launching Orchestrator thread with 1 stages
+2026-12-11 07:48:03,047 vllm_omni.entrypoints.stage_utils INFO Stage 0 logical-to-physical device mapping: 0->0
+2026-12-11 07:48:03,125 vllm.config.scheduler INFO Chunked prefill is enabled with max_num_batched_tokens=2048.
+2026-12-11 07:48:03,125 vllm.config.kernel INFO Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-11 07:48:03,126 vllm.platforms.xpu INFO XPU platform: set server shutdown_timeout=5.
+2026-12-11 07:48:03,126 vllm_omni.diffusion.worker.diffusion_worker INFO Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-11 07:48:03,148 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialized device and distributed environment.
+2026-12-11 07:48:03,149 vllm_omni.diffusion.distributed.parallel_state INFO Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+2026-12-11 07:48:03,149 vllm_omni.diffusion.distributed.parallel_state INFO SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+2026-12-11 07:48:03,781 vllm_omni.diffusion.models.z_image.z_image_transformer INFO Z-Image init: dim=3840 n_heads=30 n_kv_heads=30 ffn_hidden_dim=10240 final_out_dims=(64,) tp=1 (supported_tp=(1, 2))
+2026-12-11 07:48:03,795 vllm_omni.diffusion.attention.selector INFO Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+2026-12-11 07:48:04,110 vllm_omni.diffusion.graph INFO ZImage DiT: diffusion_use_graph=False
+Multi-thread loading shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+Multi-thread loading shards:  67% Completed | 2/3 [00:00<00:00,  2.13it/s]
+Multi-thread loading shards: 100% Completed | 3/3 [00:02<00:00,  1.33it/s]
+Multi-thread loading shards: 100% Completed | 3/3 [00:02<00:00,  1.44it/s]
+
+Multi-thread loading shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+Multi-thread loading shards:  33% Completed | 1/3 [00:00<00:01,  1.01it/s]
+Multi-thread loading shards:  67% Completed | 2/3 [00:02<00:01,  1.58s/it]
+Multi-thread loading shards: 100% Completed | 3/3 [00:05<00:00,  1.80s/it]
+Multi-thread loading shards: 100% Completed | 3/3 [00:05<00:00,  1.68s/it]
+
+Multi-thread loading shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Multi-thread loading shards: 100% Completed | 1/1 [00:00<00:00,  7.24it/s]
+Multi-thread loading shards: 100% Completed | 1/1 [00:00<00:00,  7.24it/s]
+
+2026-12-11 07:48:11,403 vllm_omni.diffusion.model_loader.diffusers_loader INFO Loading weights took 7.26 seconds
+2026-12-11 07:48:11,906 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model loading took 19.1941 GiB and 8.756714 seconds
+2026-12-11 07:48:11,907 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: Model loaded successfully.
+2026-12-11 07:48:11,907 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: transformer configured for lazy full torch.compile with dynamic=False; compilation errors may surface on the first request.
+2026-12-11 07:48:11,907 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: Initialization complete.
+2026-12-11 07:48:12,165 vllm_omni.worker.gpu_memory_utils WARNING NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+2026-12-11 07:48:12,169 vllm_omni.lora.manager INFO Initializing LoRAManager: device=xpu:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+2026-12-11 07:48:12,169 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialization complete.
+2026-12-11 07:48:12,169 vllm_omni.diffusion.executor.uniproc_executor INFO Diffusion worker initialized in-process (uniproc executor)
+2026-12-11 07:48:12,169 vllm_omni.diffusion.diffusion_engine INFO [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+2026-12-11 07:48:12,169 vllm_omni.diffusion.diffusion_engine INFO dummy run to warm up the model
+onednn_verbose,v1,info,oneDNN v3.13.3 (commit b38f97eb6f2173513112f15a0481750b8a66e901)
+onednn_verbose,v1,info,gpu,runtime:SYCL
+onednn_verbose,v1,info,gpu,engine,sycl gpu device count:1 
+onednn_verbose,v1,info,gpu,engine,0,backend:Level Zero,name:Intel(R) Arc(TM) Pro B70 Graphics,driver_version:1.17.39395,binary_kernels:enabled
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+2026-12-11 07:48:28,246 vllm_omni.diffusion.inline_stage_diffusion_client INFO [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+2026-12-11 07:48:28,246 vllm_omni.engine.stage_runtime INFO [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+2026-12-11 07:48:28,246 vllm_omni.engine.orchestrator INFO [Orchestrator] Starting event loop
+2026-12-11 07:48:28,246 vllm_omni.engine.orchestrator INFO [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+2026-12-11 07:48:28,247 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Orchestrator ready with 1 stages
+2026-12-11 07:48:28,247 vllm_omni.entrypoints.omni_base INFO [Omni] AsyncOmniEngine initialized in 25.90 seconds
+2026-12-11 07:48:28,247 vllm_omni.entrypoints.omni_base INFO [Omni] Initialized with 1 stages for model /root/.cache/huggingface/hub/models--Tongyi-MAI--Z-Image-Turbo/snapshots/f332072aa78be7aecdf3ee76d5c247082da564a6
+[bench] init 25.9 s, free 11.05 GiB
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:23<00:00, 23.58s/it]Processed prompts: 100%|██████████| 1/1 [00:23<00:00, 23.58s/it]
+[bench] request 1 seed 42 size 1024x1024: 23.585 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.67s/it]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.67s/it]
+[bench] request 2 seed 43 size 1024x1024: 4.671 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.70s/it]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.70s/it]
+[bench] request 3 seed 44 size 1024x1024: 4.698 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.67s/it]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.67s/it]
+[bench] request 4 seed 45 size 1024x1024: 4.669 s
+[bench] RESULT {"tag": "zimage-1024", "mode": "compile_full", "model": "/root/.cache/huggingface/hub/models--Tongyi-MAI--Z-Image-Turbo/snapshots/f332072aa78be7aecdf3ee76d5c247082da564a6", "shape": [1024, 1024, null], "steps": 9, "sha": "ae6d44263", "device": "Intel(R) Arc(TM) Pro B70 Graphics", "init_s": 25.9, "request_s": [23.585, 4.671, 4.698, 4.669], "warm_median_s": 4.671, "warm_median_per_size_s": {"1024x1024": 4.671}, "peak_gib": 24.17, "peak_after_tune_gib": null, "tunes": []}
+2026-12-11 07:49:05,912 vllm_omni.entrypoints.omni_base INFO [Omni] Shutting down
+2026-12-11 07:49:05,912 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Shutting down Orchestrator
+2026-12-11 07:49:05,913 vllm_omni.engine.orchestrator INFO [Orchestrator] Received shutdown signal
+2026-12-11 07:49:05,913 vllm_omni.engine.orchestrator INFO [Orchestrator] Shutting down all 1 client(s)
+2026-12-11 07:49:06,670 vllm_omni.engine.stage_pool INFO [StagePool] Stage 0 replica 0 shut down

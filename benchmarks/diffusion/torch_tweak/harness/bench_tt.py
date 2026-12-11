@@ -1,4 +1,4 @@
-"""Times Omni requests in one mode (eager, compile, or tt) and saves every output for PSNR.
+"""Times Omni requests in one mode (eager, compile, tt, compile_graph, or compile_full) and saves every output for PSNR.
 
 Usage: bench_tt.py --mode tt --model M --height H --width W [--frames F] --steps S --log LOG --out PREFIX
 Request i uses seed 42 + i. In tt mode the script waits after request 1 until the worker log in LOG reports
@@ -15,7 +15,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-
 from vllm_omni.entrypoints.omni import Omni
 from vllm_omni.inputs.data import OmniDiffusionSamplingParams
 from vllm_omni.outputs import OmniRequestOutput
@@ -56,7 +55,7 @@ def wait_for_tune(log: Path, modules: int, timeout: float) -> list[tuple[str, fl
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["eager", "compile", "tt"], required=True)
+    parser.add_argument("--mode", choices=["eager", "compile", "tt", "compile_graph", "compile_full"], required=True)
     parser.add_argument("--model", required=True)
     parser.add_argument("--height", type=int, required=True)
     parser.add_argument("--width", type=int, required=True)
@@ -81,7 +80,16 @@ def main() -> None:
         logging.getLogger(name).setLevel(logging.INFO)
 
     print(f"[bench] sha {args.sha} device {torch.xpu.get_device_name(0)} args {vars(args)}", flush=True)
-    kwargs = dict(model=args.model, init_timeout=3600, stage_init_timeout=3600, enforce_eager=args.mode == "eager")
+    kwargs = {
+        "model": args.model,
+        "init_timeout": 3600,
+        "stage_init_timeout": 3600,
+        "enforce_eager": args.mode == "eager",
+    }
+    if args.mode == "compile_graph":
+        kwargs["diffusion_use_graph"] = True
+    if args.mode == "compile_full":
+        kwargs.update(diffusion_compile_granularity="full", diffusion_compile_dynamic=False)
     kwargs.update(json.loads(args.omni_extra))
     modules = json.loads(args.modules) if args.modules else None
     if args.mode == "tt":
@@ -114,12 +122,12 @@ def main() -> None:
     for index in range(args.requests * len(sizes) if len(sizes) > 1 else args.requests):
         seed = 42 + index
         height, width = sizes[index % len(sizes)]
-        sampling = dict(
-            height=height,
-            width=width,
-            num_inference_steps=args.steps,
-            generator=torch.Generator(device="xpu").manual_seed(seed),
-        )
+        sampling = {
+            "height": height,
+            "width": width,
+            "num_inference_steps": args.steps,
+            "generator": torch.Generator(device="xpu").manual_seed(seed),
+        }
         if args.guidance is not None:
             sampling["guidance_scale"] = args.guidance
         if args.frames is not None:

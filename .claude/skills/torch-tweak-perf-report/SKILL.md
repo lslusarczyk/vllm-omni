@@ -102,6 +102,48 @@ Record the versions where the run happens; a container's driver stack differs fr
 Copy the wheel, or the PyPI version and its checksum, into `build/`.
 For a wheel built from git, write its commit list into `build/`.
 
+## Choose the baselines
+
+Torch Tweak must beat the best that vLLM-Omni offers without it, not only its defaults.
+Before the run, list the compile and graph options of the vLLM-Omni revision:
+
+```bash
+grep -n -E 'compile|graph|enforce_eager' vllm_omni/diffusion/data.py
+```
+
+`bench_tt.py` has one mode per baseline. `run_matrix.py` runs `eager`, `eager2`, `compile` and `tt` by default:
+
+| Mode | Engine options |
+|---|---|
+| `eager` | `enforce_eager=True` |
+| `eager2` | the same in a second process, for the run-to-run noise |
+| `compile` | the default: regional `torch.compile` of `_repeated_blocks` with dynamic shapes |
+| `compile_full` | `diffusion_compile_granularity="full"`, `diffusion_compile_dynamic=False`: the whole transformer for one shape, as Torch Tweak's Inductor builds it |
+| `compile_graph` | `compile` plus `diffusion_use_graph=True`: denoise step graphs over the compiled code |
+| `tt` | `additional_config={"torch_tweak": {...}}` |
+
+When the revision adds an option, add a mode for it in `bench_tt.py` and a column in `report.py` (`OMNI_MODES`).
+Run every mode on every case.
+Do not decide from the code which models support an option: run it and read what the log says.
+`diffusion_use_graph` needs `enforce_eager=False`, so it always runs with `torch.compile`.
+It is refused with `enforce_eager=True` and ignored by pipelines without a denoise graph runner.
+`run_matrix.py` stores what the log reports in the record's `graph` field: `captured`, `unsupported`, `refused`,
+`capture failed` or `disabled`, with the reason.
+
+To add modes to cases that already ran, pass `--modes`:
+
+```bash
+python run_matrix.py cases/sdxl-<gpu>.json <out> <sha> --modes compile_graph,compile_full
+```
+
+It runs only the (case, mode) pairs that have no record and compares their outputs with the saved eager outputs.
+For a case that ran twice, run the new modes on the repeat's tag.
+
+Compare costs, not only warm latency.
+Static compilation compiles each new shape inside the request that first uses it; report that first request
+and the engine startup next to Torch Tweak's idle tuning time.
+If a baseline matches Torch Tweak, say so in the summary and name what Torch Tweak still adds.
+
 ## Choose cases
 
 Cover what a user of vLLM-Omni serves, and vary what changes the winning backend:
@@ -196,6 +238,8 @@ Check the first `tt` log of a run: `selected` and `candidates` in `results.jsonl
 - Credit speedups to the backends. Torch Tweak measures them and selects one.
   Write "Inductor runs Wan2.1 1.39x faster than eager", not "Torch Tweak makes Wan2.1 1.39x faster".
 - Keep the sentence "Performance varies by use, configuration and other factors."
+- Attribute a gap between Torch Tweak and `torch.compile` with a measured mode, not with a reading of the code.
+  Name the vLLM-Omni option that closes or does not close the gap.
 - Explain a surprising selection from the code, not from a guess.
   For example, `HighestThroughputStrategy` keeps eager unless a backend reaches `min_speedup` (1.01) times its throughput.
   When you cannot find the cause, say so.
@@ -206,6 +250,10 @@ Check the first `tt` log of a run: `selected` and `candidates` in `results.jsonl
 
 ### Rules for figures and images
 
+- **Show every option on every case.**
+  The vLLM-Omni options figure has one bar per mode and case.
+  A case where an option did not engage shows no bar and the reason from the log, such as
+  `graph unsupported, so it runs as torch.compile`.
 - **Explain every empty place.**
   A sample cell, bar, or table cell without data must say why: `not run`, `failed`, the issue key, or where the
   value lives instead.

@@ -1,0 +1,175 @@
+/src/vllm-omni/vllm_omni/version.py:55: RuntimeWarning: vLLM and vLLM-Omni appear to have mismatched major/minor versions:
+ --> vLLM-Omni version 0.32.0rc2.dev1283+gea2941630.d20261209.cpu
+ --> vLLM version 0.34.0
+This will likely cause compatibility issues.
+  warn_if_misaligned_vllm_version()
+W1211 08:15:56.832000 50573 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1211 08:15:56.832000 50573 torch/_library/opaque_object.py:294] register_opaque_type is deprecated, use register_custom_class instead
+W1211 08:15:56.832000 50573 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[bench] sha ae6d44263 device Intel(R) Arc(TM) Pro B70 Graphics args {'mode': 'compile_graph', 'model': '/root/.cache/huggingface/hub/models--Wan-AI--Wan2.2-TI2V-5B-Diffusers/snapshots/b8fff7315c768468a5333511427288870b2e9635', 'height': 480, 'width': 832, 'frames': 49, 'sizes': '', 'steps': 20, 'guidance': 5.0, 'requests': 3, 'modules': '["transformer"]', 'tt_extra': '{}', 'omni_extra': '{"flow_shift": 5.0, "vae_use_tiling": true}', 'prompt': 'A red fox running through fresh snow in a pine forest, cinematic', 'log': '/tt-runs/bench-b70/wan22-5b-480x832-49f/compile_graph.log', 'out': '/tt-runs/bench-b70/wan22-5b-480x832-49f/compile_graph', 'save_seeds': '', 'tune_timeout': 1800, 'sha': 'ae6d44263', 'tag': 'wan22-5b-480x832-49f'}
+2026-12-11 08:16:03,147 vllm_omni.entrypoints.omni_base INFO [Omni] Initializing with model /root/.cache/huggingface/hub/models--Wan-AI--Wan2.2-TI2V-5B-Diffusers/snapshots/b8fff7315c768468a5333511427288870b2e9635
+2026-12-11 08:16:03,148 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Initializing with model /root/.cache/huggingface/hub/models--Wan-AI--Wan2.2-TI2V-5B-Diffusers/snapshots/b8fff7315c768468a5333511427288870b2e9635
+2026-12-11 08:16:03,153 vllm_omni.config.config_factory INFO Detected pipeline 'wan2_2_ti2v' from model_index.json (_class_name='WanPipeline')
+2026-12-11 08:16:03,613 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Launching Orchestrator thread with 1 stages
+2026-12-11 08:16:03,860 vllm_omni.diffusion.attention.backends.ring.ring_globals WARNING FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+2026-12-11 08:16:03,968 vllm.config.scheduler INFO Chunked prefill is enabled with max_num_batched_tokens=2048.
+2026-12-11 08:16:03,969 vllm.config.kernel INFO Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-11 08:16:03,969 vllm.platforms.xpu INFO XPU platform: set server shutdown_timeout=5.
+2026-12-11 08:16:03,969 vllm_omni.diffusion.worker.diffusion_worker INFO Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-11 08:16:03,987 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialized device and distributed environment.
+2026-12-11 08:16:03,988 vllm_omni.diffusion.distributed.parallel_state INFO Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+2026-12-11 08:16:03,988 vllm_omni.diffusion.distributed.parallel_state INFO SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]Loading weights:   3%|▎         | 7/242 [00:00<00:04, 54.68it/s]Loading weights:   5%|▌         | 13/242 [00:00<00:05, 39.25it/s]Loading weights:   7%|▋         | 18/242 [00:00<00:05, 39.54it/s]Loading weights:  10%|▉         | 23/242 [00:00<00:05, 39.14it/s]Loading weights:  12%|█▏        | 28/242 [00:00<00:05, 36.10it/s]Loading weights:  13%|█▎        | 32/242 [00:00<00:05, 36.27it/s]Loading weights:  16%|█▌        | 38/242 [00:00<00:05, 40.13it/s]Loading weights:  18%|█▊        | 43/242 [00:01<00:04, 40.73it/s]Loading weights:  20%|█▉        | 48/242 [00:01<00:05, 38.13it/s]Loading weights:  22%|██▏       | 53/242 [00:01<00:04, 39.21it/s]Loading weights:  24%|██▍       | 58/242 [00:01<00:04, 38.90it/s]Loading weights:  26%|██▌       | 63/242 [00:01<00:04, 41.62it/s]Loading weights:  28%|██▊       | 68/242 [00:01<00:04, 37.29it/s]Loading weights:  30%|██▉       | 72/242 [00:01<00:04, 34.62it/s]Loading weights:  32%|███▏      | 77/242 [00:02<00:04, 35.02it/s]Loading weights:  33%|███▎      | 81/242 [00:02<00:05, 29.34it/s]Loading weights:  36%|███▌      | 87/242 [00:02<00:04, 31.78it/s]Loading weights:  38%|███▊      | 91/242 [00:02<00:05, 28.03it/s]Loading weights:  40%|███▉      | 96/242 [00:02<00:04, 32.50it/s]Loading weights:  41%|████▏     | 100/242 [00:02<00:05, 26.92it/s]Loading weights:  43%|████▎     | 105/242 [00:03<00:04, 29.93it/s]Loading weights:  45%|████▌     | 109/242 [00:03<00:04, 27.73it/s]Loading weights:  48%|████▊     | 117/242 [00:03<00:04, 30.52it/s]Loading weights:  50%|█████     | 122/242 [00:03<00:03, 34.11it/s]Loading weights:  53%|█████▎    | 129/242 [00:03<00:02, 38.37it/s]Loading weights:  57%|█████▋    | 137/242 [00:03<00:02, 44.62it/s]Loading weights:  59%|█████▊    | 142/242 [00:04<00:02, 35.84it/s]Loading weights:  61%|██████    | 147/242 [00:04<00:02, 37.07it/s]Loading weights:  63%|██████▎   | 152/242 [00:04<00:02, 31.61it/s]Loading weights:  65%|██████▍   | 157/242 [00:04<00:02, 32.56it/s]Loading weights:  67%|██████▋   | 163/242 [00:04<00:02, 37.05it/s]Loading weights:  70%|██████▉   | 169/242 [00:04<00:01, 38.90it/s]Loading weights:  73%|███████▎  | 177/242 [00:04<00:01, 45.95it/s]Loading weights:  75%|███████▌  | 182/242 [00:05<00:01, 41.94it/s]Loading weights:  78%|███████▊  | 188/242 [00:05<00:01, 41.68it/s]Loading weights:  80%|███████▉  | 193/242 [00:05<00:01, 40.82it/s]Loading weights:  82%|████████▏ | 198/242 [00:05<00:01, 34.60it/s]Loading weights:  83%|████████▎ | 202/242 [00:05<00:01, 29.36it/s]Loading weights:  85%|████████▌ | 206/242 [00:05<00:01, 23.74it/s]Loading weights:  86%|████████▋ | 209/242 [00:06<00:01, 22.95it/s]Loading weights:  89%|████████▉ | 215/242 [00:06<00:00, 28.93it/s]Loading weights:  90%|█████████ | 219/242 [00:06<00:00, 25.16it/s]Loading weights:  92%|█████████▏| 222/242 [00:06<00:00, 26.00it/s]Loading weights:  94%|█████████▍| 227/242 [00:06<00:00, 26.66it/s]Loading weights:  96%|█████████▌| 232/242 [00:06<00:00, 30.33it/s]Loading weights:  98%|█████████▊| 238/242 [00:06<00:00, 34.27it/s]Loading weights: 100%|██████████| 242/242 [00:10<00:00,  4.32it/s]Loading weights: 100%|██████████| 242/242 [00:10<00:00, 23.58it/s]
+The config attributes {'clip_output': False} were passed to DistributedAutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.
+2026-12-11 08:16:17,005 vllm_omni.diffusion.attention.selector INFO Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+2026-12-11 08:16:17,006 vllm_omni.diffusion.attention.selector INFO Resolved diffusion attention backend 'FLASH_ATTN' for role='cross' via platform default
+2026-12-11 08:16:17,166 vllm_omni.diffusion.graph INFO Wan DiT: diffusion_use_graph=True
+2026-12-11 08:16:17,167 vllm_omni.diffusion.offloader.module_collector WARNING Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
+2026-12-11 08:16:19,199 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.install INFO Wan VAE fast path (lossless) installed on wan: patched={'WanDecoder3d': 1, 'WanCausalConv3d': 35, 'WanRMS_norm': 30, 'WanResidualBlock': 14, 'WanResidualUpBlock': 4, 'WanResample': 3, 'WanUpsample': 3} fused_silu=('bfloat16',) channels_last=False
+2026-12-11 08:16:19,199 vllm_omni.diffusion.vae_fast_path INFO VAE decoder fast path wan_family (lossless) active on vae
+2026-12-11 08:16:19,201 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.install INFO Wan VAE encoder fast path (lossless) installed on wan: patched={'WanEncoder3d': 1, 'WanCausalConv3d': 27, 'WanResidualDownBlock': 4, 'WanResidualBlock': 10, 'WanRMS_norm': 22, 'WanResample': 3} fused_silu=('bfloat16',) channels_last=False
+2026-12-11 08:16:19,201 vllm_omni.diffusion.vae_fast_path INFO VAE encoder fast path wan_family (lossless) active on vae
+2026-12-11 08:16:19,201 vllm_omni.diffusion.offloader.module_collector WARNING Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
+Multi-thread loading shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+Multi-thread loading shards:  20% Completed | 1/5 [00:01<00:06,  1.59s/it]
+Multi-thread loading shards:  40% Completed | 2/5 [00:01<00:02,  1.32it/s]
+Multi-thread loading shards:  60% Completed | 3/5 [00:03<00:02,  1.07s/it]
+Multi-thread loading shards:  80% Completed | 4/5 [00:04<00:01,  1.30s/it]
+Multi-thread loading shards: 100% Completed | 5/5 [00:06<00:00,  1.43s/it]
+Multi-thread loading shards: 100% Completed | 5/5 [00:06<00:00,  1.30s/it]
+
+2026-12-11 08:16:25,788 vllm_omni.diffusion.model_loader.diffusers_loader INFO Loading weights took 6.57 seconds
+2026-12-11 08:16:25,797 vllm_omni.diffusion.offloader.module_collector WARNING Pipeline declares 'transformer_2' as offloadable but the attribute does not exist or is None
+2026-12-11 08:16:26,196 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model loading took 21.2239 GiB and 22.207225 seconds
+2026-12-11 08:16:26,196 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: Model loaded successfully.
+2026-12-11 08:16:26,196 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: transformer combines denoise graphs with torch.compile.
+2026-12-11 08:16:26,214 vllm_omni.diffusion.compile INFO Regional compilation applied to 30 module(s) for repeated blocks ['WanTransformerBlock'].
+2026-12-11 08:16:26,214 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: transformer configured for lazy regional torch.compile with dynamic=True; compilation errors may surface on the first request.
+2026-12-11 08:16:26,214 vllm_omni.diffusion.worker.diffusion_model_runner INFO Model runner: Initialization complete.
+2026-12-11 08:16:26,412 vllm_omni.worker.gpu_memory_utils WARNING NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+2026-12-11 08:16:26,416 vllm_omni.lora.manager INFO Initializing LoRAManager: device=xpu:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+2026-12-11 08:16:26,416 vllm_omni.diffusion.worker.diffusion_worker INFO Worker 0: Initialization complete.
+2026-12-11 08:16:26,416 vllm_omni.diffusion.executor.uniproc_executor INFO Diffusion worker initialized in-process (uniproc executor)
+2026-12-11 08:16:26,416 vllm_omni.diffusion.diffusion_engine INFO [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+2026-12-11 08:16:26,416 vllm_omni.diffusion.diffusion_engine INFO dummy run to warm up the model
+2026-12-11 08:16:26,417 vllm_omni.diffusion.models.wan2_2.pipeline_wan2_2 WARNING boundary_ratio is required for T2V generation. using default value 0.875
+onednn_verbose,v1,info,oneDNN v3.13.3 (commit b38f97eb6f2173513112f15a0481750b8a66e901)
+onednn_verbose,v1,info,gpu,runtime:SYCL
+onednn_verbose,v1,info,gpu,engine,sycl gpu device count:1 
+onednn_verbose,v1,info,gpu,engine,0,backend:Level Zero,name:Intel(R) Arc(TM) Pro B70 Graphics,driver_version:1.17.39395,binary_kernels:enabled
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+onednn_verbose,v1,primitive,error,ocl,errcode -33,CL_INVALID_DEVICE,src/xpu/ocl/utils_shared.cpp:287
+  0%|          | 0/2 [00:00<?, ?it/s]2026-12-11 08:16:29,064 vllm_omni.diffusion.cuda_graph INFO Wan DiT XPU graph captured for None (1 resident)
+ 50%|█████     | 1/2 [00:02<00:02,  2.14s/it]100%|██████████| 2/2 [00:02<00:00,  1.09s/it]
+2026-12-11 08:16:30,267 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 3, 130, 130); using the channels-first path for this shape
+2026-12-11 08:16:30,865 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 3, 130, 66); using the channels-first path for this shape
+2026-12-11 08:16:31,506 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 3, 66, 130); using the channels-first path for this shape
+2026-12-11 08:16:31,985 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 3, 66, 66); using the channels-first path for this shape
+2026-12-11 08:16:32,000 vllm_omni.diffusion.inline_stage_diffusion_client INFO [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+2026-12-11 08:16:32,000 vllm_omni.engine.stage_runtime INFO [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+2026-12-11 08:16:32,000 vllm_omni.engine.orchestrator INFO [Orchestrator] Starting event loop
+2026-12-11 08:16:32,000 vllm_omni.engine.orchestrator INFO [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+2026-12-11 08:16:32,001 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Orchestrator ready with 1 stages
+2026-12-11 08:16:32,001 vllm_omni.entrypoints.omni_base INFO [Omni] AsyncOmniEngine initialized in 28.85 seconds
+2026-12-11 08:16:32,001 vllm_omni.entrypoints.omni_base INFO [Omni] Initialized with 1 stages for model /root/.cache/huggingface/hub/models--Wan-AI--Wan2.2-TI2V-5B-Diffusers/snapshots/b8fff7315c768468a5333511427288870b2e9635
+[bench] init 28.9 s, free 9.37 GiB
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]2026-12-11 08:16:32,003 vllm_omni.diffusion.models.wan2_2.pipeline_wan2_2 WARNING boundary_ratio is required for T2V generation. using default value 0.875
+
+  0%|          | 0/20 [00:00<?, ?it/s][A2026-12-11 08:16:32,634 vllm_omni.diffusion.cuda_graph INFO Wan DiT XPU graph captured for None (2 resident)
+
+  5%|▌         | 1/20 [00:01<00:28,  1.51s/it][A
+ 10%|█         | 2/20 [00:02<00:21,  1.21s/it][A
+ 15%|█▌        | 3/20 [00:03<00:19,  1.13s/it][A
+ 20%|██        | 4/20 [00:04<00:17,  1.08s/it][A
+ 25%|██▌       | 5/20 [00:05<00:15,  1.05s/it][A
+ 30%|███       | 6/20 [00:06<00:14,  1.04s/it][A
+ 35%|███▌      | 7/20 [00:07<00:13,  1.03s/it][A
+ 40%|████      | 8/20 [00:08<00:12,  1.02s/it][A
+ 45%|████▌     | 9/20 [00:09<00:11,  1.02s/it][A
+ 50%|█████     | 10/20 [00:10<00:10,  1.01s/it][A
+ 55%|█████▌    | 11/20 [00:11<00:09,  1.01s/it][A
+ 60%|██████    | 12/20 [00:12<00:08,  1.01s/it][A
+ 65%|██████▌   | 13/20 [00:13<00:07,  1.01s/it][A
+ 70%|███████   | 14/20 [00:14<00:06,  1.01s/it][A
+ 75%|███████▌  | 15/20 [00:15<00:05,  1.01s/it][A
+ 80%|████████  | 16/20 [00:16<00:04,  1.01s/it][A
+ 85%|████████▌ | 17/20 [00:17<00:03,  1.01s/it][A
+ 90%|█████████ | 18/20 [00:18<00:02,  1.01s/it][A
+ 95%|█████████▌| 19/20 [00:19<00:01,  1.01s/it][A
+100%|██████████| 20/20 [00:20<00:00,  1.01s/it][A100%|██████████| 20/20 [00:20<00:00,  1.03s/it]
+2026-12-11 08:16:53,986 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 6, 130, 130); using the channels-first path for this shape
+2026-12-11 08:16:54,902 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 6, 130, 130); using the channels-first path for this shape
+2026-12-11 08:16:58,173 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 3, 130, 34); using the channels-first path for this shape
+2026-12-11 08:16:58,852 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 6, 130, 34); using the channels-first path for this shape
+2026-12-11 08:16:59,298 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 6, 130, 34); using the channels-first path for this shape
+2026-12-11 08:17:03,378 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 3, 50, 130); using the channels-first path for this shape
+2026-12-11 08:17:04,092 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 6, 50, 130); using the channels-first path for this shape
+2026-12-11 08:17:04,537 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 6, 50, 130); using the channels-first path for this shape
+2026-12-11 08:17:06,320 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 3, 50, 34); using the channels-first path for this shape
+2026-12-11 08:17:06,801 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 6, 50, 34); using the channels-first path for this shape
+2026-12-11 08:17:07,102 vllm_omni.diffusion.distributed.autoencoders.wan_vae_fastpath.forwards INFO channels-last conv_out input is not bitwise identical to the channels-first one for (1, 256, 6, 50, 34); using the channels-first path for this shape
+Processed prompts: 100%|██████████| 1/1 [00:35<00:00, 35.39s/it]Processed prompts: 100%|██████████| 1/1 [00:35<00:00, 35.39s/it]
+[bench] request 1 seed 42 size 480x832: 35.393 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]2026-12-11 08:17:08,134 vllm_omni.diffusion.models.wan2_2.pipeline_wan2_2 WARNING boundary_ratio is required for T2V generation. using default value 0.875
+
+  0%|          | 0/20 [00:00<?, ?it/s][A
+  5%|▌         | 1/20 [00:00<00:18,  1.01it/s][A
+ 10%|█         | 2/20 [00:01<00:18,  1.00s/it][A
+ 15%|█▌        | 3/20 [00:03<00:17,  1.00s/it][A
+ 20%|██        | 4/20 [00:04<00:16,  1.01s/it][A
+ 25%|██▌       | 5/20 [00:05<00:15,  1.01s/it][A
+ 30%|███       | 6/20 [00:06<00:14,  1.01s/it][A
+ 35%|███▌      | 7/20 [00:07<00:13,  1.01s/it][A
+ 40%|████      | 8/20 [00:08<00:12,  1.01s/it][A
+ 45%|████▌     | 9/20 [00:09<00:11,  1.01s/it][A
+ 50%|█████     | 10/20 [00:10<00:10,  1.01s/it][A
+ 55%|█████▌    | 11/20 [00:11<00:09,  1.01s/it][A
+ 60%|██████    | 12/20 [00:12<00:08,  1.01s/it][A
+ 65%|██████▌   | 13/20 [00:13<00:07,  1.01s/it][A
+ 70%|███████   | 14/20 [00:14<00:06,  1.01s/it][A
+ 75%|███████▌  | 15/20 [00:15<00:05,  1.01s/it][A
+ 80%|████████  | 16/20 [00:16<00:04,  1.01s/it][A
+ 85%|████████▌ | 17/20 [00:17<00:03,  1.01s/it][A
+ 90%|█████████ | 18/20 [00:18<00:02,  1.01s/it][A
+ 95%|█████████▌| 19/20 [00:19<00:01,  1.01s/it][A
+100%|██████████| 20/20 [00:20<00:00,  1.01s/it][A100%|██████████| 20/20 [00:20<00:00,  1.01s/it]
+Processed prompts: 100%|██████████| 1/1 [00:28<00:00, 28.55s/it]Processed prompts: 100%|██████████| 1/1 [00:28<00:00, 28.55s/it]
+[bench] request 2 seed 43 size 480x832: 28.551 s
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]2026-12-11 08:17:37,423 vllm_omni.diffusion.models.wan2_2.pipeline_wan2_2 WARNING boundary_ratio is required for T2V generation. using default value 0.875
+
+  0%|          | 0/20 [00:00<?, ?it/s][A
+  5%|▌         | 1/20 [00:00<00:18,  1.01it/s][A
+ 10%|█         | 2/20 [00:01<00:18,  1.00s/it][A
+ 15%|█▌        | 3/20 [00:03<00:17,  1.00s/it][A
+ 20%|██        | 4/20 [00:04<00:16,  1.01s/it][A
+ 25%|██▌       | 5/20 [00:05<00:15,  1.01s/it][A
+ 30%|███       | 6/20 [00:06<00:14,  1.01s/it][A
+ 35%|███▌      | 7/20 [00:07<00:13,  1.01s/it][A
+ 40%|████      | 8/20 [00:08<00:12,  1.01s/it][A
+ 45%|████▌     | 9/20 [00:09<00:11,  1.01s/it][A
+ 50%|█████     | 10/20 [00:10<00:10,  1.01s/it][A
+ 55%|█████▌    | 11/20 [00:11<00:09,  1.01s/it][A
+ 60%|██████    | 12/20 [00:12<00:08,  1.01s/it][A
+ 65%|██████▌   | 13/20 [00:13<00:07,  1.01s/it][A
+ 70%|███████   | 14/20 [00:14<00:06,  1.01s/it][A
+ 75%|███████▌  | 15/20 [00:15<00:05,  1.01s/it][A
+ 80%|████████  | 16/20 [00:16<00:04,  1.01s/it][A
+ 85%|████████▌ | 17/20 [00:17<00:03,  1.01s/it][A
+ 90%|█████████ | 18/20 [00:18<00:02,  1.01s/it][A
+ 95%|█████████▌| 19/20 [00:19<00:01,  1.01s/it][A
+100%|██████████| 20/20 [00:20<00:00,  1.01s/it][A100%|██████████| 20/20 [00:20<00:00,  1.01s/it]
+Processed prompts: 100%|██████████| 1/1 [00:28<00:00, 28.52s/it]Processed prompts: 100%|██████████| 1/1 [00:28<00:00, 28.52s/it]
+[bench] request 3 seed 44 size 480x832: 28.523 s
+[bench] RESULT {"tag": "wan22-5b-480x832-49f", "mode": "compile_graph", "model": "/root/.cache/huggingface/hub/models--Wan-AI--Wan2.2-TI2V-5B-Diffusers/snapshots/b8fff7315c768468a5333511427288870b2e9635", "shape": [480, 832, 49], "steps": 20, "sha": "ae6d44263", "device": "Intel(R) Arc(TM) Pro B70 Graphics", "init_s": 28.9, "request_s": [35.393, 28.551, 28.523], "warm_median_s": 28.551, "warm_median_per_size_s": {"480x832": 28.551}, "peak_gib": 23.9, "peak_after_tune_gib": null, "tunes": []}
+2026-12-11 08:18:06,686 vllm_omni.entrypoints.omni_base INFO [Omni] Shutting down
+2026-12-11 08:18:06,686 vllm_omni.engine.omni_engine_base INFO [OmniEngine] Shutting down Orchestrator
+2026-12-11 08:18:06,686 vllm_omni.engine.orchestrator INFO [Orchestrator] Received shutdown signal
+2026-12-11 08:18:06,686 vllm_omni.engine.orchestrator INFO [Orchestrator] Shutting down all 1 client(s)
+2026-12-11 08:18:07,228 vllm_omni.engine.stage_pool INFO [StagePool] Stage 0 replica 0 shut down
