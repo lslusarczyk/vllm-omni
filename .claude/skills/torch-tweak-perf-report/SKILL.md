@@ -266,6 +266,8 @@ Check the first `tt` log of a run: `selected` and `candidates` in `results.jsonl
   In this run the fastest other option was `compile_full`.
   If another option is faster on the next revision, show that one instead.
   Say in the caption that eager and every `torch.compile` mode run inside vLLM-Omni, and name the option.
+- **Name the selected backend at every Torch Tweak speedup bar**, in every figure, not only the summary.
+  Use `tt_bar_label` in `report.py`, and say in each caption that the label names the selected backend.
 - **Update the whole report when you add a mode.**
   A new mode changes the summary, the abstract and the conclusions, not only its own section.
   Regenerate every figure and table and reread the report from the top.

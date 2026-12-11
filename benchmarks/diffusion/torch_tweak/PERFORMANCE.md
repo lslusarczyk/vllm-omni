@@ -210,6 +210,7 @@ We ran both on every case where eager runs.
 
 *Figure 3. Speedup over eager of `torch.compile`, full and static compilation, `torch.compile` with denoise
 graphs, and Torch Tweak on the Arc Pro B70.
+The Torch Tweak label names the backend it selected.
 A missing green bar means the pipeline has no denoise graph runner; the log says why, and that run measured
 `torch.compile` again.*
 

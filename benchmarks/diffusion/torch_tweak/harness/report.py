@@ -507,7 +507,8 @@ def omni_options_figure(data: dict, gpu: str, path: Path) -> None:
             usable = value and not (mode == "compile_graph" and not note.startswith("captured"))
             ax.barh(y, value if usable else 0, height=height, color=COLORS[mode], label=label if row == 0 else None)
             if usable:
-                ax.text(value + 0.01, y, f"{value:.2f}x", va="center", fontsize=6)
+                text = tt_bar_label(entry, value) if mode == "tt" else f"{value:.2f}x"
+                ax.text(value + 0.01, y, text, va="center", fontsize=6)
                 top = max(top, value)
             else:
                 text = f"graph {note}, so it runs as torch.compile" if mode == "compile_graph" and value else note
@@ -637,6 +638,10 @@ def details(cases: dict, data: dict) -> str:
     return "\n".join(out).rstrip()
 
 
+def tt_bar_label(entry: dict, value: float) -> str:
+    return f"{value:.2f}x {', '.join(sorted(set(entry['selected'])))}".rstrip()
+
+
 def speedup_figure(data: dict, gpu: str, path: Path) -> None:
     entries = [e for e in data[gpu] if e["times"].get("tt") and e["eager"]]
     labels = [e["label"] for e in entries]
@@ -666,7 +671,7 @@ def speedup_figure(data: dict, gpu: str, path: Path) -> None:
         ax.text(
             tt_values[i] + 0.01,
             i + 0.27,
-            f"{tt_values[i]:.2f}x {', '.join(sorted(set(entry['selected'])))}",
+            tt_bar_label(entry, tt_values[i]),
             va="center",
             fontsize=7,
         )
